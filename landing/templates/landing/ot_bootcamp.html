@@ -1,1 +1,82 @@
-{% load static %}<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OT Güvenliği Bootcamp — 12 Aylık Birebir Program</title><meta name="description" content="OT ağları, ICS, SCADA ve risk yönetimi: 12 aylık birebir program. 150 saat çalışma ve 150 saat uygulamalı aktivite. 119.999 TL."><meta property="og:title" content="OT Güvenliği Bootcamp — 12 Aylık Birebir Program"><meta property="og:description" content="OT ağları, ICS, SCADA ve risk yönetimi: 12 aylık birebir program. 150 saat çalışma ve 150 saat uygulamalı aktivite. 119.999 TL."><script src="{% static 'js/site-theme.js' %}"></script><link rel="stylesheet" href="{% static 'css/site.css' %}"><link rel="stylesheet" href="{% static 'css/ot-bootcamp.css' %}"></head><body><main class="wrap ot-page"><div class="ot-toolbar"><a class="ot-back" href="/">GRC Ustası · Ana Sayfa</a><button class="theme-toggle" type="button" aria-label="Temayı değiştir"><span aria-hidden="true">☀</span></button></div><span class="ot-eyebrow">OT GÜVENLİĞİ BOOTCAMP</span><h1>{{ product.title }}</h1><p class="mobile-lifetime-benefit">Ücretsiz ömür boyu GRC Ustası mobil uygulaması üyeliği tüm katılımcılara dahildir.</p><p class="ot-lead">Dijital Dünyadan Fiziksel Sistemlere: Siber Güvenliğin Gerçek Etkisini Öğrenin.</p><p>Endüstriyel kontrol sistemlerini, üretim ortamlarını, OT ağlarını ve kritik altyapıları güvenlik ve risk yönetimi bakış açısıyla inceleyin.</p><p>{{ product.description }}</p><section class="ot-card"><div><h2>Program kapsamı</h2><ul class="ot-curriculum"><li>OT ve IT güvenliği arasındaki farklar</li><li>ICS, SCADA, PLC ve HMI mimarileri</li><li>Modbus, OPC UA ve endüstriyel haberleşme</li><li>Purdue Modeli ve OT ağ segmentasyonu</li><li>Endüstriyel sistemlerde kimlik ve erişim yönetimi</li><li>OT varlık envanteri ve risk değerlendirmesi</li><li>IEC 62443, NIST SP 800-82 ve ilgili güvenlik yaklaşımları</li><li>Endüstriyel olay müdahalesi ve iş sürekliliği</li><li>Gerçekçi OT güvenliği senaryoları</li><li>OT güvenlik denetimi, kontrol tasarımı ve raporlama</li></ul></div><div class="ot-purchase"><strong data-program-price="ot_security" translate="no">{{ product.price_display }}</strong><p>12 Ay | 150 Saat Çalışma | 150 Saat Aktivite | Birebir Eğitim</p><p>Toplam 300 saatlik çalışma ve uygulama</p><form data-program-checkout="ot_security" method="post" action="{% url 'landing:checkout' %}">{% csrf_token %}<input type="hidden" name="product" value="ot_security"><button class="btn" type="submit">OT Güvenliği Bootcamp'e Katıl</button></form><small>Güvenli ödeme · Stripe</small><p><a href="/yasal/kvkk/">KVKK Aydınlatma Metni</a> · <a href="/yasal/gizlilik/">Gizlilik Politikası</a></p></div></section></main></body></html>
+{% load static %}
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OT Güvenliği Bootcamp — 12 Aylık Birebir Program</title>
+  <meta name="description" content="OT ağları, ICS, SCADA ve risk yönetimi: 12 aylık birebir program. 150 saat çalışma ve 150 saat uygulamalı aktivite. 119.999 TL.">
+  <meta property="og:title" content="OT Güvenliği Bootcamp — 12 Aylık Birebir Program">
+  <meta property="og:description" content="OT ağları, ICS, SCADA ve risk yönetimi: 12 aylık birebir program. 150 saat çalışma ve 150 saat uygulamalı aktivite. 119.999 TL.">
+  <link rel="icon" href="{% static 'img/favicon-32x32.png' %}">
+  <script src="{% static 'js/site-theme.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <link rel="stylesheet" href="{% static 'css/ot-bootcamp.css' %}">
+</head>
+<body class="ot-detail">
+  <a class="skip" href="#main">İçeriğe geç</a>
+  <header class="ot-header">
+    <div class="wrap container ot-header-inner">
+      <a class="ot-brand" href="{% url 'landing:home' %}">
+        <img src="{% static 'img/grc-ustasi-logo.png' %}" alt="" width="52" height="52">
+        <span translate="no">GRC Ustası</span>
+      </a>
+      <nav class="ot-nav">
+        <a href="#program">Program kapsamı</a>
+        <a href="#kayit">Ücret</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Temayı değiştir"><span aria-hidden="true">☀</span></button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap ot-page">
+    <section class="ot-hero" aria-labelledby="ot-title">
+      <div class="ot-hero-copy">
+        <h1 id="ot-title">{{ product.title }}</h1>
+        <p class="ot-lead">Endüstriyel kontrol sistemlerini, üretim ortamlarını, OT ağlarını ve kritik altyapıları güvenlik ve risk yönetimi bakış açısıyla inceleyin.</p>
+        <div class="ot-hero-actions">
+          <a class="btn" href="#kayit">OT Güvenliği Bootcamp'e Katıl</a>
+          <a class="ot-secondary" href="#program">Program kapsamı <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <dl class="ot-stats">
+        <div><dt>Program süresi</dt><dd>12 Ay</dd></div>
+        <div><dt>Çalışma</dt><dd>150 Saat</dd></div>
+        <div><dt>Uygulama</dt><dd>150 Saat</dd></div>
+      </dl>
+    </section>
+
+    <div class="ot-detail-grid">
+      <section class="ot-detail-panel" id="program" aria-labelledby="ot-program-title">
+        <h2 id="ot-program-title">Program kapsamı</h2>
+        <ul class="ot-curriculum">
+          <li>OT ve IT güvenliği arasındaki farklar</li>
+          <li>ICS, SCADA, PLC ve HMI mimarileri</li>
+          <li>Modbus, OPC UA ve endüstriyel haberleşme</li>
+          <li>Purdue Modeli ve OT ağ segmentasyonu</li>
+          <li>Endüstriyel sistemlerde kimlik ve erişim yönetimi</li>
+          <li>OT varlık envanteri ve risk değerlendirmesi</li>
+          <li>IEC 62443, NIST SP 800-82 ve ilgili güvenlik yaklaşımları</li>
+          <li>Endüstriyel olay müdahalesi ve iş sürekliliği</li>
+          <li>Gerçekçi OT güvenliği senaryoları</li>
+          <li>OT güvenlik denetimi, kontrol tasarımı ve raporlama</li>
+        </ul>
+      </section>
+
+      <section class="ot-detail-panel ot-enrollment" id="kayit" aria-labelledby="ot-price-title">
+        <h2 id="ot-price-title">Ücret</h2>
+        <strong class="ot-price" data-program-price="ot_security" translate="no">{{ product.price_display }}</strong>
+        <p>Toplam 300 saatlik çalışma ve uygulama</p>
+        <p class="ot-membership">Ücretsiz ömür boyu GRC Ustası mobil uygulaması üyeliği tüm katılımcılara dahildir.</p>
+        <form data-program-checkout="ot_security" method="post" action="{% url 'landing:checkout' %}">
+          {% csrf_token %}
+          <input type="hidden" name="product" value="ot_security">
+          <button class="btn" type="submit">OT Güvenliği Bootcamp'e Katıl</button>
+        </form>
+        <small>Güvenli ödeme · Stripe</small>
+      </section>
+    </div>
+  </main>
+
+</body>
+</html>
