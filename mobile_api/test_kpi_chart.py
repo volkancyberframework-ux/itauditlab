@@ -101,14 +101,14 @@ class ChannelSummaryTests(TestCase):
         self.assertEqual(len(stats['details']),1)
 
     @override_settings(TELEGRAM_BOT_TOKEN='',TELEGRAM_CHAT_ID='')
-    def test_chart_failure_leaves_mail_and_all_other_reports_running(self):
+    def test_daily_command_skips_chart_and_sends_other_reports(self):
         stats={'students':1,'courses':1,'emails':1,'failed':0,
                'details':[{'email':'student@example.test','course':'Ders','mail':'gönderildi'}]}
         report=MagicMock(payload={})
         with patch('core.management.commands.run_daily_programs.run_daily_programs',return_value=stats), \
              patch('mobile_api.daily_kpis.capture_report',return_value=(report,True)), \
              patch('mobile_api.daily_kpis.format_report',return_value='KPI summary'), \
-             patch('mobile_api.kpi_chart.send_mobile_kpi_chart',side_effect=RuntimeError('plot failed')) as chart, \
+             patch('mobile_api.kpi_chart.send_mobile_kpi_chart') as chart, \
              patch('core.management.commands.run_daily_programs.notify_telegram') as telegram, \
              patch('core.management.commands.run_daily_programs.send_daily_report_email') as email, \
              patch('core.management.commands.run_daily_programs.send_daily_traffic_report') as traffic, \
@@ -116,7 +116,7 @@ class ChannelSummaryTests(TestCase):
              patch('core.management.commands.run_daily_programs.send_weekly_telegram_note') as weekly, \
              patch('core.student_monitoring.capture_snapshot',return_value=(MagicMock(reporting_date=date(2026,10,30)),True)) as monitoring:
             call_command('run_daily_programs',stdout=StringIO(),stderr=StringIO())
-        chart.assert_called_once();telegram.assert_called_once();email.assert_called_once()
+        chart.assert_not_called();telegram.assert_called_once();email.assert_called_once()
         traffic.assert_called_once();meetings.assert_called_once();weekly.assert_called_once();monitoring.assert_called_once()
         self.assertNotIn('student@example.test',telegram.call_args.args[0])
         self.assertIn('student@example.test',email.call_args.args[0])

@@ -177,22 +177,25 @@ class MobileDailyKPITests(TestCase):
              patch('core.student_monitoring.capture_snapshot',return_value=(MagicMock(reporting_date=self.report_date),True)):
             call_command('run_daily_programs',stdout=StringIO())
         notify.assert_called_once();text=notify.call_args.args[0]
-        self.assertLess(text.index('EK DOSYA EKSİĞİ'),text.index('MOBİL — GÜNLÜK KPI'))
+        self.assertIn('EK DOSYA EKSİĞİ',text)
+        self.assertNotIn('MOBİL — GÜNLÜK KPI',text)
+        self.assertIn('MOBİL — GÜNLÜK KPI',email.call_args.args[0])
         self.assertNotIn('Açılan içerik detayları',text)
         self.assertNotIn('student@example.test',text)
         self.assertIn('Açılan içerik detayları',email.call_args.args[0])
         self.assertIn('student@example.test',email.call_args.args[0])
 
-    def test_kpi_failure_does_not_block_existing_report(self):
+    def test_kpi_failure_warning_is_email_only(self):
         stats={'students':0,'courses':0,'emails':0,'failed':0,'details':[]}
         with patch('core.management.commands.run_daily_programs.run_daily_programs',return_value=stats), \
              patch('mobile_api.daily_kpis.capture_report',side_effect=RuntimeError('failure')), \
              patch('core.management.commands.run_daily_programs.notify_telegram') as notify, \
-             patch('core.management.commands.run_daily_programs.send_daily_report_email'), \
+             patch('core.management.commands.run_daily_programs.send_daily_report_email') as email, \
              patch('core.management.commands.run_daily_programs.send_daily_traffic_report'), \
              patch('core.management.commands.run_daily_programs.send_daily_meeting_digest'), \
              patch('core.management.commands.run_daily_programs.send_weekly_telegram_note'), \
              patch('core.student_monitoring.capture_snapshot',return_value=(MagicMock(reporting_date=self.report_date),True)):
             call_command('run_daily_programs',stdout=StringIO(),stderr=StringIO())
         notify.assert_called_once()
-        self.assertIn('Mobil KPI raporu hazırlanamadı',notify.call_args.args[0])
+        self.assertNotIn('Mobil KPI raporu hazırlanamadı',notify.call_args.args[0])
+        self.assertIn('Mobil KPI raporu hazırlanamadı',email.call_args.args[0])

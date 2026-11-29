@@ -206,7 +206,9 @@ def run_daily_programs(run_date=None):
     return stats
 
 
-def format_daily_program_summary(stats, run_date, *, include_student_details=True):
+def format_daily_program_summary(
+    stats, run_date, *, include_student_details=True, include_mobile_kpis=True,
+):
     missing = stats.get('pdf_missing', [])
     status = ('🚨 Kontrol gerekli' if missing else '⚠️ Kısmi hata' if stats['failed'] else '✅ Başarılı')
     lines = [
@@ -225,7 +227,7 @@ def format_daily_program_summary(stats, run_date, *, include_student_details=Tru
         lines.extend(['', '🚨 EK DOSYA EKSİĞİ — Bugün açılan dersler'])
         for item in missing:
             lines.append(f"🚨 Course ID: {item['course_id']} — {item['course']} — Bu dersin ek dosya alanı boş. {item['reason']}")
-    if stats.get('mobile_kpi_report'):
+    if include_mobile_kpis and stats.get('mobile_kpi_report'):
         lines.extend(['', stats['mobile_kpi_report']])
     if stats['details'] and include_student_details:
         lines.extend(['', '📋 Açılan içerik detayları'])
