@@ -11,7 +11,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
-from .grc_answer_keys import import_bundle, key_path
+from .grc_answer_keys import DOWNLOAD_CONFIRMATION, import_bundle, key_path
 from .grcustasi_80_hour_program import PROGRAM_SLUG
 from .models import Course, GRCAnswerKeyAccess, LearningProgram, LearningProgramStep
 
@@ -45,9 +45,11 @@ class GRCAnswerKeyTests(TestCase):
 
     def test_declaration_does_not_allow_download_and_does_not_suspend(self):
         self.make_key()
-        self.assertContains(self.client.get(self.url), 'Gönderimimi Bildir')
-        self.assertEqual(self.client.post(self.url, {'action': 'declare', 'submitted': 'yes'}).status_code, 302)
-        self.assertEqual(self.client.post(self.url, {'action': 'download'}).status_code, 403)
+        course_url = reverse('course_single', args=[self.course.pk])
+        self.assertRedirects(self.client.get(self.url), course_url + '#grc-answer-key', fetch_redirect_response=False)
+        self.assertContains(self.client.get(course_url), 'Gönderimimi Bildir')
+        self.assertEqual(self.client.post(self.url, {'action': 'declare', 'submitted': 'yes'}).status_code, 204)
+        self.assertEqual(self.client.post(self.url, {'action': 'download', 'confirmation': DOWNLOAD_CONFIRMATION}).status_code, 403)
         self.student.refresh_from_db()
         self.assertTrue(self.student.is_active)
         self.assertIsNone(GRCAnswerKeyAccess.objects.get().downloaded_at)
@@ -56,23 +58,36 @@ class GRCAnswerKeyTests(TestCase):
         self.make_key()
         record = GRCAnswerKeyAccess.objects.create(user=self.student, course=self.course,
                                                    submitted_at=timezone.now(), verified_by=self.staff)
+        self.assertContains(self.client.get(reverse('course_single', args=[self.course.pk])), DOWNLOAD_CONFIRMATION)
         with patch('core.grc_answer_key_views.deliver_notice') as notice:
             with self.captureOnCommitCallbacks(execute=True):
-                first = self.client.post(self.url, {'action': 'download'})
+                first = self.client.post(self.url, {'action': 'download', 'confirmation': DOWNLOAD_CONFIRMATION})
                 self.assertEqual(first.status_code, 200)
                 self.assertEqual(b''.join(first.streaming_content), self.fake_pdf)
                 self.assertIn('no-store', first.headers['Cache-Control'])
-                second = self.client.post(self.url, {'action': 'download'})
+                second = self.client.post(self.url, {'action': 'download', 'confirmation': DOWNLOAD_CONFIRMATION})
                 second.close()
             notice.assert_called_once_with(record.pk)
         record.refresh_from_db()
         self.assertIsNotNone(record.downloaded_at)
 
+    def test_missing_or_wrong_confirmation_is_rejected_even_for_staff(self):
+        self.make_key()
+        GRCAnswerKeyAccess.objects.create(user=self.student, course=self.course,
+                                          submitted_at=timezone.now(), verified_by=self.staff)
+        for user in (self.student, self.staff):
+            self.client.force_login(user)
+            for entered in ('', DOWNLOAD_CONFIRMATION.lower(), DOWNLOAD_CONFIRMATION[:-1]):
+                self.assertEqual(self.client.post(self.url, {
+                    'action': 'download', 'confirmation': entered,
+                }).status_code, 400)
+        self.assertIsNone(GRCAnswerKeyAccess.objects.get().downloaded_at)
+
     def test_outside_range_and_unassigned_accounts_are_denied(self):
         course = self.make_course(26)
         self.assertEqual(self.client.get(reverse('grc_answer_key', args=[course.pk])).status_code, 404)
         self.student.allowed_tests.remove(self.course)
-        self.assertEqual(self.client.post(self.url, {'action': 'download'}).status_code, 403)
+        self.assertEqual(self.client.post(self.url, {'action': 'download', 'confirmation': DOWNLOAD_CONFIRMATION}).status_code, 403)
 
     def test_parts_publish_only_after_all_checks(self):
         def archive(name, content):

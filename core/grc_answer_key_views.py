@@ -1,13 +1,13 @@
-from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
-from django.http import FileResponse, Http404, HttpResponseForbidden
-from django.shortcuts import redirect, render
+from django.http import FileResponse, Http404, HttpResponse, HttpResponseBadRequest, HttpResponseForbidden
+from django.shortcuts import redirect
+from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_http_methods
 
-from .grc_answer_keys import SUBMISSION_EMAIL, deliver_notice, key_path, matching_step, student_path
+from .grc_answer_keys import DOWNLOAD_CONFIRMATION, deliver_notice, key_path, matching_step, student_path
 from .models import GRCAnswerKeyAccess
 
 
@@ -27,34 +27,31 @@ def answer_key(request, pk):
     warning = guard_response(request, step.course)
     if warning is not None:
         return warning
+    if request.method == 'GET':
+        return redirect(f"{reverse('course_single', args=[pk])}#grc-answer-key")
     asset = key_path(step.order)
-    available = asset.is_file()
-    record = GRCAnswerKeyAccess.objects.filter(user=user, course_id=pk).first()
-    if request.method == 'POST':
-        action = request.POST.get('action')
-        if action == 'declare' and request.POST.get('submitted') == 'yes' and available and not staff:
-            GRCAnswerKeyAccess.objects.get_or_create(user=user, course_id=pk)
-            return redirect('grc_answer_key', pk=pk)
-        if action == 'download' and available:
-            with transaction.atomic():
-                if not staff:
-                    record = GRCAnswerKeyAccess.objects.select_for_update().filter(user=user, course_id=pk).first()
-                    if not record or not record.submitted_at or not record.verified_by_id:
-                        return HttpResponseForbidden('İndirme için e-posta tesliminin doğrulanması gerekir.')
-                try:
-                    stream = asset.open('rb')
-                except FileNotFoundError:
-                    raise Http404 from None
-                if not staff and not record.downloaded_at:
-                    record.downloaded_at = timezone.now()
-                    record.save(update_fields=['downloaded_at'])
-                    transaction.on_commit(lambda: deliver_notice(record.pk), robust=True)
-                return FileResponse(stream, as_attachment=True, filename=asset.name, content_type='application/pdf')
-        messages.error(request, 'Cevap anahtarı işlemi tamamlanamadı.')
-    return render(request, 'grc-answer-key.html', {
-        'course': step.course, 'available': available, 'record': record, 'staff_preview': staff,
-        'email': SUBMISSION_EMAIL,
-    })
+    if not asset.is_file():
+        raise Http404
+    action = request.POST.get('action')
+    if action == 'declare' and request.POST.get('submitted') == 'yes' and not staff:
+        GRCAnswerKeyAccess.objects.get_or_create(user=user, course_id=pk)
+        return HttpResponse(status=204)
+    if action != 'download' or request.POST.get('confirmation', '').strip() != DOWNLOAD_CONFIRMATION:
+        return HttpResponseBadRequest('İndirmek için onay cümlesini eksiksiz yazın.')
+    with transaction.atomic():
+        if not staff:
+            record = GRCAnswerKeyAccess.objects.select_for_update().filter(user=user, course_id=pk).first()
+            if not record or not record.submitted_at or not record.verified_by_id:
+                return HttpResponseForbidden('İndirme için e-posta tesliminin doğrulanması gerekir.')
+        try:
+            stream = asset.open('rb')
+        except FileNotFoundError:
+            raise Http404 from None
+        if not staff and not record.downloaded_at:
+            record.downloaded_at = timezone.now()
+            record.save(update_fields=['downloaded_at'])
+            transaction.on_commit(lambda: deliver_notice(record.pk), robust=True)
+        return FileResponse(stream, as_attachment=True, filename=asset.name, content_type='application/pdf')
 
 
 @never_cache

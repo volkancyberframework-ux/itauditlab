@@ -1,0 +1,48 @@
+<div class="modal fade" id="grcAnswerKeyModal" tabindex="-1" aria-labelledby="grcAnswerKeyTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h4" id="grcAnswerKeyTitle">Cevap Anahtarını İndir</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-warning" role="note">
+          <p class="mb-2"><strong>Çalışmanı Volkan’a e-postayla göndermeden cevap anahtarını indirme.</strong></p>
+          <p class="mb-0">Çalışmanı göndermeden cevap anahtarını açarsan hesabın askıya alınır.
+            Volkan ile 90 dakikalık birebir görüşme planlamadan kalan derslere devam edemezsin.</p>
+        </div>
+        <p>Çalışmanı <a href="mailto:{{ grc_submission_email }}">{{ grc_submission_email }}</a> adresine gönder.
+          Volkan çalışmanı inceleyecek ve önemli bir durum olursa sana ulaşacak.</p>
+        <p class="text-danger" data-grc-error role="alert" hidden></p>
+        {% if not grc_answer_asset %}
+          <p>Cevap anahtarı henüz yüklenmedi.</p>
+        {% elif grc_answer_staff or grc_answer_access.submitted_at and grc_answer_access.verified_by_id %}
+          {% if not grc_answer_staff %}<p>E-posta teslimin doğrulandı.</p>{% endif %}
+          <form data-grc-action="download" method="post" action="{% url 'grc_answer_key' course.pk %}" data-filename="{{ grc_answer_asset.name }}">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="download">
+            <label for="grcAnswerConfirmation" class="form-label">İndirmek için aşağıdaki cümleyi aynen yaz:</label>
+            <p class="p-3 border rounded fw-semibold" id="grcAnswerPhrase">{{ grc_answer_confirmation }}</p>
+            <textarea id="grcAnswerConfirmation" name="confirmation" class="form-control mb-3" rows="3" required
+              spellcheck="false" autocomplete="off" aria-describedby="grcAnswerPhrase"></textarea>
+            <button type="submit" class="btn btn-primary" disabled>Cevap Anahtarını İndir</button>
+          </form>
+        {% else %}
+          <p data-grc-pending role="status"{% if not grc_answer_access %} hidden{% endif %}>Gönderim beyanın kaydedildi.
+            E-posta teslimin doğrulanınca ders sayfasını yenileyerek indirme onayını açabilirsin.</p>
+          {% if not grc_answer_access %}
+            <form data-grc-action="declare" method="post" action="{% url 'grc_answer_key' course.pk %}">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="declare">
+              <div class="form-check mb-3">
+                <input class="form-check-input" id="grc-submitted" name="submitted" value="yes" type="checkbox" required>
+                <label class="form-check-label" for="grc-submitted">Bu çalışmayı yaptım ve önce Volkan’a e-posta olarak gönderdim.</label>
+              </div>
+              <button type="submit" class="btn btn-primary">Gönderimimi Bildir</button>
+            </form>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>

@@ -17,6 +17,10 @@ from .grcustasi_80_hour_program import PROGRAM_SLUG
 logger = logging.getLogger(__name__)
 LESSONS_WITH_KEYS = range(27, 81)
 SUBMISSION_EMAIL = 'volkan@grcustasi.com'
+DOWNLOAD_CONFIRMATION = (
+    'KURALI OKUDUM. E-POSTA YOLLAMADIYSAM HESABIMIN DONDURULACAĞINI VEYA '
+    'DEVAM EDEMEYECEĞİMİ KABUL EDİYORUM'
+)
 DESCRIPTION = (
     '⚠️ ÖNEMLİ – ÇALIŞMA VE TESLİM KURALLARI\n'
     '⏰ Çalışmanızın ilk versiyonunu en geç 2 gün içerisinde teslim edin. '

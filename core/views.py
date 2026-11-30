@@ -335,9 +335,15 @@ def course_single(request, pk):
             if not first_video_url and sub.bunny_iframe_url:
                 first_video_url = sub.bunny_iframe_url
 
-    from .grc_answer_keys import matching_step, student_path
+    from .grc_answer_keys import DOWNLOAD_CONFIRMATION, SUBMISSION_EMAIL, key_path, matching_step, student_path
+    from .models import GRCAnswerKeyAccess
 
     grc_step = matching_step(course.pk) if is_test else None
+    grc_answer_asset = key_path(grc_step.order) if grc_step else None
+    grc_staff = request.user.is_staff or request.user.is_superuser
+    grc_access = None
+    if grc_step and not grc_staff:
+        grc_access = GRCAnswerKeyAccess.objects.filter(user=request.user, course=course).first()
 
     # Flags for template
     can_access_test = True if not is_test else True  # passed above
@@ -350,6 +356,11 @@ def course_single(request, pk):
         "can_access_test": can_access_test,
         "show_orientation": show_orientation,
         "has_grc_answer_key": grc_step is not None,
+        "grc_answer_asset": grc_answer_asset if grc_answer_asset and grc_answer_asset.is_file() else None,
+        "grc_answer_staff": grc_staff,
+        "grc_answer_access": grc_access,
+        "grc_answer_confirmation": DOWNLOAD_CONFIRMATION,
+        "grc_submission_email": SUBMISSION_EMAIL,
         "has_grc_student_pdf": grc_step is not None and student_path(grc_step.order).is_file(),
     })
 
