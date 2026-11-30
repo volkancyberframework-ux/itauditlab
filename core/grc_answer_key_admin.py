@@ -8,7 +8,7 @@ from django.shortcuts import redirect, render
 from django.urls import path, reverse
 from django.utils import timezone
 
-from .grc_answer_keys import ASSETS, DESCRIPTION, PROGRAM_SLUG, import_bundle, key_path
+from .grc_answer_keys import ASSETS, DESCRIPTION, PROGRAM_SLUG, import_bundle, key_path, student_path
 from .models import CustomUser, GRCAnswerKeyAccess, LearningProgramStep
 
 
@@ -66,22 +66,25 @@ class GRCAnswerKeyAccessAdmin(admin.ModelAdmin):
             raise PermissionDenied
         if request.method == 'POST':
             upload = request.FILES.get('bundle')
+            student = request.POST.get('edition') == 'student'
+            label = 'öğrenci çalışma dosyası' if student else 'cevap anahtarı'
             if not upload or upload.size > 200 * 1024 * 1024:
                 messages.error(request, 'En fazla 200 MiB boyutlu eğitmen ZIP paketini seçin.')
             else:
                 try:
-                    count, complete = import_bundle(upload)
+                    count, complete = import_bundle(upload, student=student)
                 except (BadZipFile, ValueError, OSError, RuntimeError) as exc:
                     messages.error(request, f'Paket yüklenemedi: {exc}')
                 else:
                     if complete:
-                        messages.success(request, f'{count} cevap anahtarı doğrulandı ve özel depoya kaydedildi.')
+                        messages.success(request, f'{count} {label} doğrulandı ve özel depoya kaydedildi.')
                     else:
-                        messages.info(request, f'{count}/{len(ASSETS)} cevap anahtarı doğrulandı. Kalan ZIP parçalarını yükleyin.')
+                        messages.info(request, f'{count}/{len(ASSETS)} {label} doğrulandı. Kalan ZIP parçalarını yükleyin.')
                     return redirect(reverse('admin:grc_answer_key_bundle'))
         return render(request, 'admin/core/grcanswerkeyaccess/bundle.html', {
             **self.admin_site.each_context(request), 'title': 'GRC Ustası cevap anahtarı paketi',
             'ready_count': sum(key_path(i).is_file() for i in ASSETS), 'total': len(ASSETS),
+            'student_count': sum(student_path(i).is_file() for i in ASSETS),
             'lessons_updated': LearningProgramStep.objects.filter(
                 program__slug=PROGRAM_SLUG, order__range=(27, 80), course__description=DESCRIPTION,
             ).count(),

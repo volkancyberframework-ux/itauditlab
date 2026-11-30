@@ -5,9 +5,9 @@ from django.http import FileResponse, Http404, HttpResponseForbidden
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.cache import never_cache
-from django.views.decorators.http import require_http_methods
+from django.views.decorators.http import require_GET, require_http_methods
 
-from .grc_answer_keys import SUBMISSION_EMAIL, deliver_notice, key_path, matching_step
+from .grc_answer_keys import SUBMISSION_EMAIL, deliver_notice, key_path, matching_step, student_path
 from .models import GRCAnswerKeyAccess
 
 
@@ -55,3 +55,26 @@ def answer_key(request, pk):
         'course': step.course, 'available': available, 'record': record, 'staff_preview': staff,
         'email': SUBMISSION_EMAIL,
     })
+
+
+@never_cache
+@login_required
+@require_GET
+def student_pdf(request, pk):
+    step = matching_step(pk)
+    if step is None:
+        raise Http404
+    user = request.user
+    if not user.is_active or not (user.is_staff or user.is_superuser or user.has_course_access(step.course)):
+        return HttpResponseForbidden()
+    from .progress_views import guard_response
+
+    warning = guard_response(request, step.course)
+    if warning is not None:
+        return warning
+    asset = student_path(step.order)
+    try:
+        stream = asset.open('rb')
+    except FileNotFoundError:
+        raise Http404 from None
+    return FileResponse(stream, as_attachment=True, filename=asset.name, content_type='application/pdf')

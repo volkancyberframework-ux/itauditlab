@@ -28,6 +28,9 @@ DESCRIPTION = (
     'Volkan çalışmanızı inceleyecek, müdahale gerekirse sizinle iletişime geçecek.'
 )
 MANIFEST_PATH = Path(__file__).with_name('grc_answer_key_manifest.json')
+STUDENT_MANIFEST_PATH = Path(__file__).with_name('grc_student_pdf_manifest.json')
+STUDENT_ASSETS = json.loads(STUDENT_MANIFEST_PATH.read_text(encoding='utf-8'))
+STUDENT_BUNDLE_VERSION = sha256(STUDENT_MANIFEST_PATH.read_bytes()).hexdigest()[:20]
 ASSETS = json.loads(MANIFEST_PATH.read_text(encoding='utf-8'))
 BUNDLE_VERSION = sha256(MANIFEST_PATH.read_bytes()).hexdigest()[:20]
 
@@ -40,24 +43,28 @@ def matching_step(course_id):
     ).first()
 
 
-def bundle_directory():
+def bundle_directory(*, student=False):
     root = Path(getattr(settings, 'GRC_ANSWER_KEY_ROOT', Path(settings.MEDIA_ROOT).parent / 'private_grc_keys'))
     public = Path(settings.MEDIA_ROOT).resolve()
     if root.resolve().is_relative_to(public):
         raise RuntimeError('Cevap anahtarı dizini genel medya dizini dışında olmalıdır.')
-    return root / BUNDLE_VERSION
+    return root / (STUDENT_BUNDLE_VERSION if student else BUNDLE_VERSION)
 
 
 def key_path(number):
     return bundle_directory() / ASSETS[str(number)]['name']
 
 
-def import_bundle(upload):
+def student_path(number):
+    return bundle_directory(student=True) / STUDENT_ASSETS[str(number)]['name']
+
+
+def import_bundle(upload, *, student=False):
     """Verify uploaded assets and publish only when all approved PDFs are present."""
-    target = bundle_directory()
-    expected = {v['name']: v for v in ASSETS.values()}
+    target = bundle_directory(student=student)
+    expected = {v['name']: v for v in (STUDENT_ASSETS if student else ASSETS).values()}
     target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    pending = target.parent / f'.{BUNDLE_VERSION}-pending'
+    pending = target.parent / f'.{target.name}-pending'
     with ZipFile(upload) as archive:
         members = archive.infolist()
         names = {m.filename for m in members}

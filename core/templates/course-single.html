@@ -385,7 +385,11 @@
                             PDF / Dosyayı İndir
                           </a>
                         {% else %}
-                          <p class="text-muted">Bu ders için henüz dosya yüklenmedi.</p>
+                          {% if has_grc_student_pdf %}
+                            <a href="{% url 'grc_student_pdf' course.pk %}" class="btn btn-outline-primary">PDF / Dosyayı İndir</a>
+                          {% else %}
+                            <p class="text-muted">Bu ders için henüz dosya yüklenmedi.</p>
+                          {% endif %}
                         {% endif %}
                         {% if has_grc_answer_key %}
                           <a href="{% url 'grc_answer_key' course.pk %}" class="btn btn-outline-primary">Cevap Anahtarını İndir</a>
