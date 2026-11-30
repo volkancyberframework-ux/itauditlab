@@ -11,9 +11,9 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
-from .grc_answer_keys import DOWNLOAD_CONFIRMATION, import_bundle, key_path
+from .grc_answer_keys import DOWNLOAD_CONFIRMATION, deliver_download_notice, import_bundle, key_path, retry_notices
 from .grcustasi_80_hour_program import PROGRAM_SLUG
-from .models import Course, GRCAnswerKeyAccess, LearningProgram, LearningProgramStep
+from .models import Course, GRCAnswerKeyAccess, GRCAnswerKeyDownload, LearningProgram, LearningProgramStep
 
 
 @override_settings(STATICFILES_STORAGE='django.contrib.staticfiles.storage.StaticFilesStorage')
@@ -54,12 +54,12 @@ class GRCAnswerKeyTests(TestCase):
         self.assertTrue(self.student.is_active)
         self.assertIsNone(GRCAnswerKeyAccess.objects.get().downloaded_at)
 
-    def test_verified_pdf_is_private_and_notifies_only_on_first_download(self):
+    def test_verified_pdf_is_private_and_notifies_for_each_download(self):
         self.make_key()
         record = GRCAnswerKeyAccess.objects.create(user=self.student, course=self.course,
                                                    submitted_at=timezone.now(), verified_by=self.staff)
         self.assertContains(self.client.get(reverse('course_single', args=[self.course.pk])), DOWNLOAD_CONFIRMATION)
-        with patch('core.grc_answer_key_views.deliver_notice') as notice:
+        with patch('core.grc_answer_key_views.deliver_download_notice') as notice:
             with self.captureOnCommitCallbacks(execute=True):
                 first = self.client.post(self.url, {'action': 'download', 'confirmation': DOWNLOAD_CONFIRMATION})
                 self.assertEqual(first.status_code, 200)
@@ -67,9 +67,24 @@ class GRCAnswerKeyTests(TestCase):
                 self.assertIn('no-store', first.headers['Cache-Control'])
                 second = self.client.post(self.url, {'action': 'download', 'confirmation': DOWNLOAD_CONFIRMATION})
                 second.close()
-            notice.assert_called_once_with(record.pk)
+            ids = list(GRCAnswerKeyDownload.objects.order_by('pk').values_list('pk', flat=True))
+            self.assertEqual(len(ids), 2)
+            self.assertEqual([call.args[0] for call in notice.call_args_list], ids)
         record.refresh_from_db()
         self.assertIsNotNone(record.downloaded_at)
+
+    def test_admin_download_creates_telegram_outbox_event(self):
+        self.make_key()
+        self.client.force_login(self.staff)
+        with patch('core.grc_answer_key_views.deliver_download_notice') as notice:
+            with self.captureOnCommitCallbacks(execute=True):
+                response = self.client.post(self.url, {
+                    'action': 'download', 'confirmation': DOWNLOAD_CONFIRMATION,
+                })
+                self.assertEqual(response.status_code, 200)
+                response.close()
+            event = GRCAnswerKeyDownload.objects.get(user=self.staff, course=self.course)
+            notice.assert_called_once_with(event.pk)
 
     def test_missing_or_wrong_confirmation_is_rejected_even_for_staff(self):
         self.make_key()
@@ -82,6 +97,19 @@ class GRCAnswerKeyTests(TestCase):
                     'action': 'download', 'confirmation': entered,
                 }).status_code, 400)
         self.assertIsNone(GRCAnswerKeyAccess.objects.get().downloaded_at)
+
+    def test_failed_telegram_notification_is_retried_without_duplicate_access_alert(self):
+        access = GRCAnswerKeyAccess.objects.create(user=self.student, course=self.course,
+                                                  downloaded_at=timezone.now())
+        event = GRCAnswerKeyDownload.objects.create(user=self.student, course=self.course)
+        with patch('skool.services.send_telegram', side_effect=[False, True]) as send:
+            self.assertFalse(deliver_download_notice(event.pk))
+            self.assertEqual(retry_notices(), 1)
+            self.assertEqual(retry_notices(), 0)
+            self.assertEqual(send.call_count, 2)
+        event.refresh_from_db()
+        access.refresh_from_db()
+        self.assertEqual(access.telegram_sent_at, event.telegram_sent_at)
 
     def test_outside_range_and_unassigned_accounts_are_denied(self):
         course = self.make_course(26)

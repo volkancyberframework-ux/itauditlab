@@ -291,9 +291,9 @@ class MobileSettings(models.Model):
     )
 
     whatsapp_phone = models.CharField(
-        "Volkan WhatsApp numarası", max_length=32, blank=True, default="0032 476 073 171",
+        "Volkan WhatsApp numarası", max_length=32, blank=True, default="+90 534 960 41 09",
         validators=[validate_whatsapp_number],
-        help_text="Ülke koduyla yazın (+32 veya 0032). Boş bırakılırsa iletişim düğmesi gizlenir.",
+        help_text="Ülke koduyla yazın (+90 veya 0090). Boş bırakılırsa iletişim düğmesi gizlenir.",
     )
 
     class Meta:

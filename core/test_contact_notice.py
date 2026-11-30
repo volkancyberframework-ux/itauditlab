@@ -21,7 +21,7 @@ class ContactNoticeTests(TestCase):
         notice = ContactChangeNotice.objects.create(user=self.user)
         for method in (self.client.get, self.client.post):
             self.assertRedirects(method(self.dashboard), self.url, fetch_redirect_response=False)
-        self.assertContains(self.client.get(self.url), '0032 476 073 171')
+        self.assertContains(self.client.get(self.url), '+90 534 960 41 09')
         self.assertEqual(self.client.post(self.url).status_code, 400)
         notice.refresh_from_db(); self.assertIsNone(notice.acknowledged_at)
         self.assertRedirects(self.client.post(self.url, {'understood':'yes'}), self.dashboard, fetch_redirect_response=False)

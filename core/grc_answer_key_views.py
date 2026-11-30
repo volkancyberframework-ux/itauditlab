@@ -7,8 +7,8 @@ from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_http_methods
 
-from .grc_answer_keys import DOWNLOAD_CONFIRMATION, deliver_notice, key_path, matching_step, student_path
-from .models import GRCAnswerKeyAccess
+from .grc_answer_keys import DOWNLOAD_CONFIRMATION, deliver_download_notice, key_path, matching_step, student_path
+from .models import GRCAnswerKeyAccess, GRCAnswerKeyDownload
 
 
 @never_cache
@@ -50,7 +50,8 @@ def answer_key(request, pk):
         if not staff and not record.downloaded_at:
             record.downloaded_at = timezone.now()
             record.save(update_fields=['downloaded_at'])
-            transaction.on_commit(lambda: deliver_notice(record.pk), robust=True)
+        event = GRCAnswerKeyDownload.objects.create(user=user, course=step.course)
+        transaction.on_commit(lambda: deliver_download_notice(event.pk), robust=True)
         return FileResponse(stream, as_attachment=True, filename=asset.name, content_type='application/pdf')
 
 

@@ -10,6 +10,7 @@ from zipfile import ZipFile
 
 from django.conf import settings
 from django.db import transaction
+from django.db.models import Exists, OuterRef
 from django.utils import timezone
 
 from .grcustasi_80_hour_program import PROGRAM_SLUG
@@ -126,10 +127,45 @@ def deliver_notice(record_id):
         return sent
 
 
-def retry_notices():
-    from .models import GRCAnswerKeyAccess
+def deliver_download_notice(download_id):
+    from skool.services import send_telegram
 
+    from .models import GRCAnswerKeyAccess, GRCAnswerKeyDownload
+
+    with transaction.atomic():
+        event = GRCAnswerKeyDownload.objects.select_for_update().select_related('user', 'course').get(pk=download_id)
+        if event.telegram_sent_at:
+            return False
+        try:
+            identity = event.user.email or event.user.get_username()
+            role = 'Yönetici' if event.user.is_staff or event.user.is_superuser else 'Öğrenci'
+            sent = send_telegram(
+                f'📘 GRC Ustası cevap anahtarı indirildi\n'
+                f'{event.course}\n{role}: {identity}\n'
+                f'İndirme: {timezone.localtime(event.created_at):%d.%m.%Y %H:%M %Z}'
+            )
+        except Exception:
+            logger.warning('Cevap anahtarı Telegram bildirimi beklemede (indirme %s).', download_id)
+            return False
+        if sent:
+            event.telegram_sent_at = timezone.now()
+            event.save(update_fields=['telegram_sent_at'])
+            GRCAnswerKeyAccess.objects.filter(
+                user=event.user, course=event.course, telegram_sent_at__isnull=True,
+            ).update(telegram_sent_at=event.telegram_sent_at)
+        return sent
+
+
+def retry_notices():
+    from .models import GRCAnswerKeyAccess, GRCAnswerKeyDownload
+
+    event_ids = list(GRCAnswerKeyDownload.objects.filter(telegram_sent_at__isnull=True)
+                     .order_by('created_at').values_list('pk', flat=True)[:100])
+    sent = sum(deliver_download_notice(pk) for pk in event_ids)
+    has_download_event = GRCAnswerKeyDownload.objects.filter(
+        user_id=OuterRef('user_id'), course_id=OuterRef('course_id'),
+    )
     ids = list(GRCAnswerKeyAccess.objects.filter(
-        downloaded_at__isnull=False, telegram_sent_at__isnull=True,
+        ~Exists(has_download_event), downloaded_at__isnull=False, telegram_sent_at__isnull=True,
     ).order_by('downloaded_at').values_list('pk', flat=True)[:100])
-    return sum(deliver_notice(pk) for pk in ids)
+    return sent + sum(deliver_notice(pk) for pk in ids)

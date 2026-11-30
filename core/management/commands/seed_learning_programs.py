@@ -1,5 +1,6 @@
 from django.core.management.base import BaseCommand
 
+from core.mentorship_note import with_mentorship_note
 from core.models import Course, LearningProgram, LearningProgramStep
 from core.program_schedules import PROGRAM_SCHEDULES
 
@@ -24,6 +25,11 @@ class Command(BaseCommand):
                 if cover and course.image.name != cover:
                     course.image = cover
                     course.save(update_fields=("image",))
+                if slug in ('normal', 'normallong'):
+                    description = with_mentorship_note(course.description)
+                    if description != course.description:
+                        course.description = description
+                        course.save(update_fields=['description'])
                 LearningProgramStep.objects.get_or_create(
                     program=program,
                     course=course,

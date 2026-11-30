@@ -7,12 +7,12 @@ def whatsapp_number(value):
         return ''
     value = value.strip()
     if not re.fullmatch(r'\+?[0-9 ()-]+', value):
-        raise ValidationError('Telefon numarasını ülke koduyla yazın. Örnek: +32 476 073 171.')
+        raise ValidationError('Telefon numarasını ülke koduyla yazın. Örnek: +90 534 960 41 09.')
     digits = re.sub(r'[^0-9]', '', value)
     if digits.startswith('00'):
         digits = digits[2:]
     if not re.fullmatch(r'[1-9][0-9]{7,14}', digits):
-        raise ValidationError('Telefon numarasını ülke koduyla yazın. Örnek: +32 476 073 171.')
+        raise ValidationError('Telefon numarasını ülke koduyla yazın. Örnek: +90 534 960 41 09.')
     return digits
 
 

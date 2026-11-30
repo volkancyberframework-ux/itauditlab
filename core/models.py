@@ -719,3 +719,11 @@ class GRCAnswerKeyAccess(models.Model):
         verbose_name = 'GRC cevap anahtarı erişimi'
         verbose_name_plural = 'GRC cevap anahtarı erişimleri'
         constraints = [models.UniqueConstraint(fields=('user', 'course'), name='unique_grc_answer_key_access')]
+
+
+class GRCAnswerKeyDownload(models.Model):
+    """One durable Telegram outbox item per authorized PDF request."""
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    course = models.ForeignKey(Course, on_delete=models.CASCADE)
+    created_at = models.DateTimeField(auto_now_add=True)
+    telegram_sent_at = models.DateTimeField(null=True, blank=True, db_index=True)
