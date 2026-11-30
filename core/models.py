@@ -428,6 +428,8 @@ class CourseFAQ(models.Model):
 class CustomUser(AbstractUser):
     last_account_access_at = models.DateTimeField('Son doğrulanmış hesap erişimi', null=True, blank=True, db_index=True)
     inactivity_disabled_at = models.DateTimeField('20 gün hareketsizlik nedeniyle pasife alınma', null=True, blank=True)
+    enrollment_locked_until = models.DateTimeField('Hızlı kayıt kilidi bitişi', null=True, blank=True, editable=False)
+    enrollment_attempt_window = models.JSONField(default=dict, blank=True, editable=False)
 
     is_mobile = models.BooleanField(
         "Mobile", default=False, db_index=True,

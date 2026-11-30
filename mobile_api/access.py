@@ -7,10 +7,14 @@ from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 from rest_framework_simplejwt.settings import api_settings
 from rest_framework_simplejwt.tokens import RefreshToken
 
+from core.enrollment_lock import LOCK_MESSAGE, is_enrollment_locked
+
 
 def check_mobile_access(user):
     if not user or not user.is_active or not user.is_mobile:
         raise PermissionDenied("Bu hesap için mobil erişim açık değil.")
+    if is_enrollment_locked(user):
+        raise PermissionDenied(LOCK_MESSAGE)
     if not user.mobile_email_verified:
         raise PermissionDenied("E-postanı doğrulayarak giriş yap. Doğrulama e-postasını tekrar gönderebilirsin.")
     if user.mobile_last_date and user.mobile_last_date < timezone.localdate():

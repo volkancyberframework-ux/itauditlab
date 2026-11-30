@@ -102,8 +102,13 @@ def about_view(request):
 
 
 def custom_login_view(request):
-    if request.method == "GET" and request.user.is_authenticated:
-        return redirect("dashboard_student")
+    from .enrollment_lock import LOCK_MESSAGE, is_enrollment_locked
+
+    if request.method == "GET":
+        if request.user.is_authenticated:
+            return redirect("dashboard_student")
+        if request.session.get('enrollment_lock_notice', 0) > timezone.now().timestamp():
+            return render(request, "login.html", {"error": LOCK_MESSAGE}, status=403)
 
     if request.method == "POST":
         email = (request.POST.get("email") or "").strip().lower()
@@ -126,6 +131,8 @@ def custom_login_view(request):
             user = None
 
         if user is not None:
+            if is_enrollment_locked(user):
+                return render(request, "login.html", {"error": LOCK_MESSAGE}, status=403)
             login(request, user)
 
             if getattr(user, "is_first_login", False):
@@ -546,21 +553,33 @@ def dashboard_student(request):
         course_id = request.POST.get('course_id')
         course = get_object_or_404(Course, pk=course_id, dashboard_activated=True)
 
-        if not user.can_enroll(course):
-            messages.error(request, "Enroll olamadınız. Uygun Katıl seviyesine yükseltin.")
-            return redirect('/dashboard-student/#allCourses')
-
+        from django.db import transaction
+        from .enrollment_lock import enrollment_lock_response, register_attempt
         from .progress_views import guard_response
-        warning = guard_response(request, course)
-        if warning is not None:
-            return warning
-        item, _ = Enrollment.objects.get_or_create(user=user, course=course)
-        if item.is_automatic or item.is_archived:
-            item.is_automatic = False
-            item.is_archived = False
-            item.restored_from_access = False
-            item.enrolled_at = timezone.now()
-            item.save(update_fields=["is_automatic", "enrolled_at", "is_archived", "restored_from_access"])
+
+        with transaction.atomic():
+            # Serialize manual registrations by student across tabs and workers.
+            user = User.objects.select_for_update().get(pk=user.pk)
+            if not user.is_active:
+                logout(request)
+                return redirect("login")
+            if register_attempt(user, course):
+                return enrollment_lock_response(request, user.enrollment_locked_until)
+
+            if not user.can_enroll(course):
+                messages.error(request, "Enroll olamadınız. Uygun Katıl seviyesine yükseltin.")
+                return redirect('/dashboard-student/#allCourses')
+
+            warning = guard_response(request, course)
+            if warning is not None:
+                return warning
+            item, _ = Enrollment.objects.get_or_create(user=user, course=course)
+            if item.is_automatic or item.is_archived:
+                item.is_automatic = False
+                item.is_archived = False
+                item.restored_from_access = False
+                item.enrolled_at = timezone.now()
+                item.save(update_fields=["is_automatic", "enrolled_at", "is_archived", "restored_from_access"])
         return redirect('/dashboard-student/#currentlyLearning')
 
     # Görünecek kurslar (dil + dashboard_activated)

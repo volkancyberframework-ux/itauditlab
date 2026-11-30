@@ -113,6 +113,7 @@ MIDDLEWARE = [
 
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'core.enrollment_lock.EnrollmentLockMiddleware',
     'core.middleware.FirstLoginPasswordMiddleware',
     'core.contact_notice.ContactNoticeMiddleware',
     'landing.language.PublicLanguageMiddleware',
