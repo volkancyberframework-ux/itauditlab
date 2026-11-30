@@ -372,7 +372,11 @@
                     <div class="tab-pane fade" id="description" role="tabpanel" aria-labelledby="description-tab">
                       <div class="mb-4">
                         <h3 class="mb-2">Ders Açıklaması</h3>
-                        <p>{{ course.description|linebreaks }}</p>
+                        {% if has_grc_answer_key %}
+                          {{ course.description|urlize|linebreaks }}
+                        {% else %}
+                          <p>{{ course.description|linebreaks }}</p>
+                        {% endif %}
                       </div>
                       <div class="mb-4">
                         <h3 class="mb-2">Ders Dosyaları</h3>
@@ -382,6 +386,9 @@
                           </a>
                         {% else %}
                           <p class="text-muted">Bu ders için henüz dosya yüklenmedi.</p>
+                        {% endif %}
+                        {% if has_grc_answer_key %}
+                          <a href="{% url 'grc_answer_key' course.pk %}" class="btn btn-outline-primary">Cevap Anahtarını İndir</a>
                         {% endif %}
                       </div>
                     </div>

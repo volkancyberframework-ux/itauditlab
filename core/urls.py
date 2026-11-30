@@ -13,6 +13,7 @@ from .views import (
     coming_soon_view
 )
 from . import views_store
+from .grc_answer_key_views import answer_key
 
 
 urlpatterns = [
@@ -29,6 +30,7 @@ urlpatterns = [
     path("newsletter-popup-lead/", views.newsletter_popup_lead, name="newsletter_popup_lead"),
     path("kamplar/", views.bootcamps_view, name="bootcamps"),
     path('course-single/<int:pk>/', views.course_single, name='course_single'),
+    path('course-single/<int:pk>/cevap-anahtari/', answer_key, name='grc_answer_key'),
     path('course-single/<int:pk>/birebir-talep/', views.mentorship_request, name='mentorship_request'),
     path('gorusme/<int:request_id>/', views.student_meeting_calendar, name='student_meeting_calendar'),
     path('gorusme/<int:request_id>/saatler/', views.student_meeting_slots, name='student_meeting_slots'),

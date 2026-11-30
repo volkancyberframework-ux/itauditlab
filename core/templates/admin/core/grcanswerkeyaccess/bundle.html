@@ -1,0 +1,13 @@
+{% extends 'admin/base_site.html' %}
+{% block content %}
+  <p>Özel depoda hazır cevap anahtarı sayısı <strong>{{ ready_count }} / {{ total }}</strong>.</p>
+  <p>Teslim kuralları güncellenmiş ders sayısı <strong>{{ lessons_updated }} / {{ total }}</strong>.</p>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="form-row">
+      <label for="grc-bundle">Eğitmen ZIP paketi veya parçası</label>
+      <input id="grc-bundle" name="bundle" type="file" accept=".zip,application/zip" required>
+    </div>
+    <div class="submit-row"><input type="submit" value="Doğrula ve yükle" class="default"></div>
+  </form>
+{% endblock %}

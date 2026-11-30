@@ -699,3 +699,23 @@ class FirstLoginServiceConsent(models.Model):
 
     def __str__(self):
         return f'{self.user} · {self.version}'
+
+
+class GRCAnswerKeyAccess(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    course = models.ForeignKey(Course, on_delete=models.PROTECT)
+    declared_at = models.DateTimeField(auto_now_add=True)
+    submitted_at = models.DateTimeField('Doğrulanan e-posta gönderim zamanı', null=True, blank=True)
+    verified_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True,
+                                    blank=True, related_name='verified_grc_answer_keys')
+    downloaded_at = models.DateTimeField(null=True, blank=True, db_index=True)
+    telegram_sent_at = models.DateTimeField(null=True, blank=True)
+    violation_note = models.TextField('İhlal kanıtı ve değerlendirme notu', blank=True)
+    suspended_at = models.DateTimeField(null=True, blank=True)
+    suspended_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True,
+                                     blank=True, related_name='suspended_grc_answer_keys')
+
+    class Meta:
+        verbose_name = 'GRC cevap anahtarı erişimi'
+        verbose_name_plural = 'GRC cevap anahtarı erişimleri'
+        constraints = [models.UniqueConstraint(fields=('user', 'course'), name='unique_grc_answer_key_access')]

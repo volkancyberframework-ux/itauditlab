@@ -74,6 +74,12 @@ class Command(BaseCommand):
             self.stdout.write(f'Program ihlali sabah bildirimi: {count}')
         except Exception as exc:
             self.stderr.write(self.style.WARNING(f'Program ihlali bildirimi gönderilemedi: {type(exc).__name__}'))
+        try:
+            from core.grc_answer_keys import retry_notices
+            count = retry_notices()
+            self.stdout.write(f'Cevap anahtarı Telegram yeniden denemeleri: {count}')
+        except Exception as exc:
+            self.stderr.write(self.style.WARNING(f'Cevap anahtarı bildirimi bekliyor: {type(exc).__name__}'))
         # Persist monitoring independently of normal course-release email delivery.
         from core.student_monitoring import capture_snapshot
         snapshot, created = capture_snapshot()

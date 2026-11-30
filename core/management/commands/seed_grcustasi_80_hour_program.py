@@ -9,6 +9,7 @@ from core.grcustasi_80_hour_program import (
     PROGRAM_SLUG,
     lesson_day_offsets,
 )
+from core.grc_answer_keys import DESCRIPTION, LESSONS_WITH_KEYS
 from core.models import Course, LearningProgram, LearningProgramStep
 
 
@@ -48,7 +49,7 @@ class Command(BaseCommand):
                 "english_name": "",
                 "duration": timedelta(hours=1),
                 "difficulty": self._difficulty(number),
-                "description": description,
+                "description": DESCRIPTION if number in LESSONS_WITH_KEYS else description,
                 "dashboard_activated": False,
                 "main_page_activated": False,
                 "is_english": False,

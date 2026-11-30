@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="container py-6">
+  <p><a href="{% url 'course_single' course.pk %}#description">Derse dön</a></p>
+  <h1>Cevap anahtarını indir</h1>
+  <p>{{ course }}</p>
+  <div class="alert alert-warning" role="note">
+    <p><strong>Volkan’a kendi çalışmanı göndermeden cevap anahtarını indirme.</strong></p>
+    <p>Çalışmanı göndermeden cevap anahtarını açarsan hesabın askıya alınır.
+       Volkan ile 90 dakikalık birebir görüşme planlamadan kalan derslere devam edemezsin.</p>
+  </div>
+  <p>Çalışmanı <a href="mailto:{{ email }}">{{ email }}</a> adresine gönder.
+     Volkan çalışmanı inceleyerek performansını takip edecek ve önemli bir durum olursa sana ulaşacak.</p>
+  {% if not available %}
+    <p>Cevap anahtarı henüz yüklenmedi.</p>
+  {% elif staff_preview or record.submitted_at and record.verified_by_id %}
+    {% if not staff_preview %}<p>E-posta teslimin doğrulandı. Cevap anahtarını kendi değerlendirmen için kullanabilirsin.</p>{% endif %}
+    <form method="post">{% csrf_token %}
+      <button name="action" value="download" class="btn btn-primary">Cevap Anahtarını İndir</button>
+    </form>
+  {% elif record %}
+    <p>Gönderim beyanın kaydedildi. E-posta teslimin doğrulanınca indirme açılacak.</p>
+  {% else %}
+    <form method="post">{% csrf_token %}
+      <div class="form-check mb-3">
+        <input class="form-check-input" id="grc-submitted" name="submitted" value="yes" type="checkbox" required>
+        <label for="grc-submitted">Bu çalışmayı yaptım ve önce Volkan’a e-posta olarak gönderdim.</label>
+      </div>
+      <button name="action" value="declare" class="btn btn-primary">Gönderimimi Bildir</button>
+    </form>
+  {% endif %}
+</main>
+{% endblock %}

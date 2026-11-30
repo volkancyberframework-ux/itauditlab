@@ -335,6 +335,8 @@ def course_single(request, pk):
             if not first_video_url and sub.bunny_iframe_url:
                 first_video_url = sub.bunny_iframe_url
 
+    from .grc_answer_keys import matching_step
+
     # Flags for template
     can_access_test = True if not is_test else True  # passed above
     return render(request, "course-single.html", {
@@ -345,6 +347,7 @@ def course_single(request, pk):
         "is_test": is_test,
         "can_access_test": can_access_test,
         "show_orientation": show_orientation,
+        "has_grc_answer_key": is_test and matching_step(course.pk) is not None,
     })
 
 

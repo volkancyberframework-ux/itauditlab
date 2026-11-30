@@ -1,0 +1,272 @@
+{
+  "27": {
+    "name": "GRC_Ustasi_027_Denetim_Kaniti_ve_Kontrol_Testi_Cevap_Anahtari.pdf",
+    "bytes": 2581058,
+    "sha256": "0bacabf79e3a0439cad27e6320da0ebe23a6a06a35dbcf36e4b341b45bcb8a62"
+  },
+  "28": {
+    "name": "GRC_Ustasi_028_Uygulama_Denetim_Evreni_ve_Yillik_Plan_Cevap_Anahtari.pdf",
+    "bytes": 2559023,
+    "sha256": "2716c5b40204db475a0be7e14aee1fab22c08365b5619ac9365341bcade78e75"
+  },
+  "29": {
+    "name": "GRC_Ustasi_029_Uygulama_Surec_Yuruyusu_ve_Gorusme_Hazirligi_Cevap_Anahtari.pdf",
+    "bytes": 2534007,
+    "sha256": "a5247d7ec06461283576946185b8ab4d35e13e72c52663196626a55ba23aa093"
+  },
+  "30": {
+    "name": "GRC_Ustasi_030_Uygulama_Populasyon_Ornekleme_ve_Kanit_Guvenilirligi_Cevap_Anahtari.pdf",
+    "bytes": 2539566,
+    "sha256": "c4c658d51aed80ba488dbe51e737f0caaaf3fca212eda51e491ee8a2b340ac7c"
+  },
+  "31": {
+    "name": "GRC_Ustasi_031_Uygulama_Kontrol_Tasarimi_ve_Calisma_Etkinligi_Cevap_Anahtari.pdf",
+    "bytes": 2500425,
+    "sha256": "08cc46d55a71db6d9fddfaba5bea214c9088670fdea3cda2f9442bcf3accf0a8"
+  },
+  "32": {
+    "name": "GRC_Ustasi_032_Uygulama_Calisma_Kagidi_ve_Bulgu_Yazimi_Cevap_Anahtari.pdf",
+    "bytes": 2498902,
+    "sha256": "1dc53f13960b3ce52fdcc67c46e17c40cf029ac9a87c5413f714140679bad55f"
+  },
+  "33": {
+    "name": "GRC_Ustasi_033_Vaka_Yonetimin_Bulguya_Itirazi_Cevap_Anahtari.pdf",
+    "bytes": 2499350,
+    "sha256": "bfe97da489b258abf1a61aba7c8af846ba7f2c49e566243e347a19322e207c14"
+  },
+  "34": {
+    "name": "GRC_Ustasi_034_Vaka_Guvenilir_Olmayan_Kanit_ve_Eksik_Populasyon_Cevap_Anahtari.pdf",
+    "bytes": 2490356,
+    "sha256": "cd47a0cc97b2fce9c863e3b729c54264f29d2c845e549f847f12af4e3322565a"
+  },
+  "35": {
+    "name": "GRC_Ustasi_035_Vaka_Kontrol_Var_Ama_Calismiyor_Cevap_Anahtari.pdf",
+    "bytes": 2493922,
+    "sha256": "f864f5b92511d539049fd4ed4949b21b13d9624b1f129dd5ae5c0ceb25ca88a0"
+  },
+  "36": {
+    "name": "GRC_Ustasi_036_ISO_27001_Yonetim_Sistemi_Yaklasimi_Cevap_Anahtari.pdf",
+    "bytes": 2496165,
+    "sha256": "8c8f3f06c15ab7ff67fa61a0a1b5d0cf8e6a70a4db2e3b2a954aef26f972083d"
+  },
+  "37": {
+    "name": "GRC_Ustasi_037_CISA_Alanlari_ve_Denetci_Dusunce_Yapisi_Cevap_Anahtari.pdf",
+    "bytes": 2494266,
+    "sha256": "79867b88bc60869a0db59060afb9ead9525cee3fc0d9fc2dc04e80f607c0821a"
+  },
+  "38": {
+    "name": "GRC_Ustasi_038_Uygulama_BGYS_Kapsami_ve_Kurum_Baglami_Cevap_Anahtari.pdf",
+    "bytes": 2490283,
+    "sha256": "607cc30118d1784bb0f37446453b319e992ee5c5e165a9425e31f6a83489f6f0"
+  },
+  "39": {
+    "name": "GRC_Ustasi_039_Uygulama_Risk_Isleme_Plani_ve_Uygulanabilirlik_Bildirgesi_Cevap_Anahtari.pdf",
+    "bytes": 2497724,
+    "sha256": "5415076e2b31694f8229b9c33e14f8cba0b850c0252f10f820d03c1138495857"
+  },
+  "40": {
+    "name": "GRC_Ustasi_040_Uygulama_Ic_Denetim_ve_Uygunsuzluk_Cevap_Anahtari.pdf",
+    "bytes": 2492147,
+    "sha256": "ad9b63f8040de68ea7f7879e446a6fd46e3627a6b863293569be4e41308ca48c"
+  },
+  "41": {
+    "name": "GRC_Ustasi_041_Uygulama_Yonetimin_Gozden_Gecirmesi_ve_Duzeltici_Faaliyet_Cevap_Anahtari.pdf",
+    "bytes": 2489308,
+    "sha256": "c4607cfeeb13017a0afa3fe39e7c7f541f3c3dc02afda2866dc14666791de28d"
+  },
+  "42": {
+    "name": "GRC_Ustasi_042_Vaka_Once_Risk_mi_Once_Kontrol_mu_Cevap_Anahtari.pdf",
+    "bytes": 2495517,
+    "sha256": "2dfc21c778926fa5a432b9c2ef472b48bf2c2bf82985d97580859d308af2762d"
+  },
+  "43": {
+    "name": "GRC_Ustasi_043_Vaka_Buyuk_veya_Kucuk_Uygunsuzluk_Cevap_Anahtari.pdf",
+    "bytes": 2486642,
+    "sha256": "3ce0daea058a3e14c030031db1e1c757635b0c8761ab038890b51db664fcb087"
+  },
+  "44": {
+    "name": "GRC_Ustasi_044_NIST_CIS_ve_COBIT_ile_Yonetisim_Cevap_Anahtari.pdf",
+    "bytes": 2475809,
+    "sha256": "d55cd49cdefbff6793b2dd918117b138f615933a6183a16cd9a4dd1d501816ed"
+  },
+  "45": {
+    "name": "GRC_Ustasi_045_Guvenlik_Operasyonlari_Dayaniklilik_ve_Ucuncu_Taraf_Cevap_Anahtari.pdf",
+    "bytes": 2476755,
+    "sha256": "a6d206be9f98b15eb6668406bfce583966ac13e05f1298f2430982db28bcd4cf"
+  },
+  "46": {
+    "name": "GRC_Ustasi_046_Uygulama_Cerceve_Eslestirme_Cevap_Anahtari.pdf",
+    "bytes": 2476395,
+    "sha256": "1b4de12705b572d034b3e530b33d1c636528659db5b81965b8af44659f5ead06"
+  },
+  "47": {
+    "name": "GRC_Ustasi_047_Uygulama_Fidye_Yazilimi_ve_Olay_Kanitlari_Cevap_Anahtari.pdf",
+    "bytes": 2476049,
+    "sha256": "bfe2ac814ba4e6e70ce37401e471588e4dc6c4e448cc27a41d9fd4a9c1a1e11c"
+  },
+  "48": {
+    "name": "GRC_Ustasi_048_Uygulama_Yedekleme_Felaket_Kurtarma_ve_Is_Surekliligi_Cevap_Anahtari.pdf",
+    "bytes": 2475770,
+    "sha256": "7adcdc8091e0992b4c01acfae2f49e3025ac48c9c3eceda7079158cb6b70600a"
+  },
+  "49": {
+    "name": "GRC_Ustasi_049_Uygulama_Ucuncu_Taraf_Durum_Tespiti_Cevap_Anahtari.pdf",
+    "bytes": 2475687,
+    "sha256": "615ff7ed531a908a324109dc2f1e5c9523adafac02a5f2e0b83f558243f15012"
+  },
+  "50": {
+    "name": "GRC_Ustasi_050_Vaka_Yedek_Var_Geri_Donus_Testi_Yok_Cevap_Anahtari.pdf",
+    "bytes": 2475780,
+    "sha256": "1b1840eb740ba8c92b757151fbddad0b7e2fc7eafc1639291cb86c1cf33a82a0"
+  },
+  "51": {
+    "name": "GRC_Ustasi_051_Vaka_Tedarikci_Kaynakli_Veri_Ihlali_Cevap_Anahtari.pdf",
+    "bytes": 2474740,
+    "sha256": "4d6e0400ef0f4d24172b5097aeb785a55b957517cedeb8d9bd88805d54e3407f"
+  },
+  "52": {
+    "name": "GRC_Ustasi_052_Vaka_Yonetim_Kuruluna_Risk_Raporlama_Cevap_Anahtari.pdf",
+    "bytes": 2474784,
+    "sha256": "b0b8f5812281b6319afd6f41d123a91af9f20037cd70ac1113478658cafb77ab"
+  },
+  "53": {
+    "name": "GRC_Ustasi_053_Uygulama_NovaBank_Kullanici_Populasyonu_Cevap_Anahtari.pdf",
+    "bytes": 2475622,
+    "sha256": "778587ce321eeb66d48bb55012dd589c6187b7ce1b5e07e5395b4bbfba0a0e3a"
+  },
+  "54": {
+    "name": "GRC_Ustasi_054_Vaka_NovaBank_Eski_Calisan_Hesabi_Cevap_Anahtari.pdf",
+    "bytes": 2475366,
+    "sha256": "29595a3a9f90033ec2dfb96770725ecbd618ecf0e517b8763bc9a3fa5c7e8a5e"
+  },
+  "55": {
+    "name": "GRC_Ustasi_055_Uygulama_ExertaBank_Ucuncu_Taraf_Veri_Akisi_Cevap_Anahtari.pdf",
+    "bytes": 2476870,
+    "sha256": "46c8a981442c5c0eaaa91be44a0edfd337f41902a88e123956d078371b7a8e96"
+  },
+  "56": {
+    "name": "GRC_Ustasi_056_Vaka_ExertaBank_Sinir_Otesi_Veri_Aktarimi_Cevap_Anahtari.pdf",
+    "bytes": 2476352,
+    "sha256": "5516683bc52400faa4530d2739480f5a7d0efa5a573024b7322b080e0112d3f1"
+  },
+  "57": {
+    "name": "GRC_Ustasi_057_Uygulama_Zeugma_Sigorta_Tasima_Envanteri_Cevap_Anahtari.pdf",
+    "bytes": 2474796,
+    "sha256": "d3421e6d78933752d1e08ffa195571d8159c50433b39736b99cda30da645a5a4"
+  },
+  "58": {
+    "name": "GRC_Ustasi_058_Vaka_Zeugma_Sigorta_Goc_Yonetimi_Cevap_Anahtari.pdf",
+    "bytes": 2475712,
+    "sha256": "9f1787bcd9340dedea21395613549076be96d6b2a378993b5bca270275991225"
+  },
+  "59": {
+    "name": "GRC_Ustasi_059_Uygulama_S3_Disa_Aciklik_Testi_Cevap_Anahtari.pdf",
+    "bytes": 2486895,
+    "sha256": "4b0aa20cabb1b5cd51f37a917df68768a1b559e27fd2e7550c08f15cf88be21d"
+  },
+  "60": {
+    "name": "GRC_Ustasi_060_Vaka_Hassas_Verinin_Internete_Acilmasi_Cevap_Anahtari.pdf",
+    "bytes": 2483792,
+    "sha256": "19e26a814fee1efc1145398d3c1557783667efd7c86553347b6f82e93954183d"
+  },
+  "61": {
+    "name": "GRC_Ustasi_061_Uygulama_CloudTrail_Kayit_Incelemesi_Cevap_Anahtari.pdf",
+    "bytes": 2482774,
+    "sha256": "a2051da5dec450c571e0ccc046d7879b0a68afe8410173650f154acdd64ea75b"
+  },
+  "62": {
+    "name": "GRC_Ustasi_062_Vaka_Kayitlarin_Kapatildigi_Guvenlik_Olayi_Cevap_Anahtari.pdf",
+    "bytes": 2475075,
+    "sha256": "3425d7f778b40d32915292a5bf9081190f5e5eb0a8bb32fe9b4cf6219aa1bae6"
+  },
+  "63": {
+    "name": "GRC_Ustasi_063_Uygulama_MFA_ve_Ayricalikli_Hesap_Testi_Cevap_Anahtari.pdf",
+    "bytes": 2484595,
+    "sha256": "44df22a2a9610f39a431b4570d4330e72ff148185aaad7506fb2cebff980ebe1"
+  },
+  "64": {
+    "name": "GRC_Ustasi_064_Vaka_Asiri_Yonetici_Yetkisi_Cevap_Anahtari.pdf",
+    "bytes": 2475246,
+    "sha256": "7c2f37d15148ed079b488a9bc3d8f233343b07c8dddc0811e30de144636a59d0"
+  },
+  "65": {
+    "name": "GRC_Ustasi_065_Uygulama_Guvenlik_Grubu_ve_Internet_Erisimi_Cevap_Anahtari.pdf",
+    "bytes": 2475682,
+    "sha256": "635411318185ef4dfe7c89de82db398921c4ddb22fabd3bd219e7b1d5983eb86"
+  },
+  "66": {
+    "name": "GRC_Ustasi_066_Vaka_Internete_Acik_Kritik_Servis_Cevap_Anahtari.pdf",
+    "bytes": 2477654,
+    "sha256": "132b40d4ccf61d35504fb5f038b1f163645a6c2f479accf4e153893a850219b5"
+  },
+  "67": {
+    "name": "GRC_Ustasi_067_Uygulama_Sifreleme_Anahtar_ve_Sir_Yonetimi_Cevap_Anahtari.pdf",
+    "bytes": 2475820,
+    "sha256": "2458ce9e50f2a7a1070ec98432963df6035c0840797efba9bed2e0fe481b0e89"
+  },
+  "68": {
+    "name": "GRC_Ustasi_068_Vaka_Sifrelenmemis_Hassas_Veri_Cevap_Anahtari.pdf",
+    "bytes": 2475466,
+    "sha256": "9404a8a6e3e618c8cfa7caf146d9b4a314bcad76fd3a5c0b1269b2a6e582ed0a"
+  },
+  "69": {
+    "name": "GRC_Ustasi_069_Uygulama_Yedekleme_Yapilandirmasi_ve_Geri_Donus_Kaniti_Cevap_Anahtari.pdf",
+    "bytes": 2475408,
+    "sha256": "f9bcb168aefe297a151d59fffec1e9aa993e221c7ecf7f43e09a002ea6e54f56"
+  },
+  "70": {
+    "name": "GRC_Ustasi_070_Vaka_Basarisiz_Kurtarma_Testi_Cevap_Anahtari.pdf",
+    "bytes": 2475353,
+    "sha256": "d91e07e1e4771d861ec9fed25cf5d88b3a023648cae42a45c3871c1c6becdfc8"
+  },
+  "71": {
+    "name": "GRC_Ustasi_071_Uygulama_Tam_Denetim_Calisma_Kagidi_Cevap_Anahtari.pdf",
+    "bytes": 2482765,
+    "sha256": "9de86bee58bc9f274bb8728aea88608d2fbe4fc399d1ecbfd1e2d333f00bb03b"
+  },
+  "72": {
+    "name": "GRC_Ustasi_072_Vaka_Yonetim_Cevabi_ve_Bulgu_Kapatma_Cevap_Anahtari.pdf",
+    "bytes": 2482892,
+    "sha256": "ca791962b5d1a1846547318612e0896997210a0e49b3135932097dfa11649ab9"
+  },
+  "73": {
+    "name": "GRC_Ustasi_073_Denetimde_Teknik_Ingilizce_Cevap_Anahtari.pdf",
+    "bytes": 2500398,
+    "sha256": "349ed5db010f8017f316048983232988f3183cb3bc0c2ba972a254d51c18eb63"
+  },
+  "74": {
+    "name": "GRC_Ustasi_074_Kariyer_Konumlandirmasi_ve_Sertifika_Yolu_Cevap_Anahtari.pdf",
+    "bytes": 2505969,
+    "sha256": "2241e8964842aa86640494bcae70f73cd3642725837773184b2e3fd19daca0f2"
+  },
+  "75": {
+    "name": "GRC_Ustasi_075_Uygulama_Ingilizce_Kanit_Talebi_Cevap_Anahtari.pdf",
+    "bytes": 2494095,
+    "sha256": "9d3e79b52ab427b780d89324e8537243f6e738f2aa7e0a8d20be0851bb2ff79e"
+  },
+  "76": {
+    "name": "GRC_Ustasi_076_Uygulama_Ingilizce_Bulgu_ve_Yonetici_Ozeti_Cevap_Anahtari.pdf",
+    "bytes": 2505091,
+    "sha256": "6d753aaa006eef2c7c48e3ec0e5428dc7b7c2f2293a8370d0427ed370a5ede1d"
+  },
+  "77": {
+    "name": "GRC_Ustasi_077_Uygulama_Ozgecmis_ve_LinkedIn_Hikayeleri_Cevap_Anahtari.pdf",
+    "bytes": 2497588,
+    "sha256": "e96c1fe7bec836924dbb3b1bac68095c40022a4f3cee175d1955a7e9924285e7"
+  },
+  "78": {
+    "name": "GRC_Ustasi_078_Uygulama_Mulakat_ve_Sertifika_Calisma_Plani_Cevap_Anahtari.pdf",
+    "bytes": 2502803,
+    "sha256": "fd7a9749abedf08e62fce327ef9cc966bb14e822064f34806e8a9f1bc9e220a8"
+  },
+  "79": {
+    "name": "GRC_Ustasi_079_Vaka_Zor_Paydas_ve_Kapanis_Toplantisi_Cevap_Anahtari.pdf",
+    "bytes": 2494290,
+    "sha256": "a3584af742fd72dfd51574af953ea76290c5fdddee563b0fb2d8ff670dc2ab99"
+  },
+  "80": {
+    "name": "GRC_Ustasi_080_Vaka_Final_Denetim_Hikayesi_ve_Mulakat_Provasi_Cevap_Anahtari.pdf",
+    "bytes": 2500248,
+    "sha256": "8881440f4f4ec9834c756a2484b22844932b10ad24982cb494abe8e1257d2eec"
+  }
+}

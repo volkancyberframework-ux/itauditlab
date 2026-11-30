@@ -1,0 +1,7 @@
+{% extends 'admin/change_list.html' %}
+{% block object-tools-items %}
+  {% if request.user.is_superuser %}
+    <li><a href="{% url 'admin:grc_answer_key_bundle' %}">Cevap anahtarı ZIP paketi yükle</a></li>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}
