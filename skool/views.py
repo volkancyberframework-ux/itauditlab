@@ -2,6 +2,7 @@ import hmac
 import json
 import logging
 from datetime import timedelta
+from difflib import SequenceMatcher, get_close_matches
 from urllib.parse import parse_qs, urlparse
 from zoneinfo import ZoneInfo
 
@@ -11,6 +12,7 @@ from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.db import transaction
+from django.db.models.functions import Lower
 from django.http import FileResponse, Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -497,20 +499,38 @@ def set_telegram_account_access(email, active):
     except ValidationError:
         return "Geçerli bir e-posta adresi girin."
 
+    users = get_user_model().objects
     with transaction.atomic():
-        accounts = get_user_model().objects.select_for_update().filter(email__iexact=email)
-        matches = list(accounts.order_by("pk")[:2])
-        if not matches:
-            return f"{email}: Hesap bulunamadı."
+        matches = list(users.select_for_update().filter(email__iexact=email).order_by("pk")[:2])
         if len(matches) > 1:
             return f"{email}: Birden fazla hesap bulundu. Hesap durumu değiştirilmedi."
-        account = matches[0]
-        state = "etkin" if active else "devre dışı"
-        if account.is_active == active:
-            return f"{email}: Hesap zaten {state}."
-        account.is_active = active
-        account.save(update_fields=["is_active"])
-    return f"{email}: Hesap {state}."
+        if matches:
+            account = matches[0]
+            state = "etkin" if active else "devre dışı"
+            if account.is_active == active:
+                return f"{email}: Hesap zaten {state}."
+            account.is_active = active
+            account.save(update_fields=["is_active"])
+            return f"{email}: Hesap {state}."
+
+    email = email.lower()
+    local_part = email.split("@", 1)[0]
+    similarity = SequenceMatcher(b=local_part, autojunk=False)
+    candidates = users.filter(email__contains="@").order_by().values_list(Lower("email"), flat=True).distinct()
+
+    def similar_addresses():
+        for address in candidates.iterator():
+            similarity.set_seq1(address.split("@", 1)[0])
+            if similarity.ratio() >= 0.65:
+                yield address
+
+    suggestions = get_close_matches(email, similar_addresses(), n=3, cutoff=0.8)
+    if not suggestions:
+        return f"{email}: Hesap bulunamadı."
+    command = "enable" if active else "disable"
+    prompt = "Bunu mu demek istediniz?" if len(suggestions) == 1 else "Bunlardan birini mi demek istediniz?"
+    commands = "\n".join(f"grcustasi {command} {address}" for address in suggestions)
+    return f"{email}: Hesap bulunamadı. {prompt}\n\n{commands}"
 
 
 @csrf_exempt
