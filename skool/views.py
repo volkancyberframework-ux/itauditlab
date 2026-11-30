@@ -7,6 +7,9 @@ from zoneinfo import ZoneInfo
 
 from django.conf import settings
 from django.contrib.admin.views.decorators import staff_member_required
+from django.contrib.auth import get_user_model
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
 from django.db import transaction
 from django.http import FileResponse, Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -488,6 +491,28 @@ def admin_bookings(request):
     return redirect("admin:skool_meetingbooking_changelist")
 
 
+def set_telegram_account_access(email, active):
+    try:
+        validate_email(email)
+    except ValidationError:
+        return "Geçerli bir e-posta adresi girin."
+
+    with transaction.atomic():
+        accounts = get_user_model().objects.select_for_update().filter(email__iexact=email)
+        matches = list(accounts.order_by("pk")[:2])
+        if not matches:
+            return f"{email}: Hesap bulunamadı."
+        if len(matches) > 1:
+            return f"{email}: Birden fazla hesap bulundu. Hesap durumu değiştirilmedi."
+        account = matches[0]
+        state = "etkin" if active else "devre dışı"
+        if account.is_active == active:
+            return f"{email}: Hesap zaten {state}."
+        account.is_active = active
+        account.save(update_fields=["is_active"])
+    return f"{email}: Hesap {state}."
+
+
 @csrf_exempt
 @require_POST
 def telegram_webhook(request):
@@ -523,6 +548,12 @@ def telegram_webhook(request):
     elif command == "revoke" and argument:
         count = SkoolInvitation.objects.filter(normalized_name=normalize_name(argument), status="invited").update(status="revoked", revoked_at=timezone.now())
         send_telegram(f"⛔ {argument}: {count} aktif davet iptal edildi.")
+    elif command == "enable" or (command == "disable" and "@" in argument):
+        if not secret:
+            return JsonResponse({"ok": False}, status=403)
+        if message.get("chat", {}).get("type") != "private" or str(message.get("from", {}).get("id", "")) != admin_chat:
+            return JsonResponse({"ok": True})
+        send_telegram(set_telegram_account_access(argument, active=command == "enable"))
     elif command == "disable" and argument:
         count = SkoolInvitation.objects.filter(normalized_name=normalize_name(argument)).exclude(status="revoked").update(status="revoked", revoked_at=timezone.now())
         send_telegram(f"🔒 {argument}: {count} erişim devre dışı bırakıldı. Skool, çalışmalar ve takvim erişimi kapatıldı.")
@@ -537,7 +568,9 @@ def telegram_webhook(request):
             "🧭 GRC Ustası Telegram Komutları\n\n"
             "grcustasi create Ad Soyad — yeni erişim ve kişisel bağlantı\n"
             "grcustasi status Ad Soyad — erişim durumunu göster\n"
-            "grcustasi disable Ad Soyad — tüm erişimi kapat\n"
+            "grcustasi disable e-posta — site hesabını devre dışı bırak\n"
+            "grcustasi enable e-posta — site hesabını etkinleştir\n"
+            "grcustasi disable Ad Soyad — Skool erişimini kapat\n"
             "grcustasi revoke Ad Soyad — kullanılmamış daveti iptal et\n"
             "grcustasi list — kişileri listele\n"
             "grcustasi list volkan — adında volkan geçenleri listele\n"

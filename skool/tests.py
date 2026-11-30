@@ -640,6 +640,49 @@ class AdminAndTelegramTests(TestCase):
         self.assertEqual(notify.call_count, 2)
         self.assertIn("Volkan Güler", notify.call_args.args[0])
 
+    @override_settings(GRCUSTASI_TELEGRAM_ADMIN_CHAT_ID="123", GRCUSTASI_TELEGRAM_WEBHOOK_SECRET="secret")
+    @patch("skool.views.send_telegram")
+    def test_telegram_account_access_requires_owner_and_unambiguous_email(self, notify):
+        users = get_user_model().objects
+        account = users.create_user(username="learner", email="learner@example.com")
+        invitation, _ = SkoolInvitation.create_invitation("Learner")
+
+        def send(command, actor=123, secret="secret", chat_type="private"):
+            payload = {"message": {
+                "chat": {"id": 123, "type": chat_type},
+                "from": {"id": actor},
+                "text": f"grcustasi {command} LEARNER@example.com",
+            }}
+            return self.client.post(
+                reverse("skool:telegram_webhook"), json.dumps(payload),
+                content_type="application/json", HTTP_X_TELEGRAM_BOT_API_SECRET_TOKEN=secret,
+            )
+
+        self.assertEqual(send("disable", secret="wrong").status_code, 403)
+        send("disable", actor=456)
+        send("disable", chat_type="group")
+        notify.assert_not_called()
+        account.refresh_from_db()
+        self.assertTrue(account.is_active)
+
+        duplicate = users.create_user(username="duplicate", email="LEARNER@example.com")
+        send("disable")
+        self.assertIn("Birden fazla", notify.call_args.args[0])
+        account.refresh_from_db()
+        self.assertTrue(account.is_active)
+        duplicate.delete()
+
+        self.assertEqual(send("disable").status_code, 200)
+        account.refresh_from_db()
+        self.assertFalse(account.is_active)
+        send("disable")
+        self.assertIn("zaten", notify.call_args.args[0])
+        self.assertEqual(send("enable").status_code, 200)
+        account.refresh_from_db()
+        invitation.refresh_from_db()
+        self.assertTrue(account.is_active)
+        self.assertEqual(invitation.status, "invited")
+
     def test_admin_can_create_multiple_invitations_without_token_collision(self):
         admin = get_user_model().objects.create_superuser(username="root", email="root@example.com", password="pass")
         self.client.force_login(admin)
