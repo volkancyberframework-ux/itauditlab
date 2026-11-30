@@ -3,6 +3,7 @@ import json
 import logging
 from datetime import timedelta
 from difflib import SequenceMatcher, get_close_matches
+from heapq import nlargest
 from urllib.parse import parse_qs, urlparse
 from zoneinfo import ZoneInfo
 
@@ -513,10 +514,17 @@ def set_telegram_account_access(email, active):
             account.save(update_fields=["is_active"])
             return f"{email}: Hesap {state}."
 
-    email = email.lower()
+    return suggest_telegram_account_email(email, "enable" if active else "disable")
+
+
+def suggest_telegram_account_email(query, command):
+    email = query.lower()
     local_part = email.split("@", 1)[0]
     similarity = SequenceMatcher(b=local_part, autojunk=False)
-    candidates = users.filter(email__contains="@").order_by().values_list(Lower("email"), flat=True).distinct()
+    candidates = (
+        get_user_model().objects.filter(email__contains="@")
+        .order_by().values_list(Lower("email"), flat=True).distinct()
+    )
 
     def similar_addresses():
         for address in candidates.iterator():
@@ -524,10 +532,29 @@ def set_telegram_account_access(email, active):
             if similarity.ratio() >= 0.65:
                 yield address
 
-    suggestions = get_close_matches(email, similar_addresses(), n=3, cutoff=0.8)
+    if "@" in email:
+        suggestions = get_close_matches(email, similar_addresses(), n=3, cutoff=0.8)
+    else:
+        def ranked_addresses():
+            separators = str.maketrans("", "", " ._-")
+            fragment = local_part.translate(separators)
+            if len(fragment) < 3:
+                return
+            similarity.set_seq2(fragment)
+            for address in candidates.iterator():
+                handle = address.rsplit("@", 1)[0].translate(separators)
+                similarity.set_seq1(handle)
+                score = similarity.ratio()
+                if handle == fragment:
+                    score = 3
+                elif handle.startswith(fragment):
+                    score = 2
+                if score >= 0.75:
+                    yield score, address
+
+        suggestions = [address for _, address in nlargest(3, ranked_addresses())]
     if not suggestions:
         return f"{email}: Hesap bulunamadı."
-    command = "enable" if active else "disable"
     prompt = "Bunu mu demek istediniz?" if len(suggestions) == 1 else "Bunlardan birini mi demek istediniz?"
     commands = "\n".join(f"grcustasi {command} {address}" for address in suggestions)
     return f"{email}: Hesap bulunamadı. {prompt}\n\n{commands}"
@@ -568,15 +595,20 @@ def telegram_webhook(request):
     elif command == "revoke" and argument:
         count = SkoolInvitation.objects.filter(normalized_name=normalize_name(argument), status="invited").update(status="revoked", revoked_at=timezone.now())
         send_telegram(f"⛔ {argument}: {count} aktif davet iptal edildi.")
-    elif command == "enable" or (command == "disable" and "@" in argument):
+    elif command in ("disable", "enable") and argument:
+        if command == "disable" and "@" not in argument:
+            count = SkoolInvitation.objects.filter(normalized_name=normalize_name(argument)).exclude(status="revoked").update(status="revoked", revoked_at=timezone.now())
+            if count:
+                send_telegram(f"🔒 {argument}: {count} erişim devre dışı bırakıldı. Skool, çalışmalar ve takvim erişimi kapatıldı.")
+                return JsonResponse({"ok": True})
         if not secret:
             return JsonResponse({"ok": False}, status=403)
         if message.get("chat", {}).get("type") != "private" or str(message.get("from", {}).get("id", "")) != admin_chat:
             return JsonResponse({"ok": True})
-        send_telegram(set_telegram_account_access(argument, active=command == "enable"))
-    elif command == "disable" and argument:
-        count = SkoolInvitation.objects.filter(normalized_name=normalize_name(argument)).exclude(status="revoked").update(status="revoked", revoked_at=timezone.now())
-        send_telegram(f"🔒 {argument}: {count} erişim devre dışı bırakıldı. Skool, çalışmalar ve takvim erişimi kapatıldı.")
+        if "@" in argument:
+            send_telegram(set_telegram_account_access(argument, active=command == "enable"))
+        else:
+            send_telegram(suggest_telegram_account_email(argument, command))
     elif command == "list":
         query = SkoolInvitation.objects.all()
         if argument:

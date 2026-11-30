@@ -688,12 +688,18 @@ class AdminAndTelegramTests(TestCase):
     def test_telegram_suggests_close_emails_without_changing_accounts(self, notify):
         users = get_user_model().objects
         account = users.create_user(username="learner", email="learner@example.com")
+        users.create_user(username="aliriza", email="ali.riza@example.com")
         users.create_user(username="unrelated", email="unrelated@example.com")
         payload = {"message": {
             "chat": {"id": 123, "type": "private"}, "from": {"id": 123},
             "text": "grcustasi disable leanrer@example.com",
         }}
-        for command, typo in (("disable", "leanrer@example.com"), ("enable", "learner@exmaple.com")):
+        for command, typo, expected in (
+            ("disable", "leanrer@example.com", "learner@example.com"),
+            ("enable", "learner@exmaple.com", "learner@example.com"),
+            ("disable", "aliriza", "ali.riza@example.com"),
+            ("enable", "aliriza", "ali.riza@example.com"),
+        ):
             payload["message"]["text"] = f"grcustasi {command} {typo}"
             response = self.client.post(
                 reverse("skool:telegram_webhook"), json.dumps(payload),
@@ -702,10 +708,11 @@ class AdminAndTelegramTests(TestCase):
             self.assertEqual(response.status_code, 200)
             reply = notify.call_args.args[0]
             self.assertIn("Bunu mu demek istediniz?", reply)
-            self.assertIn(f"grcustasi {command} learner@example.com", reply)
+            self.assertIn(f"grcustasi {command} {expected}", reply)
             self.assertNotIn("unrelated@example.com", reply)
         account.refresh_from_db()
         self.assertTrue(account.is_active)
+        self.assertTrue(users.get(username="aliriza").is_active)
 
     def test_admin_can_create_multiple_invitations_without_token_collision(self):
         admin = get_user_model().objects.create_superuser(username="root", email="root@example.com", password="pass")
