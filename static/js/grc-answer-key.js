@@ -37,7 +37,7 @@
     updateButton();
     error.hidden = true;
     try {
-      const response = await fetch(form.action, {
+      const response = await fetch(form.getAttribute('action'), {
         method: 'POST',
         body: new FormData(form),
         redirect: 'error',
