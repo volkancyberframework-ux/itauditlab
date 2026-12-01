@@ -1,12 +1,13 @@
 from datetime import timedelta
 from hashlib import sha256
-from io import BytesIO
+from io import BytesIO, StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from zipfile import ZipFile
 
 from django.contrib.auth import get_user_model
+from django.core.management import call_command
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
@@ -42,6 +43,41 @@ class GRCAnswerKeyTests(TestCase):
     def make_key(self):
         key_path(27).parent.mkdir(parents=True)
         key_path(27).write_bytes(self.fake_pdf)
+
+    def test_student_bundle_links_course_field_and_retains_protected_download(self):
+        from .course_pdf_checks import inspect_course_pdf
+        from .grc_answer_keys import student_path
+
+        existing = self.make_course(80)
+        existing.attachment = 'course_attachments/existing.pdf'
+        existing.save(update_fields=['attachment'])
+        manifest = {
+            str(number): {'name': f'{number}.pdf', 'bytes': len(self.fake_pdf),
+                          'sha256': sha256(self.fake_pdf).hexdigest()}
+            for number in (27, 80)
+        }
+        with patch('core.grc_answer_keys.STUDENT_ASSETS', manifest), patch(
+            'core.management.commands.link_grc_student_pdfs.STUDENT_ASSETS', manifest,
+        ):
+            student_path(27).parent.mkdir(parents=True)
+            for number in (27, 80):
+                student_path(number).write_bytes(self.fake_pdf)
+            call_command('link_grc_student_pdfs', stdout=StringIO())
+            call_command('link_grc_student_pdfs', stdout=StringIO())
+
+            self.course.refresh_from_db()
+            existing.refresh_from_db()
+            self.assertEqual(existing.attachment.name, 'course_attachments/existing.pdf')
+            self.assertEqual(inspect_course_pdf(self.course)['status'], 'present')
+            url = reverse('grc_student_pdf', args=[self.course.pk])
+            self.assertEqual(self.course.attachment.url, url)
+            response = self.client.get(url)
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(b''.join(response.streaming_content), self.fake_pdf)
+            self.client.logout()
+            self.assertEqual(self.client.get(url).status_code, 302)
+            self.course.attachment.delete(save=False)
+            self.assertTrue(student_path(27).is_file())
 
     def test_declaration_does_not_allow_download_and_does_not_suspend(self):
         self.make_key()

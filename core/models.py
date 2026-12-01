@@ -7,6 +7,8 @@ from django.utils.text import slugify
 from django.core.validators import MinValueValidator
 from decimal import Decimal
 
+from .course_attachment_storage import CourseAttachmentStorage
+
 
 from django.db import models
 from django.utils.text import slugify
@@ -221,7 +223,9 @@ class Course(models.Model):
         related_name='prepared_courses'
     )
     description = models.TextField()
-    attachment = models.FileField(upload_to='course_attachments/', blank=True, null=True)
+    attachment = models.FileField(
+        upload_to='course_attachments/', storage=CourseAttachmentStorage(), blank=True, null=True,
+    )
 
     # Visibility / placement flags
     dashboard_activated = models.BooleanField(default=False)
