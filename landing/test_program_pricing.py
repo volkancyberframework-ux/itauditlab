@@ -1,14 +1,15 @@
-import json
+from datetime import timedelta
 from unittest.mock import patch
 from django.test import TestCase, override_settings
 from django.urls import reverse
-from .bootcamp_catalog import PUBLIC_LANGUAGES, public_program_prices
+from .bootcamp_catalog import CAMPAIGN_END, PUBLIC_LANGUAGES, public_program_prices
 
 
 @override_settings(STATICFILES_STORAGE='django.contrib.staticfiles.storage.StaticFilesStorage')
 class ProgramPricingTests(TestCase):
     @override_settings(STRIPE_SECRET_KEY='sk_test_placeholder')
-    def test_every_program_language_uses_fixed_currency_and_server_amount(self):
+    @patch('landing.bootcamp_catalog.timezone.now', return_value=CAMPAIGN_END)
+    def test_every_program_language_uses_fixed_currency_and_server_amount(self, _now):
         for product in ('', 'grc_ustasi_80_saat', 'cisa', 'cism', 'ot_security'):
             for language in PUBLIC_LANGUAGES:
                 with self.subTest(product=product, language=language), patch('stripe.checkout.Session.create') as create:
@@ -58,3 +59,28 @@ class ProgramPricingTests(TestCase):
             self.assertEqual(sorted(parser.forms),sorted(['grc_ustasi_80_saat','cisa','cism'] if url=='/' else ['ot_security']))
             self.assertContains(response,'data-prices=')
             self.assertContains(response,'site-theme.js')
+
+
+    @override_settings(STRIPE_SECRET_KEY='sk_test_placeholder')
+    def test_campaign_render_checkout_and_expiry(self):
+        checkout = reverse('landing:checkout')
+        with patch('landing.bootcamp_catalog.timezone.now', return_value=CAMPAIGN_END - timedelta(minutes=1)):
+            response = self.client.get('/')
+            self.assertContains(response, '<del class="program-previous-price" translate="no">89.999 TL</del>', count=3)
+            for product in ('grc_ustasi_80_saat', 'cisa', 'cism'):
+                self.assertContains(response, f'data-program-price="{product}" translate="no">47.500 TL')
+                with patch('stripe.checkout.Session.create') as create:
+                    create.return_value.id = f'cs_campaign_{product}'
+                    create.return_value.url = 'https://checkout.stripe.com/pricing-test'
+                    checkout_response = self.client.post(checkout, {'product': product, 'displayed_amount': '47500'})
+                    self.assertEqual(checkout_response.status_code, 302)
+                    self.assertEqual(create.call_args.kwargs['line_items'][0]['price_data']['unit_amount'], 4_750_000)
+            self.assertEqual(public_program_prices()['ot_security']['tr']['amount'], 119_999)
+            self.assertEqual(public_program_prices()['cisa']['en']['amount'], 1_999)
+        with patch('landing.bootcamp_catalog.timezone.now', return_value=CAMPAIGN_END):
+            response = self.client.get('/')
+            self.assertNotContains(response, 'program-previous-price')
+            with patch('stripe.checkout.Session.create') as create:
+                response = self.client.post(checkout, {'product': 'cisa', 'displayed_amount': '47500'})
+                self.assertEqual(response.url, '/?fiyat_guncellendi=1#fiyat')
+                create.assert_not_called()

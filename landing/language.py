@@ -56,7 +56,8 @@ class PublicLanguageMiddleware:
             copy=metadata_catalog(lang)
             config['seo'][lang]={key:copy.get(value,value) for key,value in seo_sources.items()}
         config['otPage'] = match.url_name == 'ot_bootcamp'
-        config['prices'] = public_program_prices().get('ot_security', {})
+        prices = public_program_prices(getattr(request, 'program_prices_at', None))
+        config['prices'] = prices['ot_security']
         config['legalPage'] = match.url_name == 'regulations'
         config['headings'] = {lang: row[1] for lang,row in UI.items()}
         config['eyebrows'] = {lang: row[0] for lang,row in UI.items()}
@@ -67,7 +68,7 @@ class PublicLanguageMiddleware:
             '<script defer src="{}" data-config="{}"></script>'
             '<script defer src="{}" data-catalogs="{}" data-prices="{}" data-rendered-language="{}"></script>',
             static('css/site-language.css'), static('js/site-jurisdiction.js'),json.dumps(config), static('js/site-language.js'),
-            json.dumps(catalogs), json.dumps(public_program_prices()), language,
+            json.dumps(catalogs), json.dumps(prices), language,
         )
         # Appended after existing deferred scripts so their initial copy is included.
         if match.namespace == 'landing' and match.url_name in ('home','corporate','ot_bootcamp','regulations'):

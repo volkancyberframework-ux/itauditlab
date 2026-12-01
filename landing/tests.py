@@ -4,6 +4,7 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
 from django.urls import resolve, reverse
 from django.utils import timezone
+from .bootcamp_catalog import CAMPAIGN_END
 from .models import (
     AssessmentSession, Certificate, CorporateInquiry, DailyTrafficMetric, DailyTrafficReport,
     LandingVisit, Lead, NewsletterSubscriber, PartnerApplication,
@@ -97,7 +98,8 @@ class LandingTests(TestCase):
         self.assertContains(response, f'href="{reverse("login")}">Giriş →</a>')
 
     @override_settings(STRIPE_SECRET_KEY='sk_test_placeholder')
-    def test_checkout_creates_grc_ustasi_stripe_session(self):
+    @patch('landing.bootcamp_catalog.timezone.now', return_value=CAMPAIGN_END)
+    def test_checkout_creates_grc_ustasi_stripe_session(self, _now):
         from unittest.mock import patch
         with patch('stripe.checkout.Session.create') as create_session:
             create_session.return_value.id = 'cs_catalog_test'
@@ -112,7 +114,8 @@ class LandingTests(TestCase):
         self.assertEqual(payload['line_items'][0]['price_data']['currency'], 'try')
 
     @override_settings(STRIPE_SECRET_KEY='sk_test_placeholder')
-    def test_cisa_checkout_uses_catalog_product(self):
+    @patch('landing.bootcamp_catalog.timezone.now', return_value=CAMPAIGN_END)
+    def test_cisa_checkout_uses_catalog_product(self, _now):
         with patch('stripe.checkout.Session.create') as create_session:
             create_session.return_value.id = 'cs_catalog_test'
             create_session.return_value.url = 'https://checkout.stripe.com/cisa-session'
@@ -476,7 +479,7 @@ class OTTranslationTests(TestCase):
         from .bootcamp_catalog import OT_BOOTCAMP
         for language in ('en','fr','es','ja','zh-CN','vi','ar'):
             with patch('stripe.checkout.Session.create') as create:
-                create.return_value.id='cs_ot_translation_test'
+                create.return_value.id=f'cs_ot_translation_test_{language}'
                 create.return_value.url='https://checkout.stripe.com/ot-test'
                 response=self.client.post(reverse('landing:checkout'),{'product':'ot_security','language':language,'price':'1','currency':'usd'})
             self.assertEqual(response.status_code,302)

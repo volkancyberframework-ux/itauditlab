@@ -1,8 +1,31 @@
-<dialog class="ot-modal" id="ot-bootcamp-modal" aria-labelledby="ot-popup-title" aria-describedby="ot-popup-description">
-<button class="ot-modal-close" type="button" aria-label="OT Bootcamp duyurusunu kapat" autofocus>×</button>
+<dialog class="ot-modal" id="ot-bootcamp-modal" aria-labelledby="ot-popup-title">
+<button class="ot-modal-close" type="button" aria-label="Risk senaryolarını kapat" autofocus>×</button>
+<h2 id="ot-popup-title">Gerçek Hayattan Siber Risk Senaryoları</h2>
+<div class="risk-scenario-picker" role="group" aria-label="Risk senaryosu seç">
+  <button type="button" data-risk-scenario="risk-fridge" aria-controls="risk-fridge" aria-pressed="true">Buzdolabı</button>
+  <button type="button" data-risk-scenario="risk-scada" aria-controls="risk-scada" aria-pressed="false">SCADA Sistemi</button>
+  <button type="button" data-risk-scenario="risk-bank" aria-controls="risk-bank" aria-pressed="false">Banka</button>
+</div>
+<section class="risk-scenario" id="risk-fridge">
 <div class="ot-cold-room" aria-hidden="true"><span>−18°C</span><i></i><i></i><i></i></div>
-<span class="ot-eyebrow">OT SİBER RİSK SENARYOSU</span><h2 id="ot-popup-title">HACKER'LAR BİR BUZDOLABININ SICAKLIĞINI NASIL DEĞİŞTİREBİLİR?</h2>
-<p id="ot-popup-description">Bir soğutma sisteminin sıcaklık ayarına yetkisiz müdahale edilmesi, milyonlarca liralık gıda kaybına neden olabilir.</p>
+<span class="ot-eyebrow">OT SİBER RİSK SENARYOSU</span><h3 class="risk-scenario-title">HACKER'LAR BİR BUZDOLABININ SICAKLIĞINI NASIL DEĞİŞTİREBİLİR?</h3>
+<p>Bir soğutma sisteminin sıcaklık ayarına yetkisiz müdahale edilmesi, milyonlarca liralık gıda kaybına neden olabilir.</p>
 <p>Siber güvenlik artık yalnızca bilgisayarları ve sunucuları korumakla ilgili değil. Fabrikalar, soğuk hava depoları, üretim hatları ve endüstriyel kontrol sistemleri de siber risklerle karşı karşıya.</p>
 <p>Peki saldırganlar fiziksel süreçleri nasıl etkileyebilir? PLC, SCADA, HMI ve Modbus gibi teknolojiler hangi riskleri barındırıyor? Bu sistemler nasıl denetlenir ve korunur?</p><p>Yeni OT Güvenliği Bootcamp programımızda bunları uygulamalı olarak öğreniyoruz.</p>
-<div class="ot-facts"><span>12 Aylık Birebir Eğitim</span><span>150 Saat Çalışma + 150 Saat Aktivite</span><strong data-program-price="ot_security" translate="no">119.999 TL</strong></div><a class="btn ot-modal-details" href="{% url 'landing:ot_bootcamp' %}">OT Güvenliği Bootcamp'i İncele</a><button class="ot-modal-dismiss" type="button">Daha Sonra</button></dialog>
+
+<a class="risk-scenario-link" href="{% url 'landing:fridge_demo' %}">Buzdolabı simülasyonunu dene</a>
+</section>
+<section class="risk-scenario" id="risk-scada" hidden>
+  <span class="ot-eyebrow">SU ARITMA TESİSİ</span>
+  <h3 class="risk-scenario-title">SCADA ekranı normal görünürken bir sensör arızalanırsa ne olur?</h3>
+  <p>Bir su arıtma tesisinde seviye sensörü eski bir ölçüm göstermeye devam ediyor. Operatör ekrandaki değere güveniyor, ancak sahadaki su seviyesi yükseliyor.</p>
+  <p>Denetçi olarak hangi kanıtları istersiniz? Ölçümün güncelliğini, bağımsız seviye alarmını ve operatörün müdahale prosedürünü inceleyin.</p>
+</section>
+<section class="risk-scenario" id="risk-bank" hidden>
+  <span class="ot-eyebrow">BANKACILIKTA BT DENETİMİ</span>
+  <h3 class="risk-scenario-title">Bir banka, hatalı bir ödemeyi müşteriden önce nasıl fark eder?</h3>
+  <p>Kurgusal bir bankada gün sonu mutabakatı, aynı ödemenin iki defa işlendiğini gösteriyor. Ekip, kaydın kaynağını ve düzeltmenin kim tarafından onaylandığını araştırıyor.</p>
+  <p>İşlem kayıtları, bağımsız onay ve mutabakat kanıtlarını birlikte değerlendirin.</p>
+  <a class="risk-scenario-link" href="#cisa-bootcamp">CISA Bootcamp’i incele</a>
+</section>
+<div class="ot-facts" data-ot-scenario-footer><span>12 Aylık Birebir Eğitim</span><span>150 Saat Çalışma + 150 Saat Aktivite</span><strong data-program-price="ot_security" translate="no">{{ ot_bootcamp.current_price_display }}</strong></div><a class="btn ot-modal-details" data-ot-scenario-footer href="{% url 'landing:ot_bootcamp' %}">OT Güvenliği Bootcamp'i İncele</a><button class="ot-modal-dismiss" type="button">Daha Sonra</button></dialog>

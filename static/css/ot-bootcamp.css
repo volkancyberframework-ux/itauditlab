@@ -175,3 +175,26 @@ html[data-theme="light"] .ot-detail {
   .ot-nav { order: 5; width: 100%; padding-block: 8px; border-block-start: 1px solid var(--ot-border); }
   .ot-detail-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.risk-scenario-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 1rem 0;
+}
+.risk-scenario-picker button {
+  padding: .55rem .8rem;
+  border: 1px solid var(--ot-border);
+  border-radius: .6rem;
+  background: var(--ot-close);
+  color: var(--ot-text);
+  font: inherit;
+  cursor: pointer;
+}
+.risk-scenario-picker button[aria-pressed="true"] {
+  border-color: var(--ot-accent);
+  color: var(--ot-accent);
+}
+.risk-scenario-title { margin: .6rem 0; font-size: clamp(1.25rem, 3vw, 1.75rem); }
+.risk-scenario-link { color: var(--ot-accent); text-decoration: underline; }
+.ot-modal [hidden] { display: none; }

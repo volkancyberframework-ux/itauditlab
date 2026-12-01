@@ -1,5 +1,15 @@
 """Single source of truth for bootcamp content and Stripe product metadata."""
 
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+from django.utils import timezone
+
+
+CAMPAIGN_END = datetime(2026, 12, 9, tzinfo=ZoneInfo("Europe/Istanbul"))
+CAMPAIGN_PRICE = 47_500
+
+
 BOOTCAMPS = (
     {
         "key": "cisa",
@@ -61,7 +71,7 @@ BOOTCAMPS_BY_KEY[GRC_PROGRAM["key"]] = GRC_PROGRAM
 PUBLIC_LANGUAGES = ('tr', 'en', 'fr', 'es', 'ja', 'zh-CN', 'vi', 'ar')
 
 
-def program_quote(product_key, language='tr'):
+def program_quote(product_key, language='tr', *, at=None):
     """Fixed language-based prices, independent of client amounts and FX rates."""
     product = BOOTCAMPS_BY_KEY[product_key]
     if language not in PUBLIC_LANGUAGES:
@@ -69,9 +79,20 @@ def program_quote(product_key, language='tr'):
     currency = 'try' if language == 'tr' else 'eur' if language in ('fr', 'es') else 'usd'
     ot = product_key == 'ot_security'
     amount = product['price'] if currency == 'try' else (2499 if ot else 1899) if currency == 'eur' else (2599 if ot else 1999)
+    if currency == 'try' and not ot and (at or timezone.now()) < CAMPAIGN_END:
+        amount = CAMPAIGN_PRICE
     return {'amount': amount, 'currency': currency}
 
 
-def public_program_prices():
-    return {key: {language: program_quote(key, language) for language in PUBLIC_LANGUAGES}
+def public_program_prices(at=None):
+    at = at or timezone.now()
+    return {key: {language: program_quote(key, language, at=at) for language in PUBLIC_LANGUAGES}
             for key in BOOTCAMPS_BY_KEY}
+
+
+def program_card(product, language, at):
+    quote = program_quote(product['key'], language, at=at)
+    amount = quote['amount']
+    currency = quote['currency']
+    display = f"{amount:,}".replace(',', '.') + ' TL' if currency == 'try' else f"{amount:,} {currency.upper()}"
+    return {**product, 'current_price_display': display, 'current_amount': amount, 'campaign_active': at < CAMPAIGN_END}

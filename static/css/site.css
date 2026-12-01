@@ -516,3 +516,30 @@ html[data-theme="light"] .payment-readiness>b{color:#17334a}
 html[data-theme="light"] .flow-line article i{background:#e5f0f7;color:#17334a}
 html[data-theme="light"] .certificate-draft>small{color:#655b48}
 html[data-theme="light"] .theme-toggle:hover{background:#e6f0f7;color:#17334a}
+
+.program-pricing-heading {
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+.program-pricing-heading h2 { margin-bottom: .65rem; }
+.program-pricing-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .55rem;
+  margin-top: 1.25rem;
+}
+.program-pricing-links a {
+  padding: .5rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  color: var(--ink);
+}
+.program-pricing-links a:hover,
+.program-pricing-links a:focus-visible { border-color: var(--cyan); }
+.program-campaign { color: var(--cyan); }
+.program-price { display: grid; gap: .2rem; }
+.program-previous-price { color: var(--muted); font-size: 1rem; }
+html:not([lang="tr"]) :is(.program-campaign, .program-previous-price) { display: none; }
+.pricing .bootcamp-section { margin-top: 3.5rem; background: none; }
+.pricing :is(#grc-yogun-egitim, #bootcamp, #cisa-bootcamp, #cism-bootcamp, #ot-guvenligi-bootcamp) { scroll-margin-top: 6rem; }

@@ -1,0 +1,6 @@
+<div class="program-price">
+  {% if product.campaign_active %}
+  <del class="program-previous-price" translate="no">{{ product.price_display }}</del>
+  {% endif %}
+  <strong data-program-price="{{ product.key }}" translate="no">{{ product.current_price_display }}</strong>
+</div>

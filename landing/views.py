@@ -13,11 +13,12 @@ from datetime import timedelta
 import requests
 from . import legal_registry
 from . import business_network
+from .jurisdictions import preference
 from .forms import CorporateInquiryForm, LeadForm, PartnerApplicationForm, WaitingListForm
 from .models import AssessmentSession, Certificate, JobMarketCount, NewsletterSubscriber, SiteSetting
 from .traffic import period_page_views, period_unique_visitors, traffic_stats
 from .curriculum import CURRICULUM, CURRICULUM_STATS
-from .bootcamp_catalog import BOOTCAMPS, BOOTCAMPS_BY_KEY, OT_BOOTCAMP, GRC_PROGRAM, program_quote, PUBLIC_LANGUAGES
+from .bootcamp_catalog import BOOTCAMPS, BOOTCAMPS_BY_KEY, OT_BOOTCAMP, GRC_PROGRAM, program_card, program_quote, PUBLIC_LANGUAGES
 
 logger = logging.getLogger(__name__)
 
@@ -51,10 +52,16 @@ def home(request):
             logger.exception('Bootcamp üyeliği ödeme dönüşünde uzlaştırılamadı.')
     site = SiteSetting.load()
     payment_url = site.payment_url or getattr(django_settings, 'PAYMENT_URL', '')
+    language, _ = preference(request)
+    request.program_prices_at = timezone.now()
     return render(request, 'landing/index.html', {
+        'pricing_language': language,
+        'price_updated': request.GET.get('fiyat_guncellendi') == '1',
         'site': site, 'payment_url': payment_url, 'jobs': JobMarketCount.objects.all(),
         'curriculum': CURRICULUM, 'curriculum_stats': CURRICULUM_STATS,
-        'bootcamps': BOOTCAMPS, 'ot_bootcamp': OT_BOOTCAMP,
+        'bootcamps': [program_card(product, language, request.program_prices_at) for product in BOOTCAMPS],
+        'grc_program': program_card(GRC_PROGRAM, language, request.program_prices_at),
+        'ot_bootcamp': program_card(OT_BOOTCAMP, language, request.program_prices_at),
         **legal_registry.context(request), **business_network.context(),
         'open_assessment': request.path.rstrip('/').endswith('kariyer-pusulasi'),
     })
@@ -124,6 +131,9 @@ def create_checkout(request):
     if language not in PUBLIC_LANGUAGES:
         language = 'tr'
     quote = program_quote(product['key'], language)
+    expected_amount = request.POST.get('displayed_amount')
+    if expected_amount and expected_amount != str(quote['amount']):
+        return redirect(f"{reverse('landing:home')}?fiyat_guncellendi=1#fiyat")
     product_title, product_description = product['title'], product['description']
     if language in ('en', 'fr', 'es', 'ja', 'zh-CN', 'vi', 'ar'):
         catalog = json.loads((Path(__file__).resolve().parent.parent / 'static/i18n' / f'{language}.json').read_text())
