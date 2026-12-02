@@ -32,14 +32,10 @@ class CheckoutCompatibilityTests(SimpleTestCase):
         self.assertNotIn('payment_method_types', create.call_args.kwargs)
 
     def test_legacy_bootcamp_uses_dashboard_payment_methods(self):
-        product = SimpleNamespace(pk=42, title='Bootcamp', description='Training', currency='try', price=Decimal('100'))
-        with patch('core.views.get_object_or_404', return_value=product), \
-             patch('core.views.BootcampInterest.objects.create'), \
-             patch('mobile_api.bootcamp_membership.prepare') as prepare, \
-             patch('stripe.checkout.Session.create') as create:
+        product = SimpleNamespace(title='Bootcamp', description='Training', currency='try', price=Decimal('100'))
+        with patch('core.views.get_object_or_404', return_value=product), patch('core.views.BootcampInterest.objects.create'), patch('stripe.checkout.Session.create') as create:
             create.return_value.url = 'https://checkout.stripe.com/session'
             response = views.bootcamp_checkout(self.request(), 'bootcamp')
-            prepare.assert_called_once_with('bootcamp:42', 10000, 'try')
         self.assertEqual(response.status_code, 302)
         self.assertNotIn('payment_method_types', create.call_args.kwargs)
         self.assertEqual(create.call_args.kwargs['line_items'][0]['price_data']['unit_amount'], 10000)

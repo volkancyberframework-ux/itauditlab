@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% block student_title %}{{ course.turkish_name|default:course.english_name }} | GRC Ustası{% endblock %}
 {% load static %}
 {% block content %}
 
@@ -7,6 +6,8 @@
     <script defer src="{% static 'js/course-video.js' %}?v=20261202-2"></script>
     {% if has_grc_answer_key %}<script defer src="{% static 'js/grc-answer-key.js' %}"></script>{% endif %}
     <main class="student-course-page" data-video-viewer="{{ request.user.pk }}">
+      <!-- Page header -->
+      <!-- Page header -->
       <section class="pt-lg-8 pb-8 bg-primary student-course-hero">
         <div class="container pb-lg-8">
           <div class="row align-items-center">
@@ -113,7 +114,7 @@
                         {% if can_access_test %}
                           <form onsubmit="return false">
                             <!-- Dynamic quiz root -->
-                            <div id="quiz-root" aria-live="polite"
+                            <div id="quiz-root"
                                  data-fetch-url="{% url 'course_random_question' course.id %}"
                                  data-course-title="{{ course.turkish_name|default:course.english_name|escape }}"
                                  class="bs-stepper-pane fade show active">
@@ -122,7 +123,7 @@
 
                             <!-- Footer with Next button -->
                             <div class="mt-3 d-flex justify-content-end">
-                              <button id="quiz-next-btn" type="button" class="btn btn-primary">
+                              <button id="quiz-next-btn" class="btn btn-primary">
                                 Sonraki Soru <i class="fe fe-arrow-right"></i>
                               </button>
                             </div>
@@ -173,25 +174,21 @@
 
                               async function loadRandomQuestion() {
                                 nextBtn.disabled = true;
-                                root.setAttribute('aria-busy', 'true');
                                 try {
                                   const res = await fetch(fetchUrl, { credentials: 'same-origin' });
                                   if (!res.ok) throw new Error('Soru alınamadı');
                                   const data = await res.json();
                                   if (!data.ok || !data.question) {
                                     root.innerHTML = `
-                                      <div class="alert alert-info mb-0">Bu modüle henüz soru eklenmedi.</div>
+                                      <div class="alert alert-info mb-0">Bu modül için henüz soru bulunmuyor.</div>
                                     `;
-                                    nextBtn.hidden = true;
                                     return;
                                   }
-                                  nextBtn.hidden = false;
                                   renderQuestion(data.question);
                                 } catch (e) {
                                   root.innerHTML = `<div class="alert alert-danger mb-0">Soru yüklenirken bir sorun oluştu.</div>`;
                                   console.error(e);
                                 } finally {
-                                  root.removeAttribute('aria-busy');
                                   nextBtn.disabled = false;
                                 }
                               }
@@ -398,23 +395,21 @@
                         {% endif %}
                       </div>
                       <div class="mb-4">
-                        <h3 class="mb-3">Ders dosyaları</h3>
-                        <div class="grc-lesson-files">
+                        <h3 class="mb-2">Ders Dosyaları</h3>
                         {% if course.attachment %}
                           <a href="{{ course.attachment.url }}" class="btn btn-outline-primary" download>
-                            <i class="bi bi-download" aria-hidden="true"></i> Ders dosyasını indir
+                            PDF / Dosyayı İndir
                           </a>
                         {% else %}
                           {% if has_grc_student_pdf %}
-                            <a href="{% url 'grc_student_pdf' course.pk %}" class="btn btn-outline-primary"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Çalışma PDF’sini indir</a>
+                            <a href="{% url 'grc_student_pdf' course.pk %}" class="btn btn-outline-primary">PDF / Dosyayı İndir</a>
                           {% else %}
                             <p class="text-muted">Bu ders için henüz dosya yüklenmedi.</p>
                           {% endif %}
                         {% endif %}
                         {% if has_grc_answer_key %}
-                          <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#grcAnswerKeyModal"><i class="bi bi-key" aria-hidden="true"></i> Cevap anahtarını indir</button>
+                          <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#grcAnswerKeyModal">Cevap Anahtarını İndir</button>
                         {% endif %}
-                        </div>
                       </div>
                     </div>
 
