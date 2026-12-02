@@ -4,7 +4,7 @@
 
     <link rel="stylesheet" href="{% static 'css/course-video.css' %}?v=20261030-2">
     <script defer src="{% static 'js/vendor/bunny-playerjs.min.js' %}"></script>
-    <script defer src="{% static 'js/course-video.js' %}?v=20261030"></script>
+    <script defer src="{% static 'js/course-video.js' %}?v=20261202"></script>
     {% if has_grc_answer_key %}<script defer src="{% static 'js/grc-answer-key.js' %}"></script>{% endif %}
     <main class="student-course-page">
       <!-- Page header -->
@@ -461,14 +461,42 @@
 
                     {% if first_video_url or is_test and course.intro_video_url %}
                       <div class="position-relative" style="height: 210px; width: 100%;">
-                        <a href="#"
-                           class="icon-shape rounded-circle btn-play icon-xl position-absolute top-50 start-50 translate-middle"
-                           data-bs-toggle="modal"
-                           data-bs-target="#previewModal"
-                           data-preview-src="{% if is_test %}{{ course.intro_video_url }}{% else %}{{ first_video_url }}{% endif %}">
-                          <i class="fe fe-play"></i>
-                        </a>
+                        <button type="button" class="position-absolute top-0 start-0 w-100 h-100 border-0 rounded-3 bg-transparent"
+                                data-bs-toggle="modal"
+                                {% if is_test and course.intro_video_url and course.cloned_intro_video_url %}
+                                  data-bs-target="#videoEditionModal" aria-label="Ders videosu sürümünü seç"
+                                {% else %}
+                                  data-bs-target="#previewModal" aria-label="Ders videosunu aç"
+                                  data-preview-src="{% if is_test %}{{ course.intro_video_url }}{% else %}{{ first_video_url }}{% endif %}"
+                                {% endif %}>
+                          <span class="icon-shape rounded-circle btn-play icon-xl position-absolute top-50 start-50 translate-middle" aria-hidden="true">
+                            <i class="fe fe-play"></i>
+                          </span>
+                        </button>
                       </div>
+
+                      {% if is_test and course.intro_video_url and course.cloned_intro_video_url %}
+                        <div class="modal fade" id="videoEditionModal" tabindex="-1" aria-labelledby="videoEditionTitle" aria-hidden="true">
+                          <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                              <div class="modal-header">
+                                <h2 class="modal-title h5" id="videoEditionTitle">Video sürümünü seç</h2>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                              </div>
+                              <div class="modal-body d-grid gap-2">
+                                <a href="{{ course.intro_video_url }}" class="btn btn-outline-primary"
+                                   data-video-edition-target="#previewModal" data-preview-src="{{ course.intro_video_url }}">
+                                  Orijinal video
+                                </a>
+                                <a href="{{ course.cloned_intro_video_url }}" class="btn btn-outline-primary"
+                                   data-video-edition-target="#clonedVideoModal">
+                                  Volkan Güler sesi (klon)
+                                </a>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      {% endif %}
 
                       <div class="modal fade course-video-modal" id="previewModal" tabindex="-1" data-bs-backdrop="static" aria-labelledby="previewVideoTitle" aria-hidden="true">
                         <div class="modal-dialog modal-lg modal-dialog-centered">

@@ -9,6 +9,21 @@
       state.frame.contentWindow.postMessage(JSON.stringify({context: 'player.js', version: '0.0.11', method: 'pause'}), state.origin);
     }
   }
+  document.getElementById('videoEditionModal')?.addEventListener('click', event => {
+    const option = event.target.closest('[data-video-edition-target]');
+    if (!option || !window.bootstrap?.Modal) return;
+    const chooser = event.currentTarget;
+    const playerModal = document.querySelector(option.dataset.videoEditionTarget);
+    if (!playerModal) return;
+    event.preventDefault();
+    if (!chooser.classList.contains('show')) return;
+    const cover = document.querySelector('[data-bs-target="#videoEditionModal"]');
+    chooser.addEventListener('hidden.bs.modal', () => {
+      playerModal.addEventListener('hidden.bs.modal', () => cover?.focus(), {once: true});
+      window.bootstrap.Modal.getOrCreateInstance(playerModal).show(option);
+    }, {once: true});
+    window.bootstrap.Modal.getOrCreateInstance(chooser).hide();
+  });
   document.addEventListener('show.bs.modal', event => {
     const modal = event.target;
     if (!modal.matches('.course-video-modal')) return;

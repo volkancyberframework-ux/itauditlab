@@ -246,7 +246,10 @@ class CisaVideoEditionTests(TestCase):
         cloned = "https://iframe.mediadelivery.net/embed/478437/example-clone"
         course = self.create_course(intro_video_url=original)
         url = reverse("course_single", args=[course.pk])
-        self.assertNotContains(self.client.get(url), "Volkan Güler sesi (klon)")
+        single_response = self.client.get(url)
+        self.assertNotContains(single_response, "Volkan Güler sesi (klon)")
+        self.assertNotContains(single_response, 'id="videoEditionModal"')
+        self.assertContains(single_response, 'data-bs-target="#previewModal"')
         course.cloned_intro_video_url = cloned
         course.save(update_fields=["cloned_intro_video_url"])
 
@@ -256,6 +259,9 @@ class CisaVideoEditionTests(TestCase):
         self.assertContains(response, f'data-src="{cloned}"')
         self.assertContains(response, 'data-bs-target="#previewModal"')
         self.assertContains(response, 'data-bs-target="#clonedVideoModal"')
+        self.assertContains(response, 'data-bs-target="#videoEditionModal"')
+        self.assertContains(response, 'data-video-edition-target="#previewModal"')
+        self.assertContains(response, 'data-video-edition-target="#clonedVideoModal"')
 
         response = self.client.get(reverse("admin:core_course_change", args=[course.pk]))
         self.assertContains(response, f'href="{original}"')
