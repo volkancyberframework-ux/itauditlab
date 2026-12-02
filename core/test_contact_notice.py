@@ -12,25 +12,28 @@ from .models import ContactChangeNotice, Course, LearningProgram, LearningProgra
 @override_settings(TELEGRAM_BOT_TOKEN='', TELEGRAM_CHAT_ID='')
 class ContactNoticeTests(TestCase):
     def setUp(self):
-        self.user = get_user_model().objects.create_user('notice', is_first_login=False)
+        self.user = get_user_model().objects.create_user('notice', email='notice@example.test', password='local-password', is_first_login=False)
         self.url = reverse('contact_change_notice')
         self.dashboard = reverse('dashboard_student')
-        self.client.force_login(self.user)
+        self.sign_in()
+
+    def sign_in(self):
+        return self.client.post(reverse('login'), {'email': self.user.email, 'password': 'local-password'})
 
     def test_gate_acknowledgement_is_required_and_persists_across_sessions(self):
-        notice = ContactChangeNotice.objects.create(user=self.user)
+        notice = ContactChangeNotice.objects.create(user=self.user, acknowledged_at=timezone.now())
         for method in (self.client.get, self.client.post):
             self.assertRedirects(method(self.dashboard), self.url, fetch_redirect_response=False)
         self.assertContains(self.client.get(self.url), '+90 534 960 41 09')
         self.assertEqual(self.client.post(self.url).status_code, 400)
-        notice.refresh_from_db(); self.assertIsNone(notice.acknowledged_at)
+        notice.refresh_from_db(); self.assertIsNone(notice.whatsapp_acknowledged_at)
         self.assertRedirects(self.client.post(self.url, {'understood':'yes'}), self.dashboard, fetch_redirect_response=False)
-        notice.refresh_from_db(); self.assertIsNotNone(notice.acknowledged_at)
-        first = notice.acknowledged_at
-        self.client.logout(); self.client.force_login(self.user)
+        notice.refresh_from_db(); self.assertIsNotNone(notice.whatsapp_acknowledged_at)
+        first = notice.whatsapp_acknowledged_at
+        self.client.logout(); self.sign_in()
         self.assertRedirects(self.client.get(self.url), self.dashboard, fetch_redirect_response=False)
         self.client.post(self.url, {'understood':'yes'})
-        notice.refresh_from_db(); self.assertEqual(first, notice.acknowledged_at)
+        notice.refresh_from_db(); self.assertEqual(first, notice.whatsapp_acknowledged_at)
 
     def test_csrf_and_authentication(self):
         ContactChangeNotice.objects.create(user=self.user)
@@ -39,9 +42,10 @@ class ContactNoticeTests(TestCase):
         self.client.logout(); self.assertEqual(self.client.get(self.url).status_code, 302)
         self.assertIsNone(ContactChangeNotice.objects.get(user=self.user).acknowledged_at)
 
-    def test_no_recipient_is_not_gated_and_logout_remains_available(self):
-        self.assertRedirects(self.client.get(self.url), self.dashboard, fetch_redirect_response=False)
-        ContactChangeNotice.objects.create(user=self.user)
+    def test_new_login_without_old_notice_is_gated_and_logout_remains_available(self):
+        self.assertFalse(ContactChangeNotice.objects.filter(user=self.user).exists())
+        self.assertRedirects(self.client.get(self.dashboard), self.url, fetch_redirect_response=False)
+        self.assertContains(self.client.get(self.url), "Cep telefonu numaram değişti")
         self.assertEqual(self.client.get(reverse('logout')).status_code, 302)
         self.assertNotIn('_auth_user_id', self.client.session)
 

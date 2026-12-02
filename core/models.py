@@ -676,10 +676,11 @@ def reset_program_progress_warning(sender, request, user, **kwargs):
 
 
 class ContactChangeNotice(models.Model):
-    """Frozen recipient list for the October 2026 contact announcement."""
+    """Per-user acknowledgements for contact announcements."""
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     created_at = models.DateTimeField(auto_now_add=True)
     acknowledged_at = models.DateTimeField(null=True, blank=True)
+    whatsapp_acknowledged_at = models.DateTimeField(null=True, blank=True)
 
 
 class AccountInactivityRun(models.Model):

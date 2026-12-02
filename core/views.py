@@ -102,6 +102,7 @@ def about_view(request):
 
 
 def custom_login_view(request):
+    from .contact_notice import WHATSAPP_NOTICE_PENDING
     from .enrollment_lock import LOCK_MESSAGE, is_enrollment_locked
 
     if request.method == "GET":
@@ -134,6 +135,7 @@ def custom_login_view(request):
             if is_enrollment_locked(user):
                 return render(request, "login.html", {"error": LOCK_MESSAGE}, status=403)
             login(request, user)
+            request.session[WHATSAPP_NOTICE_PENDING] = True
 
             if getattr(user, "is_first_login", False):
                 if not request.session.get("first_login_telegram_sent"):
