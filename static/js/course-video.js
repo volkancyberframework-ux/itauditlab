@@ -31,20 +31,22 @@
 
   window.addEventListener('message', event => {
     const state = frames.get(event.source);
-    if (!state || event.origin !== state.origin || typeof event.data !== 'string') return;
-    let message;
-    try { message = JSON.parse(event.data); } catch { return; }
+    if (!state || event.origin !== state.origin) return;
+    let message = event.data;
+    if (typeof message === 'string') {
+      try { message = JSON.parse(message); } catch { return; }
+    }
     if (message?.context !== 'player.js') return;
     if (message.event === 'ready' && !state.ready) {
       state.ready = true;
       send(state, 'addEventListener', 'timeupdate', 'course-timeupdate');
       send(state, 'addEventListener', 'ended', 'course-ended');
-      if (state.resume > 0) {
-        send(state, 'setCurrentTime', state.resume);
-        send(state, 'play');
-      }
     } else if (message.event === 'timeupdate') {
-      const seconds = Number(message.value?.seconds);
+      let timing = message.value;
+      if (typeof timing === 'string') {
+        try { timing = JSON.parse(timing); } catch { return; }
+      }
+      const seconds = Number(timing?.seconds);
       if (!Number.isFinite(seconds) || seconds < 0) return;
       if (state.resuming) {
         if (Math.abs(seconds - state.resume) > 2) return;
@@ -83,12 +85,19 @@
     const source = frame?.dataset.src || event.relatedTarget?.getAttribute('data-preview-src');
     if (!frame || !source) return;
     const url = new URL(source, window.location.origin);
-    if (url.origin === 'https://iframe.mediadelivery.net') {
+    const bunny = ['iframe.mediadelivery.net', 'player.mediadelivery.net'].includes(url.hostname);
+    if (bunny) {
+      url.hostname = 'player.mediadelivery.net';
       url.pathname = url.pathname.replace(/^\/play\//, '/embed/');
     }
     const key = `course-video-position:${viewer}:${url.origin}${url.pathname}`;
     const resume = readPosition(key);
-    url.searchParams.set('autoplay', 'false');
+    url.searchParams.set('autoplay', resume > 0 ? 'true' : 'false');
+    if (bunny) {
+      url.searchParams.set('rememberPosition', 'true');
+      url.searchParams.set('rememberSettings', 'true');
+      if (resume > 0) url.searchParams.set('t', String(Math.floor(resume)));
+    }
     const state = {
       frame, key, origin: url.origin, resume, resuming: resume > 0, lastSaved: 0, ready: false,
     };
