@@ -1,5 +1,6 @@
 from datetime import timedelta
 from unittest.mock import patch
+from zoneinfo import ZoneInfo
 
 from django.contrib.auth import get_user_model
 from django.test import Client, TestCase, override_settings
@@ -36,18 +37,30 @@ class EnrollmentLockTests(TestCase):
         with patch('core.enrollment_lock.timezone.now', return_value=self.now + timedelta(seconds=seconds)):
             return self.client.post(self.url, {'course_id': self.courses[number].pk})
 
-    def test_fifth_course_is_blocked_and_all_sessions_lose_access(self):
+    @patch('skool.services.send_telegram')
+    def test_fifth_course_is_blocked_and_all_sessions_lose_access(self, send):
+        self.user.first_name = 'Deneme'
+        self.user.last_name = 'Öğrenci'
+        self.user.save(update_fields=['first_name', 'last_name'])
         other_session = Client()
         other_session.force_login(self.user)
         for index in range(4):
             self.assertEqual(self.enroll(index, index).status_code, 302)
-        self.assertRedirects(self.enroll(4, 4), self.login, fetch_redirect_response=False)
+        send.assert_not_called()
+        with self.captureOnCommitCallbacks(execute=True):
+            self.assertRedirects(self.enroll(4, 4), self.login, fetch_redirect_response=False)
         self.user.refresh_from_db()
         self.assertEqual(self.user.enrollment_locked_until, self.now + timedelta(hours=1, seconds=4))
         self.assertEqual(Enrollment.objects.filter(user=self.user).count(), 4)
         self.assertNotIn('_auth_user_id', self.client.session)
         self.assertRedirects(other_session.get(self.url), self.login, fetch_redirect_response=False)
         self.assertContains(self.client.get(self.login), LOCK_MESSAGE, status_code=403)
+        opens_at = timezone.localtime(self.user.enrollment_locked_until, ZoneInfo('Europe/Istanbul'))
+        send.assert_called_once_with(
+            f"🔒 Hızlı kayıt kilidi\nÖğrenci: Deneme Öğrenci\n"
+            f"Kilit açılışı: {opens_at:%d.%m.%Y %H:%M:%S} (Türkiye saati)",
+            idempotency_key=f"enrollment-lock:{self.user.pk}:{self.user.enrollment_locked_until.isoformat()}",
+        )
         with self.assertRaisesMessage(PermissionDenied, LOCK_MESSAGE):
             check_mobile_access(self.user)
 

@@ -562,6 +562,19 @@ class MobileMembershipFilter(admin.SimpleListFilter):
         return queryset
 
 
+class ActiveEnrollmentLockFilter(admin.SimpleListFilter):
+    title = "Hızlı kayıt kilidi"
+    parameter_name = "enrollment_lock"
+
+    def lookups(self, request, model_admin):
+        return (("active", "Şu anda kilitli"),)
+
+    def queryset(self, request, queryset):
+        if self.value() == "active":
+            return queryset.filter(enrollment_locked_until__gt=timezone.now())
+        return queryset
+
+
 @admin.register(CustomUser)
 class CustomUserAdmin(UserAdmin):
     readonly_fields = UserAdmin.readonly_fields + ("mobile_paid_tick", "mobile_free_tick")
@@ -575,10 +588,10 @@ class CustomUserAdmin(UserAdmin):
 
     list_display = (
         "username", "email", "is_active", "is_staff",
-        "is_first_login", "is_english", "is_turkish", "is_mobile", "mobile_paid_tick", "mobile_free_tick", "mobile_full_access", "mobile_paid_until", "mobile_last_date"
+        "is_first_login", "is_english", "is_turkish", "is_mobile", "mobile_paid_tick", "mobile_free_tick", "mobile_full_access", "mobile_paid_until", "mobile_last_date", "enrollment_locked_until"
     )
     list_filter = UserAdmin.list_filter + (
-        "is_first_login", "is_english", "is_turkish", "is_mobile", "mobile_full_access", "mobile_email_verified", MobileMembershipFilter
+        "is_first_login", "is_english", "is_turkish", "is_mobile", "mobile_full_access", "mobile_email_verified", MobileMembershipFilter, ActiveEnrollmentLockFilter
     )
     search_fields = UserAdmin.search_fields + ("email",)
     filter_horizontal = ("allowed_tests",)
