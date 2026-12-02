@@ -203,6 +203,65 @@ class QuickStudentProgramEnrollmentTests(TestCase):
         self.assertContains(response, "Takvimli e-postayı varsayılan uygulamada aç")
 
 
+class CisaVideoEditionTests(TestCase):
+    def setUp(self):
+        self.admin = get_user_model().objects.create_superuser(
+            username="cisa-admin", email="cisa-admin@example.com", password="test",
+            is_first_login=False,
+        )
+        self.client.force_login(self.admin)
+
+    def create_course(self, **fields):
+        defaults = {
+            "turkish_name": "CISA Bootcamp",
+            "duration": timedelta(hours=1),
+            "difficulty": "Intermediate",
+            "course_type": Course.CourseType.TEST,
+            **fields,
+        }
+        pk = defaults.pop("pk", None)
+        if pk:
+            return Course.objects.update_or_create(pk=pk, defaults=defaults)[0]
+        return Course.objects.create(**defaults)
+
+    def test_link_editions_matches_original_and_preserves_it(self):
+        migration = import_module("core.migrations.0045_cisa_bootcamp_video_editions")
+        first, clone = migration.LESSONS[36]
+        original = "https://iframe.mediadelivery.net/play/478437/" + first[-1]
+        matched = self.create_course(pk=36, intro_video_url=original)
+        wrong = self.create_course(pk=37, intro_video_url="https://example.com/different")
+        excluded = self.create_course(pk=48, intro_video_url="https://example.com/d5b")
+        migration.link_editions(django_apps, SimpleNamespace(connection=connection))
+        migration.link_editions(django_apps, SimpleNamespace(connection=connection))
+        matched.refresh_from_db()
+        wrong.refresh_from_db()
+        excluded.refresh_from_db()
+        self.assertEqual(matched.intro_video_url, original)
+        self.assertEqual(matched.cloned_intro_video_url, migration.BUNNY_EMBED + clone)
+        self.assertEqual(wrong.cloned_intro_video_url, "")
+        self.assertEqual(excluded.cloned_intro_video_url, "")
+
+    def test_courses_display_both_links_and_single_edition_falls_back(self):
+        original = "https://iframe.mediadelivery.net/play/478437/example-original"
+        cloned = "https://iframe.mediadelivery.net/embed/478437/example-clone"
+        course = self.create_course(intro_video_url=original)
+        url = reverse("course_single", args=[course.pk])
+        self.assertNotContains(self.client.get(url), "Volkan Güler sesi (klon)")
+        course.cloned_intro_video_url = cloned
+        course.save(update_fields=["cloned_intro_video_url"])
+
+        response = self.client.get(url)
+        self.assertContains(response, f'href="{original}"')
+        self.assertContains(response, f'href="{cloned}"')
+        self.assertContains(response, f'data-src="{cloned}"')
+        self.assertContains(response, 'data-bs-target="#previewModal"')
+        self.assertContains(response, 'data-bs-target="#clonedVideoModal"')
+
+        response = self.client.get(reverse("admin:core_course_change", args=[course.pk]))
+        self.assertContains(response, f'href="{original}"')
+        self.assertContains(response, f'href="{cloned}"')
+
+
 class StudentCourseInterfaceTests(TestCase):
     def setUp(self):
         self.user = get_user_model().objects.create_user(
