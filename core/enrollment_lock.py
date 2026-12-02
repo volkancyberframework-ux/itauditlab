@@ -16,7 +16,7 @@ from .models import Enrollment
 logger = logging.getLogger(__name__)
 
 LOCK_MESSAGE = (
-    'Bir dersi tamamlamadan diğerine çok hızlı şekilde katıldınız. '
+    '60 saniye içinde 3 farklı derse elle kayıt olmayı denediniz. '
     'Dersleri tamamlayarak ilerlemeliydiniz. Hesabınız 1 saat boyunca pasif olmuştur. '
     '1 saat sonra tekrar giriş yapınız.'
 )
@@ -58,7 +58,7 @@ def register_attempt(user, course):
         if attempted_at > timestamp - 60
     }
     attempts.setdefault(str(course.pk), timestamp)
-    if len(attempts) > 4:
+    if len(attempts) >= 3:
         user.enrollment_locked_until = now + timedelta(hours=1)
         user.enrollment_attempt_window = {}
         user.save(update_fields=['enrollment_locked_until', 'enrollment_attempt_window'])
