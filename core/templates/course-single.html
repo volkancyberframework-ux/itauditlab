@@ -113,7 +113,7 @@
                         {% if can_access_test %}
                           <form onsubmit="return false">
                             <!-- Dynamic quiz root -->
-                            <div id="quiz-root"
+                            <div id="quiz-root" aria-live="polite"
                                  data-fetch-url="{% url 'course_random_question' course.id %}"
                                  data-course-title="{{ course.turkish_name|default:course.english_name|escape }}"
                                  class="bs-stepper-pane fade show active">
@@ -122,7 +122,7 @@
 
                             <!-- Footer with Next button -->
                             <div class="mt-3 d-flex justify-content-end">
-                              <button id="quiz-next-btn" class="btn btn-primary">
+                              <button id="quiz-next-btn" type="button" class="btn btn-primary">
                                 Sonraki Soru <i class="fe fe-arrow-right"></i>
                               </button>
                             </div>
@@ -173,6 +173,7 @@
 
                               async function loadRandomQuestion() {
                                 nextBtn.disabled = true;
+                                root.setAttribute('aria-busy', 'true');
                                 try {
                                   const res = await fetch(fetchUrl, { credentials: 'same-origin' });
                                   if (!res.ok) throw new Error('Soru alınamadı');
@@ -181,13 +182,16 @@
                                     root.innerHTML = `
                                       <div class="alert alert-info mb-0">Bu modüle henüz soru eklenmedi.</div>
                                     `;
+                                    nextBtn.hidden = true;
                                     return;
                                   }
+                                  nextBtn.hidden = false;
                                   renderQuestion(data.question);
                                 } catch (e) {
                                   root.innerHTML = `<div class="alert alert-danger mb-0">Soru yüklenirken bir sorun oluştu.</div>`;
                                   console.error(e);
                                 } finally {
+                                  root.removeAttribute('aria-busy');
                                   nextBtn.disabled = false;
                                 }
                               }
