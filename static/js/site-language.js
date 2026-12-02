@@ -2,7 +2,7 @@
 (()=>{'use strict';
 const script=document.currentScript,urls=JSON.parse(script.dataset.catalogs),root=document.documentElement;
 const prices=JSON.parse(script.dataset.prices||'{}');
-const money=(quote,language)=>language==='tr'?new Intl.NumberFormat('tr-TR').format(quote.amount)+' TL':new Intl.NumberFormat(language,{style:'currency',currency:quote.currency.toUpperCase(),currencyDisplay:'code',maximumFractionDigits:0}).format(quote.amount);
+const money=(quote,language)=>language==='tr'?'₺'+new Intl.NumberFormat('tr-TR').format(quote.amount):new Intl.NumberFormat(language,{style:'currency',currency:quote.currency.toUpperCase(),currencyDisplay:'code',maximumFractionDigits:0}).format(quote.amount);
 const languages=new Set(['tr','en','fr','es','ja','zh-CN','vi','ar']);
 const normalize=value=>value.replace(/\s+/g,' ').trim();
 const originals=new WeakMap(),attributes=new WeakMap(),cache=new Map();

@@ -5,9 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>OT Güvenliği Bootcamp — 12 Aylık Birebir Program</title>
-  <meta name="description" content="OT ağları, ICS, SCADA ve risk yönetimi: 12 aylık birebir program. 150 saat çalışma ve 150 saat uygulamalı aktivite. 119.999 TL.">
+  <meta name="description" content="OT ağları, ICS, SCADA ve risk yönetimi: 12 aylık birebir program. 150 saat çalışma ve 150 saat uygulamalı aktivite. ₺119.999.">
   <meta property="og:title" content="OT Güvenliği Bootcamp — 12 Aylık Birebir Program">
-  <meta property="og:description" content="OT ağları, ICS, SCADA ve risk yönetimi: 12 aylık birebir program. 150 saat çalışma ve 150 saat uygulamalı aktivite. 119.999 TL.">
+  <meta property="og:description" content="OT ağları, ICS, SCADA ve risk yönetimi: 12 aylık birebir program. 150 saat çalışma ve 150 saat uygulamalı aktivite. ₺119.999.">
   <link rel="icon" href="{% static 'img/favicon-32x32.png' %}">
   <script src="{% static 'js/site-theme.js' %}"></script>
   <link rel="stylesheet" href="{% static 'css/site.css' %}">
@@ -65,6 +65,7 @@
 
       <section class="ot-detail-panel ot-enrollment" id="kayit" aria-labelledby="ot-price-title">
         <h2 id="ot-price-title">Ücret</h2>
+        <p class="bootcamp-case-note"><span aria-hidden="true">i</span>{{ product.case_disclaimer }}</p>
         <strong class="ot-price" data-program-price="ot_security" translate="no">{{ product.price_display }}</strong>
         <p>Toplam 300 saatlik çalışma ve uygulama</p>
         <p class="ot-membership">Ücretsiz ömür boyu GRC Ustası mobil uygulaması üyeliği tüm katılımcılara dahildir.</p>

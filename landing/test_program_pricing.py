@@ -66,9 +66,9 @@ class ProgramPricingTests(TestCase):
         checkout = reverse('landing:checkout')
         with patch('landing.bootcamp_catalog.timezone.now', return_value=CAMPAIGN_END - timedelta(minutes=1)):
             response = self.client.get('/')
-            self.assertContains(response, '<del class="program-previous-price" translate="no">89.999 TL</del>', count=3)
+            self.assertContains(response, '<del class="program-previous-price" translate="no">₺89.999</del>', count=3)
             for product in ('grc_ustasi_80_saat', 'cisa', 'cism'):
-                self.assertContains(response, f'data-program-price="{product}" translate="no">47.500 TL')
+                self.assertContains(response, f'data-program-price="{product}" translate="no">₺47.500')
                 with patch('stripe.checkout.Session.create') as create:
                     create.return_value.id = f'cs_campaign_{product}'
                     create.return_value.url = 'https://checkout.stripe.com/pricing-test'

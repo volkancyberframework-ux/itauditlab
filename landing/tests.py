@@ -48,7 +48,7 @@ class LandingTests(TestCase):
         self.assertNotContains(response, 'Haritada gösterilen Türkiye deneyimi')
         self.assertNotContains(response, 'CREDENDO VE KBC BELÇİKA DÖNEMİYLE PARALEL İLERLEYEN DENEYİMLER')
         self.assertContains(response, 'FREELANCE ÇALIŞMALARIM')
-        self.assertContains(response, '89.999 TL', count=3)
+        self.assertContains(response, '₺89.999', count=3)
         self.assertNotContains(response, '59.999')
         self.assertNotContains(response, 'Taksit')
         self.assertNotContains(response, '3 × 25.000 TL')
@@ -91,7 +91,7 @@ class LandingTests(TestCase):
         self.assertContains(response, 'name="product" value="cism"')
         self.assertContains(response, 'Gerçeğe Uygun Denetim Vakaları')
         self.assertContains(response, 'mülakata girdiğinde anlatacağın mesleki hikâyeye')
-        self.assertContains(response, 'Gerçek kurumlarla herhangi bir bağlantısı veya ilgisi yoktur.')
+        self.assertContains(response, 'Gerçek kurumlarla herhangi bir bağlantısı veya ilgisi yoktur.', count=4)
         self.assertNotContains(response, 'Gerçek Denetim Vakaları')
         self.assertNotContains(response, 'info@grcmastery.com')
         self.assertNotContains(response, 'Öğrenci girişi yakında')
@@ -150,7 +150,7 @@ class LandingTests(TestCase):
     def test_ot_pages_replace_retired_offer(self):
         for url in ('/', reverse('landing:ot_bootcamp')):
             response = self.client.get(url)
-            self.assertContains(response, '119.999 TL')
+            self.assertContains(response, '₺119.999')
             self.assertNotContains(response, '13.999')
             self.assertNotContains(response, 'grc_student')
         self.assertContains(self.client.get('/'), 'id="ot-bootcamp-modal"')
@@ -470,7 +470,7 @@ class OTTranslationTests(TestCase):
             catalog=json.loads((root/'static/i18n'/f'{language}.json').read_text())
             self.assertFalse(sources-set(catalog), (language,sources-set(catalog)))
             self.assertIn('OT', catalog['OT GÜVENLİĞİ BOOTCAMP'])
-            self.assertIn('TRY', catalog['119.999 TL'])
+            self.assertIn('TRY', catalog['₺119.999'])
 
     @override_settings(STRIPE_SECRET_KEY='sk_test_placeholder')
     def test_payment_product_is_localized_with_language_price(self):

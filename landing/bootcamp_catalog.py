@@ -8,6 +8,7 @@ from django.utils import timezone
 
 CAMPAIGN_END = datetime(2026, 12, 9, tzinfo=ZoneInfo("Europe/Istanbul"))
 CAMPAIGN_PRICE = 47_500
+CASE_DISCLAIMER = "Tüm vaka ve kurum adları eğitim amacıyla kurgulanmıştır. Gerçek kurumlarla herhangi bir bağlantısı veya ilgisi yoktur."
 
 
 BOOTCAMPS = (
@@ -23,11 +24,11 @@ BOOTCAMPS = (
         "description": "BT denetimi, GRC, teknoloji riski ve kontrol alanlarında uzmanlaşmak isteyenler için kapsamlı kariyer programı. CISA sınav hazırlığından gerçeğe uygun, simüle edilmiş denetim vakalarına ve iş bulma sürecine kadar uçtan uca ilerle.",
         "preparation": "Sadece sertifikaya değil, mülakata girdiğinde anlatacağın mesleki hikâyeye kadar hazırlanman için tasarlandı.",
         "features": ("40+ Saat Bootcamp", "5.000+ Soruluk Soru Bankası", "Gerçeğe Uygun Denetim Vakaları", "Vaka, Lab, Quiz ve Sınav Setleri", "Canlı Sınıflar", "Birebir Görüşmeler", "6 Ay Eğitim", "+6 Ay İş Bulma ve Kariyer Desteği"),
-        "case_disclaimer": "Tüm vaka ve kurum adları eğitim amacıyla kurgulanmıştır. Gerçek kurumlarla herhangi bir bağlantısı veya ilgisi yoktur.",
+        "case_disclaimer": CASE_DISCLAIMER,
         "duration": "12 Aylık Yolculuk",
         "duration_detail": "6 Ay Eğitim + 6 Ay İş Bulma Desteği",
         "price": 89_999,
-        "price_display": "89.999 TL",
+        "price_display": "₺89.999",
         "price_note": "Tek seferlik program ücreti",
         "cta": "CISA Bootcamp’e Katıl",
     },
@@ -39,13 +40,14 @@ BOOTCAMPS = (
         "badge": "YÖNETİCİLİK YOLU",
         "path_label": "Yönetici / CISO Yolu",
         "title": "CISM Bootcamp",
+        "case_disclaimer": CASE_DISCLAIMER,
         "subtitle": "Security Management • GRC Leadership • CISO Path",
         "description": "Siber güvenlik yöneticisi olmak, mevcut kariyerini yönetim seviyesine taşımak veya gelecekte CISO yolunda ilerlemek isteyen profesyoneller için kapsamlı program.",
         "features": ("40+ Saat Bootcamp", "5.000+ Soruluk Soru Bankası", "Yönetim ve GRC Vakaları", "Quizler ve Deneme Sınavları", "Canlı Sınıflar", "Birebir Görüşmeler", "6 Ay Eğitim", "+6 Ay İş Bulma ve Kariyer Desteği"),
         "duration": "12 Aylık Yolculuk",
         "duration_detail": "6 Ay Eğitim + 6 Ay İş Bulma Desteği",
         "price": 89_999,
-        "price_display": "89.999 TL",
+        "price_display": "₺89.999",
         "price_note": "Tek seferlik program ücreti",
         "cta": "CISM Bootcamp’e Katıl",
     },
@@ -57,7 +59,8 @@ BOOTCAMPS_BY_KEY = {item["key"]: item for item in BOOTCAMPS}
 OT_BOOTCAMP = {
     "key": "ot_security", "title": "OT Güvenliği Bootcamp — 12 Aylık Birebir Program",
     "description": "12 ay boyunca birebir çalışma modeliyle 150 saatlik öğrenme ve 150 saatlik uygulamalı aktivite içeren kapsamlı bir program.",
-    "price": 119_999, "price_display": "119.999 TL",
+    "case_disclaimer": CASE_DISCLAIMER,
+    "price": 119_999, "price_display": "₺119.999",
 }
 BOOTCAMPS_BY_KEY[OT_BOOTCAMP["key"]] = OT_BOOTCAMP
 
@@ -65,7 +68,8 @@ BOOTCAMPS_BY_KEY[OT_BOOTCAMP["key"]] = OT_BOOTCAMP
 GRC_PROGRAM = {
     "key": "grc_ustasi_80_saat", "title": "80 Saatlik GRC Ustası Yoğun Eğitim Programı",
     "description": "6 ay eğitim ve uygulama, 6 ay kariyer desteği, ömür boyu içerik erişimi.",
-    "price": 89_999, "price_display": "89.999 TL",
+    "case_disclaimer": CASE_DISCLAIMER,
+    "price": 89_999, "price_display": "₺89.999",
 }
 BOOTCAMPS_BY_KEY[GRC_PROGRAM["key"]] = GRC_PROGRAM
 PUBLIC_LANGUAGES = ('tr', 'en', 'fr', 'es', 'ja', 'zh-CN', 'vi', 'ar')
@@ -94,5 +98,5 @@ def program_card(product, language, at):
     quote = program_quote(product['key'], language, at=at)
     amount = quote['amount']
     currency = quote['currency']
-    display = f"{amount:,}".replace(',', '.') + ' TL' if currency == 'try' else f"{amount:,} {currency.upper()}"
+    display = f"₺{amount:,}".replace(',', '.') if currency == 'try' else f"{amount:,} {currency.upper()}"
     return {**product, 'current_price_display': display, 'current_amount': amount, 'campaign_active': at < CAMPAIGN_END}
