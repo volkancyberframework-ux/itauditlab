@@ -10,6 +10,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import path, reverse
 from django.utils.translation import gettext_lazy as _
 from django.utils import timezone
+from django.utils.html import format_html_join
 
 from .models import (
     CustomUser,
@@ -263,6 +264,18 @@ class CourseAdminForm(forms.ModelForm):
 @admin.register(Course)
 class CourseAdmin(admin.ModelAdmin):
     form = CourseAdminForm
+    readonly_fields = ("lesson_video_links",)
+
+    @admin.display(description="Ders videosu bağlantıları")
+    def lesson_video_links(self, obj):
+        if not obj:
+            return "—"
+        links = (
+            (obj.intro_video_url, "Orijinal video"),
+            (obj.cloned_intro_video_url, "Volkan Güler sesi (klon)"),
+        )
+        return format_html_join(" · ", '<a href="{}">{}</a>', ((url, label) for url, label in links if url)) or "—"
+
     list_display = (
         "id", "display_course", "course_type",
         "difficulty", "duration", "score"

@@ -95,7 +95,40 @@
                     <div class="tab-pane fade show active" id="table" role="tabpanel" aria-labelledby="table-tab">
                       {# course-single.html — inside the Contents tab body (#table) #}
 
-                      {% if is_test %}
+                      {% if is_test and course.intro_video_url and course.cloned_intro_video_url %}
+                          <div class="mb-4">
+                            <h3 class="h5 mb-2">Ders videosu</h3>
+                            <div class="d-flex flex-wrap gap-2">
+                              <a href="{{ course.intro_video_url }}" class="btn btn-outline-primary"
+                                 data-bs-toggle="modal" data-bs-target="#previewModal"
+                                 data-preview-src="{{ course.intro_video_url }}">
+                                Orijinal video
+                              </a>
+                              <a href="{{ course.cloned_intro_video_url }}" class="btn btn-outline-primary"
+                                 data-bs-toggle="modal" data-bs-target="#clonedVideoModal">
+                                Volkan Güler sesi (klon)
+                              </a>
+                            </div>
+                          </div>
+                          <div class="modal fade course-video-modal" id="clonedVideoModal" tabindex="-1"
+                               data-bs-backdrop="static" aria-labelledby="clonedVideoTitle" aria-hidden="true">
+                            <div class="modal-dialog modal-lg modal-dialog-centered">
+                              <div class="modal-content bg-dark">
+                                <div class="modal-header">
+                                  <h5 class="modal-title" id="clonedVideoTitle">Volkan Güler sesi (klon)</h5>
+                                  <button type="button" class="btn btn-outline-light course-video-close"
+                                          data-bs-dismiss="modal" aria-label="Videoyu kapat">Kapat <span aria-hidden="true">×</span></button>
+                                </div>
+                                <div class="modal-body p-0 bg-dark">
+                                  <iframe src="" data-src="{{ course.cloned_intro_video_url }}"
+                                          title="{{ course.turkish_name|default:course.english_name }} · Volkan Güler sesi (klon)"
+                                          allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        {% endif %}
+                        {% if is_test %}
                         {% if can_access_test %}
                           <form onsubmit="return false">
                             <!-- Dynamic quiz root -->

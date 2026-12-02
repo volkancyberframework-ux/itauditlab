@@ -246,6 +246,12 @@ class Course(models.Model):
         null=True,
         help_text="TEST kursları için sağ üst kapakta açılacak tanıtım videosu"
     )
+    cloned_intro_video_url = models.URLField(
+        blank=True,
+        verbose_name="Volkan Güler sesi (klon) bağlantısı",
+        help_text="Dersin ikinci sürümü için Bunny oynatıcı bağlantısı.",
+    )
+
     def __str__(self):
         return self.turkish_name or self.english_name or f"Course #{self.pk}"
 
