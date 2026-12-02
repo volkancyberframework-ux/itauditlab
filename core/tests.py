@@ -241,6 +241,20 @@ class CisaVideoEditionTests(TestCase):
         self.assertEqual(wrong.cloned_intro_video_url, "")
         self.assertEqual(excluded.cloned_intro_video_url, "")
 
+    def test_domain_five_moves_short_video_and_clone_together(self):
+        swap = import_module("core.migrations.0046_correct_cisa_domain_five_video_order")
+        a = self.create_course(pk=47, intro_video_url=swap.SHORT, cloned_intro_video_url=swap.CLONE)
+        b = self.create_course(pk=48, intro_video_url=swap.LONG)
+        overview = self.create_course(pk=205, intro_video_url=swap.SHORT, cloned_intro_video_url=swap.CLONE)
+        schema_editor = SimpleNamespace(connection=connection)
+        swap.correct_links(django_apps, schema_editor)
+        swap.correct_links(django_apps, schema_editor)
+        for course in (a, b, overview):
+            course.refresh_from_db()
+        self.assertEqual((a.intro_video_url, a.cloned_intro_video_url), (swap.LONG, ""))
+        self.assertEqual((b.intro_video_url, b.cloned_intro_video_url), (swap.SHORT, swap.CLONE))
+        self.assertEqual((overview.intro_video_url, overview.cloned_intro_video_url), (swap.SHORT, swap.CLONE))
+
     def test_courses_display_both_links_and_single_edition_falls_back(self):
         original = "https://iframe.mediadelivery.net/play/478437/example-original"
         cloned = "https://iframe.mediadelivery.net/embed/478437/example-clone"
