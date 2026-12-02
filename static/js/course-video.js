@@ -1,14 +1,66 @@
-/* Keep each lesson player alive between modal opens. No playback history is stored. */
 (() => {
   'use strict';
   const players = new WeakMap();
-  function pause(state) {
-    if (state.ready) state.player.pause();
-    else if (state.frame.contentWindow) {
-      // Also covers an SDK load failure. Player.js uses the iframe's exact origin.
-      state.frame.contentWindow.postMessage(JSON.stringify({context: 'player.js', version: '0.0.11', method: 'pause'}), state.origin);
+  const frames = new Map();
+  const positions = new Map();
+  const viewer = document.querySelector('[data-video-viewer]')?.dataset.videoViewer;
+
+  function readPosition(key) {
+    if (positions.has(key)) return positions.get(key);
+    try {
+      const seconds = Number(window.localStorage.getItem(key));
+      return Number.isFinite(seconds) && seconds >= 0 ? seconds : 0;
+    } catch {
+      return 0;
     }
   }
+
+  function savePosition(state) {
+    try {
+      window.localStorage.setItem(state.key, String(positions.get(state.key) ?? state.resume));
+    } catch {
+      // The in-memory position remains available for this page.
+    }
+  }
+
+  function send(state, method, value, listener) {
+    state.frame.contentWindow?.postMessage(JSON.stringify({
+      context: 'player.js', version: '0.0.11', method, value, listener,
+    }), state.origin);
+  }
+
+  window.addEventListener('message', event => {
+    const state = frames.get(event.source);
+    if (!state || event.origin !== state.origin || typeof event.data !== 'string') return;
+    let message;
+    try { message = JSON.parse(event.data); } catch { return; }
+    if (message?.context !== 'player.js') return;
+    if (message.event === 'ready' && !state.ready) {
+      state.ready = true;
+      send(state, 'addEventListener', 'timeupdate', 'course-timeupdate');
+      send(state, 'addEventListener', 'ended', 'course-ended');
+      if (state.resume > 0) {
+        send(state, 'setCurrentTime', state.resume);
+        send(state, 'play');
+      }
+    } else if (message.event === 'timeupdate') {
+      const seconds = Number(message.value?.seconds);
+      if (!Number.isFinite(seconds) || seconds < 0) return;
+      if (state.resuming) {
+        if (Math.abs(seconds - state.resume) > 2) return;
+        state.resuming = false;
+      }
+      positions.set(state.key, seconds);
+      if (Date.now() - state.lastSaved >= 2000) {
+        savePosition(state);
+        state.lastSaved = Date.now();
+      }
+    } else if (message.event === 'ended') {
+      positions.set(state.key, 0);
+      savePosition(state);
+    }
+  });
+
   document.getElementById('videoEditionModal')?.addEventListener('click', event => {
     const option = event.target.closest('[data-video-edition-target]');
     if (!option || !window.bootstrap?.Modal) return;
@@ -27,29 +79,37 @@
   document.addEventListener('show.bs.modal', event => {
     const modal = event.target;
     if (!modal.matches('.course-video-modal')) return;
-    let state = players.get(modal);
-    if (state) { state.visible = true; return; }
     const frame = modal.querySelector('iframe');
     const source = frame?.dataset.src || event.relatedTarget?.getAttribute('data-preview-src');
     if (!frame || !source) return;
     const url = new URL(source, window.location.origin);
-    url.searchParams.set('autoplay', 'false');
-    state = {frame, origin: url.origin, visible: true, ready: false, player: null};
-    players.set(modal, state);
-    frame.src = url.toString();
-    if (window.playerjs?.Player) {
-      state.player = new window.playerjs.Player(frame);
-      state.player.on('ready', () => {
-        state.ready = true;
-        if (!state.visible) pause(state);
-      });
+    if (url.origin === 'https://iframe.mediadelivery.net') {
+      url.pathname = url.pathname.replace(/^\/play\//, '/embed/');
     }
+    const key = `course-video-position:${viewer}:${url.origin}${url.pathname}`;
+    const resume = readPosition(key);
+    url.searchParams.set('autoplay', 'false');
+    const state = {
+      frame, key, origin: url.origin, resume, resuming: resume > 0, lastSaved: 0, ready: false,
+    };
+    players.set(modal, state);
+    frames.set(frame.contentWindow, state);
+    frame.src = url.toString();
   });
-  // Pause immediately, including when Escape is used; do not reset src or replace the iframe.
+
   document.addEventListener('hide.bs.modal', event => {
     const state = players.get(event.target);
     if (!state) return;
-    state.visible = false;
-    pause(state);
+    savePosition(state);
+    frames.delete(state.frame.contentWindow);
+    players.delete(event.target);
+    // Remove the browsing context even if the remote player ignores pause.
+    const placeholder = state.frame.cloneNode(false);
+    placeholder.src = 'about:blank';
+    state.frame.replaceWith(placeholder);
+  });
+
+  window.addEventListener('pagehide', () => {
+    for (const state of frames.values()) savePosition(state);
   });
 })();

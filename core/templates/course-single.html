@@ -3,10 +3,9 @@
 {% block content %}
 
     <link rel="stylesheet" href="{% static 'css/course-video.css' %}?v=20261030-2">
-    <script defer src="{% static 'js/vendor/bunny-playerjs.min.js' %}"></script>
-    <script defer src="{% static 'js/course-video.js' %}?v=20261202"></script>
+    <script defer src="{% static 'js/course-video.js' %}?v=20261202-2"></script>
     {% if has_grc_answer_key %}<script defer src="{% static 'js/grc-answer-key.js' %}"></script>{% endif %}
-    <main class="student-course-page">
+    <main class="student-course-page" data-video-viewer="{{ request.user.pk }}">
       <!-- Page header -->
       <!-- Page header -->
       <section class="pt-lg-8 pb-8 bg-primary student-course-hero">
@@ -108,23 +107,6 @@
                                  data-bs-toggle="modal" data-bs-target="#clonedVideoModal">
                                 Volkan Güler sesi (klon)
                               </a>
-                            </div>
-                          </div>
-                          <div class="modal fade course-video-modal" id="clonedVideoModal" tabindex="-1"
-                               data-bs-backdrop="static" aria-labelledby="clonedVideoTitle" aria-hidden="true">
-                            <div class="modal-dialog modal-lg modal-dialog-centered">
-                              <div class="modal-content bg-dark">
-                                <div class="modal-header">
-                                  <h5 class="modal-title" id="clonedVideoTitle">Volkan Güler sesi (klon)</h5>
-                                  <button type="button" class="btn btn-outline-light course-video-close"
-                                          data-bs-dismiss="modal" aria-label="Videoyu kapat">Kapat <span aria-hidden="true">×</span></button>
-                                </div>
-                                <div class="modal-body p-0 bg-dark">
-                                  <iframe src="" data-src="{{ course.cloned_intro_video_url }}"
-                                          title="{{ course.turkish_name|default:course.english_name }} · Volkan Güler sesi (klon)"
-                                          allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-                                </div>
-                              </div>
                             </div>
                           </div>
                         {% endif %}
@@ -498,25 +480,6 @@
                         </div>
                       {% endif %}
 
-                      <div class="modal fade course-video-modal" id="previewModal" tabindex="-1" data-bs-backdrop="static" aria-labelledby="previewVideoTitle" aria-hidden="true">
-                        <div class="modal-dialog modal-lg modal-dialog-centered">
-                          <div class="modal-content bg-dark">
-                            <div class="modal-header">
-                              <h5 class="modal-title" id="previewVideoTitle">{{ course.turkish_name|default:course.english_name }}</h5>
-                              <button type="button" class="btn btn-outline-light course-video-close" data-bs-dismiss="modal" aria-label="Videoyu kapat">Kapat <span aria-hidden="true">×</span></button>
-                            </div>
-                            <div class="modal-body p-0 bg-dark">
-                              <iframe
-                                id="previewIframe"
-                                src=""
-                                title="{{ course.turkish_name|default:course.english_name }}"
-                                allow="autoplay; fullscreen; picture-in-picture"
-                                allowfullscreen>
-                              </iframe>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
                     {% endif %}
 
 
@@ -596,6 +559,12 @@
       </script>
       {% endif %}
 
+      {% if first_video_url or is_test and course.intro_video_url %}
+        {% include "partials/course-preview-player.html" with modal_id="previewModal" video_title=course.turkish_name|default:course.english_name %}
+      {% endif %}
+      {% if is_test and course.intro_video_url and course.cloned_intro_video_url %}
+        {% include "partials/course-preview-player.html" with modal_id="clonedVideoModal" video_title="Volkan Güler sesi (klon)" video_url=course.cloned_intro_video_url %}
+      {% endif %}
     </main>
 
     {% if has_grc_answer_key %}{% include 'partials/grc-answer-key-modal.html' %}{% endif %}

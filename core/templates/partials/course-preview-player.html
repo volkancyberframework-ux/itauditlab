@@ -1,0 +1,16 @@
+<div class="modal fade course-video-modal" id="{{ modal_id }}" tabindex="-1"
+     data-bs-backdrop="static" aria-labelledby="{{ modal_id }}Title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-dark">
+      <div class="modal-header">
+        <h5 class="modal-title" id="{{ modal_id }}Title">{{ video_title }}</h5>
+        <button type="button" class="btn btn-outline-light course-video-close"
+                data-bs-dismiss="modal" aria-label="Videoyu kapat">Kapat <span aria-hidden="true">×</span></button>
+      </div>
+      <div class="modal-body p-0 bg-dark">
+        <iframe src="about:blank" {% if video_url %}data-src="{{ video_url }}"{% endif %}
+                title="{{ video_title }}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</div>
