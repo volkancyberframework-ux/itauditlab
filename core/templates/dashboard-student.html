@@ -50,14 +50,14 @@
                     <div class="row">
                         <div class="col-md-12">
                             {% include "partials/program_calendar.html" %}
-                            <!-- Side Navbar -->
+                            <h2 class="h3 mb-3">Eğitim kütüphanesi</h2>
                             <ul class="nav nav-lb-tab mb-6" id="tab" role="tablist">
                                 <li class="nav-item ms-0" role="presentation">
-                                    <a class="nav-link active" id="bookmarked-tab" data-bs-toggle="pill" href="#bookmarked" role="tab" aria-controls="bookmarked" aria-selected="true">Erişebildiğin Eğitimler</a>
+                                    <a class="nav-link active" id="bookmarked-tab" data-bs-toggle="pill" href="#bookmarked" role="tab" aria-controls="bookmarked" aria-selected="true">Eğitim kataloğu</a>
                                 </li>
                                 <li class="nav-item" role="presentation">
                                     <a class="nav-link" id="currentlyLearning-tab" data-bs-toggle="pill" href="#currentlyLearning" role="tab" aria-controls="currentlyLearning" aria-selected="false">
-                                        Kayıtlı Olduğun Eğitimler
+                                        Eğitimlerim
                                     </a>
                                 </li>
                             </ul>
@@ -76,11 +76,11 @@
                                         <div class="card mb-4 card-hover h-100 d-flex flex-column">
                                           {% if course.id in enrolled_course_ids %}
                                             <a href="{% url 'course_single' course.id %}">
-                                              <img src="{{ course.cover_url }}" alt="{{ course.turkish_name|default:course.english_name }}" class="card-img-top">
+                                              <img src="{{ course.cover_url }}" alt="{{ course.turkish_name|default:course.english_name }}" class="card-img-top" loading="lazy" decoding="async">
                                             </a>
                                           {% else %}
                                             <div class="position-relative">
-                                              <img src="{{ course.cover_url }}" alt="{{ course.turkish_name|default:course.english_name }}" class="card-img-top opacity-50">
+                                              <img src="{{ course.cover_url }}" alt="{{ course.turkish_name|default:course.english_name }}" class="card-img-top opacity-50" loading="lazy" decoding="async">
                                               <div class="position-absolute top-50 start-50 translate-middle fw-bold fs-6
                                                           {% if course.id in can_enroll_ids %}text-muted{% else %}text-danger{% endif %}">
                                                 {% if course.id in can_enroll_ids %}
@@ -155,7 +155,7 @@
                                       <div class="col-lg-3 col-md-6 col-12 student-course-item" data-course-title="{{ course.turkish_name|default:course.english_name|lower }}">
                                         <div class="card mb-4 card-hover h-100 d-flex flex-column">
                                           <a href="{% url 'course_single' course.id %}">
-                                            <img src="{{ course.cover_url }}" alt="{{ course.turkish_name|default:course.english_name }}" class="card-img-top">
+                                            <img src="{{ course.cover_url }}" alt="{{ course.turkish_name|default:course.english_name }}" class="card-img-top" loading="lazy" decoding="async">
                                           </a>
 
                                           <div class="card-body flex-grow-1">

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% block student_title %}{{ course.turkish_name|default:course.english_name }} | GRC Ustası{% endblock %}
 {% load static %}
 {% block content %}
 
@@ -6,8 +7,6 @@
     <script defer src="{% static 'js/course-video.js' %}?v=20261202-2"></script>
     {% if has_grc_answer_key %}<script defer src="{% static 'js/grc-answer-key.js' %}"></script>{% endif %}
     <main class="student-course-page" data-video-viewer="{{ request.user.pk }}">
-      <!-- Page header -->
-      <!-- Page header -->
       <section class="pt-lg-8 pb-8 bg-primary student-course-hero">
         <div class="container pb-lg-8">
           <div class="row align-items-center">
@@ -180,7 +179,7 @@
                                   const data = await res.json();
                                   if (!data.ok || !data.question) {
                                     root.innerHTML = `
-                                      <div class="alert alert-info mb-0">Bu modül için henüz soru bulunmuyor.</div>
+                                      <div class="alert alert-info mb-0">Bu modüle henüz soru eklenmedi.</div>
                                     `;
                                     return;
                                   }
@@ -395,21 +394,23 @@
                         {% endif %}
                       </div>
                       <div class="mb-4">
-                        <h3 class="mb-2">Ders Dosyaları</h3>
+                        <h3 class="mb-3">Ders dosyaları</h3>
+                        <div class="grc-lesson-files">
                         {% if course.attachment %}
                           <a href="{{ course.attachment.url }}" class="btn btn-outline-primary" download>
-                            PDF / Dosyayı İndir
+                            <i class="bi bi-download" aria-hidden="true"></i> Ders dosyasını indir
                           </a>
                         {% else %}
                           {% if has_grc_student_pdf %}
-                            <a href="{% url 'grc_student_pdf' course.pk %}" class="btn btn-outline-primary">PDF / Dosyayı İndir</a>
+                            <a href="{% url 'grc_student_pdf' course.pk %}" class="btn btn-outline-primary"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Çalışma PDF’sini indir</a>
                           {% else %}
                             <p class="text-muted">Bu ders için henüz dosya yüklenmedi.</p>
                           {% endif %}
                         {% endif %}
                         {% if has_grc_answer_key %}
-                          <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#grcAnswerKeyModal">Cevap Anahtarını İndir</button>
+                          <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#grcAnswerKeyModal"><i class="bi bi-key" aria-hidden="true"></i> Cevap anahtarını indir</button>
                         {% endif %}
+                        </div>
                       </div>
                     </div>
 

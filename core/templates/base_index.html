@@ -18,7 +18,8 @@
     <link rel="stylesheet" href="{% static 'assets/css/theme.min.css' %}">
     <link rel="stylesheet" href="{% static 'assets/libs/tiny-slider/dist/tiny-slider.css' %}" />
 
-    <title>{% if request.resolver_match.url_name == 'for_businesses' or request.resolver_match.url_name == 'landing' %}Siberkobi Kurumsal | Siber Güvenlik Denetimi ve Sürekli Kontrol{% else %}Siberkobi | Siber Güvenlik, IT Audit & GRC Kampları{% endif %}</title>
+    <title>{% block public_title %}{% if request.resolver_match.url_name == 'for_businesses' or request.resolver_match.url_name == 'landing' %}Siberkobi Kurumsal | Siber Güvenlik Denetimi ve Sürekli Kontrol{% else %}Siberkobi | Siber Güvenlik, IT Audit &amp; GRC Kampları{% endif %}{% endblock %}</title>
+    {% block public_metadata %}{% endblock %}
 
     <style>
       .navbar {
@@ -263,9 +264,11 @@
         .audience-switch a { padding:.28rem .36rem; font-size:.64rem; }
       }
     </style>
-  </head>
+  <link rel="stylesheet" href="{% static 'css/frontend-2027.css' %}">
+</head>
 
-  <body class="bg-white">
+  <body class="bg-white grc-frontend">
+    <a class="grc-skip-link" href="#grc-main-content">İçeriğe geç</a>
     <nav class="navbar navbar-expand-lg">
       <div class="container px-0">
 
@@ -337,6 +340,7 @@
       </div>
     </nav>
 
+    <div id="grc-main-content" tabindex="-1"></div>
     {% block content %}{% endblock %}
 
     <footer class="footer bg-dark-stable py-8">

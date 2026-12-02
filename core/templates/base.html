@@ -5,7 +5,8 @@
         <!-- Gerekli meta etiketler -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="author" content="Codescandy" />
+<meta name="author" content="GRC Ustası" />
+<meta name="robots" content="noindex, nofollow" />
 
 <!-- Favicon -->
 <link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any" />
@@ -36,11 +37,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'css/student-theme.css' %}?v=20260829-0001">
-<link rel="canonical" href="https://geeksui.codescandy.com/geeks/pages/dashboard-student.html">
-<title>GRC Ustası | Öğrenci Platformu</title>
-    </head>
+<title>{% block student_title %}Öğrenci Paneli | GRC Ustası{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/frontend-2027.css' %}">
+</head>
 
-    <body class="student-shell">
+    <body class="student-shell grc-frontend">
+    <a class="grc-skip-link" href="#grc-main-content">İçeriğe geç</a>
       <nav class="navbar navbar-expand-lg student-navbar">
         <div class="container px-0">
 
@@ -116,7 +118,8 @@
         </div>
       </nav>
 
-      {% block content %}
+      <div id="grc-main-content" tabindex="-1"></div>
+    {% block content %}
 
       {% endblock %}
 
@@ -139,10 +142,10 @@
                   <!-- Bağlantılar -->
                   <div class="col-12 col-md-6">
                     <nav class="nav nav-footer justify-content-center justify-content-md-end">
-                      <a class="nav-link active ps-0" href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Gizlilik</a>
-                      <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Şartlar</a>
-                      <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#feedbackModal">Geri Bildirim</a>
-                      <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#supportModal">Destek</a>
+                      <a class="nav-link active ps-0" href="{% url 'landing:legal' slug='gizlilik' %}" data-bs-toggle="modal" data-bs-target="#privacyModal">Gizlilik</a>
+                      <a class="nav-link" href="{% url 'terms_and_conditions' %}" data-bs-toggle="modal" data-bs-target="#termsModal">Şartlar</a>
+                      <a class="nav-link" href="mailto:volkan@grcustasi.com" data-bs-toggle="modal" data-bs-target="#feedbackModal">Geri Bildirim</a>
+                      <a class="nav-link" href="mailto:volkan@grcustasi.com" data-bs-toggle="modal" data-bs-target="#supportModal">Destek</a>
                     </nav>
                   </div>
               </div>
@@ -215,7 +218,7 @@
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
             </div>
             <div class="modal-body">
-              Gizliliğinize saygı duyuyoruz. GRC Ustası yalnızca giriş ve kişiselleştirme için gerekli temel kullanıcı verilerini toplar. Verileriniz güvenli bir şekilde saklanır ve izniniz olmadan üçüncü kişilerle paylaşılmaz. Detaylı bilgi için Gizlilik Belgelerimizi inceleyebilirsiniz.
+              Gizliliğinize saygı duyuyoruz. GRC Ustası yalnızca giriş ve kişiselleştirme için gerekli temel kullanıcı verilerini toplar. Verileriniz güvenli bir şekilde saklanır ve izniniz olmadan üçüncü kişilerle paylaşılmaz. Ayrıntılar için <a href="{% url 'landing:legal' slug='gizlilik' %}">Gizlilik Politikası</a> ve <a href="{% url 'landing:legal' slug='kvkk' %}">KVKK Aydınlatma Metni</a> sayfalarını inceleyin.
             </div>
           </div>
         </div>
@@ -246,8 +249,7 @@
             </div>
             <div class="modal-body text-center py-5">
               <i class="fe fe-mail fs-1 text-primary mb-3"></i>
-              <p class="mb-3 fs-5">Bir sorunuz mu var veya bir sorun mu bildirmek istiyorsunuz?</p>
-              <p class="mb-4">Bize şu adresten ulaşabilirsiniz:</p>
+              <p class="mb-3 fs-5">Bir sorun bildirmek veya geri bildirim paylaşmak için bize e-posta gönderin.</p>
               <a href="mailto:volkan@grcustasi.com" class="btn btn-outline-primary px-4 py-2">
                 volkan@grcustasi.com
               </a>

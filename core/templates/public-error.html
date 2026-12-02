@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{% block title %}{% endblock %} | GRC Ustası</title>
+  <style>
+    :root { color-scheme: dark; font: 100%/1.6 system-ui, sans-serif; }
+    body { display: grid; place-items: center; min-height: 100vh; margin: 0; background: #06111f; color: #f1f7fd; }
+    main { width: min(100% - 2rem, 38rem); margin: 2rem auto; }
+    .brand { color: #e8bd5b; text-decoration: none; font-weight: 700; }
+    h1 { margin: .75rem 0; font-size: clamp(2rem, 6vw, 3.75rem); line-height: 1.08; }
+    p { color: #b1c2d1; max-width: 52ch; }
+    a { color: #a7d9ff; text-underline-offset: .25em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="/">GRC Ustası</a>
+    <h1>{% block heading %}{% endblock %}</h1>
+    <p>{% block explanation %}{% endblock %}</p>
+    <a href="/">Ana sayfaya dön</a>
+  </main>
+</body>
+</html>
