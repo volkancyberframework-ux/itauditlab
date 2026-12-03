@@ -1,6 +1,4 @@
 from django.urls import path
-from django.conf.urls.static import static
-from django.conf import settings
 from django.views.generic import RedirectView
 from .service_consent import service_consent
 from . import views
@@ -59,7 +57,7 @@ urlpatterns = [
     path("kamplar/<slug:slug>/checkout/", views.bootcamp_checkout, name="bootcamp_checkout"),
     path("kamplar/odeme-basarili/", views.bootcamp_payment_success, name="bootcamp_payment_success"),
 
-] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+]
 
 
 from . import progress_views
