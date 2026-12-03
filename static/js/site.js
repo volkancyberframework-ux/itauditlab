@@ -55,6 +55,7 @@ if(readiness&&paymentAction){const checks=$$('input[type="checkbox"]',readiness)
 const newsletterModal=$('#newsletter-modal'),newsletterForm=$('form[data-newsletter-url]',newsletterModal);
 if(newsletterModal&&newsletterForm){
   const newsletterSeen='grc-newsletter-seen-v1';
+  const quizAutoOpen=quiz?.dataset.autoOpen==='true';
   const closeNewsletter=()=>{localStorage.setItem(newsletterSeen,'true');newsletterModal.close()};
   $('.newsletter-close',newsletterModal)?.addEventListener('click',closeNewsletter);
   newsletterModal.addEventListener('click',event=>{if(event.target===newsletterModal)closeNewsletter()});
@@ -69,6 +70,6 @@ if(newsletterModal&&newsletterForm){
     try{const response=await fetch(newsletterForm.dataset.newsletterUrl,{method:'POST',body:data,headers:{'X-Requested-With':'XMLHttpRequest'}}),json=await response.json();if(!response.ok)throw json;newsletterForm.closest('.newsletter-offer').hidden=true;$('.newsletter-brand',newsletterModal).hidden=true;$('.newsletter-success',newsletterModal).hidden=false;localStorage.setItem(newsletterSeen,'true')}
     catch(json){error.textContent=json.message||'Kayıt tamamlanamadı. Lütfen yeniden dene.';button.disabled=false}
   });
-  $$('[data-newsletter-open]').forEach(button=>button.addEventListener('click',()=>newsletterModal.showModal()));
+  if(!document.querySelector('#ot-bootcamp-modal')&&!quizAutoOpen&&!localStorage.getItem(newsletterSeen))setTimeout(()=>{if(!modal?.open&&document.getElementById('grc-cookie-banner')?.hidden)newsletterModal.showModal()},1400);
 }
 })();
