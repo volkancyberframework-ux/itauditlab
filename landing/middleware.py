@@ -128,6 +128,8 @@ class LandingLegalMiddleware:
             content = response.content.decode(response.charset)
             if '</body>' in content:
                 panel = render_to_string('landing/_cookie_consent.html', request=request)
+                if 'data-legal-links' not in content:
+                    panel = render_to_string('landing/_legal_links.html', request=request) + panel
                 content = content.replace('</head>', '<script src="' + static('js/legal-theme.js') + '"></script></head>')
                 response.content = content.replace('</body>', panel + '</body>')
                 if response.has_header('Content-Length'):

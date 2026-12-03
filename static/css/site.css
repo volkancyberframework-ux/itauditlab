@@ -543,3 +543,24 @@ html[data-theme="light"] .theme-toggle:hover{background:#e6f0f7;color:#17334a}
 html:not([lang="tr"]) :is(.program-campaign, .program-previous-price) { display: none; }
 .pricing .bootcamp-section { margin-top: 3.5rem; background: none; }
 .pricing :is(#grc-yogun-egitim, #bootcamp, #cisa-bootcamp, #cism-bootcamp, #ot-guvenligi-bootcamp) { scroll-margin-top: 6rem; }
+
+.footer-bottom .grc-legal-links {
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  gap: 8px 16px;
+}
+
+.footer-bottom .grc-legal-links a,
+.footer-bottom .grc-legal-links button {
+  color: var(--legal-muted);
+}
+
+.footer-bottom .grc-legal-links button {
+  padding: 0;
+}

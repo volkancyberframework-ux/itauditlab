@@ -12,6 +12,16 @@ class LegalConsentTests(TestCase):
         self.assertContains(response, 'Çerezleri kabul ediyor musunuz?')
         self.assertIn('csrftoken', response.cookies)
 
+    def test_homepage_legal_navigation_is_inside_the_footer_once(self):
+        response = self.client.get('/', **self.headers)
+        content = response.content.decode(response.charset)
+        footer = content.split('<footer>', 1)[1].split('</footer>', 1)[0]
+        self.assertContains(response, 'data-legal-links', count=1)
+        self.assertContains(response, 'data-cookie-settings', count=1)
+        for slug in ('kvkk', 'gizlilik', 'cerez', 'kullanim'):
+            self.assertEqual(footer.count(f'href="/yasal/{slug}/"'), 1)
+        self.assertIn('data-cookie-settings', footer)
+
     def test_accept_then_withdraw(self):
         self.assertEqual(self.client.post('/api/cerez-tercihi/', {'analytics': 'true'}).status_code, 200)
         self.client.get('/', **self.headers)
