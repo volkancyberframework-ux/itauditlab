@@ -72,6 +72,7 @@ class LegalRegistryTests(TestCase):
                 self.assertContains(response,'rel="canonical"',count=1)
                 self.assertContains(response,'hreflang="es-CL"',count=1)
                 self.assertEqual(response['Content-Language'],language)
+                self.assertNotContains(response, 'legal-country-bar')
                 if country=='VN':
                     section=response.content.decode().split('data-legal-section')[1].split('</section>')[0]
                     self.assertNotIn('7545',section)
@@ -86,12 +87,14 @@ class LegalRegistryTests(TestCase):
             self.assertContains(response,'data-country="MX"')
             self.assertContains(response,'LFPDPPP')
             self.assertNotContains(response,'class="law-number"')
+            self.assertNotContains(response, 'legal-country-bar')
         self.assertContains(self.client.get('/'),'data-program-checkout="cisa"')
 
     def test_fragment_is_read_only_and_never_cached(self):
         response=self.client.get('/api/mevzuat/?lang=es&country=AR&detail=1')
         self.assertEqual(response.json()['country'],'AR')
         self.assertIn('25.326',response.json()['html'])
+        self.assertNotIn('data-country-select', response.json()['html'])
         self.assertIn('no-store',response['Cache-Control'])
         self.assertEqual(self.client.post('/api/mevzuat/').status_code,405)
 

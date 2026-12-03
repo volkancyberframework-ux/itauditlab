@@ -1,7 +1,6 @@
 <section class="section regulation-wave" id="neden" data-legal-section data-country="{{ legal_country }}" data-language="{{ legal_language }}" lang="{{ legal_language }}" dir="{{ legal_direction }}">
  <div class="wrap">
   <div class="regulation-intro"><div><span class="eyebrow" translate="no">{{ legal_country_name }} · {{ legal_ui.eyebrow }}</span><h2>Siber Güvenlik artık Patronların inisiyatifinde değil.<br><em translate="no">{{ legal_headline }}</em></h2></div><p translate="no">{{ legal_intro }}</p></div>
-  <div class="legal-country-bar" translate="no"><label class="legal-country-label">{{ legal_ui.country }}<select data-country-select aria-label="{{ legal_ui.country }}">{% for item in legal_countries %}<option value="{{ item.code }}"{% if item.code == legal_country %} selected{% endif %}>{{ item.name }}</option>{% endfor %}</select></label><small class="legal-country-hint">{{ legal_ui.country_hint }}</small></div>
   <div class="regulation-grid" translate="no">{% for item in legal_records %}
    <article class="regulation-card" data-regulation="{{ item.id }}" data-status="{{ item.status }}">
     <span>{{ legal_country_name }} · {{ item.regulatory_authority }}</span><h3>{{ item.short_name }}</h3>{% if item.category == 'guidance' %}<small>{{ legal_ui.standards }}</small>{% endif %}
