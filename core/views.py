@@ -595,16 +595,23 @@ def dashboard_student(request):
     else:
         courses = Course.objects.none()
 
-    # ID'ye göre sıralama (artan)
-    courses = courses.order_by('id')
-
-    # Enroll olan kurs ID'leri
-    enrolled_course_ids = list(
-        Enrollment.objects.filter(user=user, is_automatic=False, is_archived=False).values_list('course_id', flat=True)
+    # Test permissions do not have timestamps. Their join row IDs record
+    # insertion order, including grants made before this dashboard change.
+    grants = User.allowed_tests.through.objects.filter(
+        customuser_id=user.pk, course_id=models.OuterRef("pk")
+    )
+    courses = courses.order_by(
+        models.Subquery(grants.values("pk")[:1]).desc(nulls_last=True),
+        "pk",
     )
 
-    # Enrolled sekmesi (görünürlük filtresi + ID sıralı)
-    enrolled_courses = courses.filter(id__in=enrolled_course_ids).order_by('id').distinct()
+    enrollments = Enrollment.objects.filter(user=user, is_automatic=False, is_archived=False)
+    enrolled_course_ids = list(enrollments.values_list("course_id", flat=True))
+    enrollment = enrollments.filter(course_id=models.OuterRef("pk"))
+    enrolled_courses = courses.filter(pk__in=enrolled_course_ids).order_by(
+        models.Subquery(enrollment.values("enrolled_at")[:1]).desc(),
+        models.Subquery(enrollment.values("pk")[:1]).desc(),
+    )
 
     # İzinli enroll kontrolü için (template'te modal kararı)
     can_enroll_ids = [c.id for c in courses if user.can_enroll(c)]

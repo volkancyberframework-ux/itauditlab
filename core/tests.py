@@ -319,6 +319,44 @@ class StudentCourseInterfaceTests(TestCase):
         self.assertContains(response, "Kayıtlı Olduğun Eğitimler")
         self.assertNotContains(response, "Your Available Content")
 
+    def test_dashboard_orders_by_grant_and_enrollment_instead_of_course_id(self):
+        self.user.is_turkish = True
+        self.user.save(update_fields=["is_turkish"])
+        older_course, newer_course = [
+            Course.objects.create(
+                turkish_name=title, duration=timedelta(hours=1),
+                course_type=Course.CourseType.TEST, dashboard_activated=True, is_turkish=True,
+            )
+            for title in ("Lower ID", "Higher ID")
+        ]
+        self.user.allowed_tests.add(newer_course)
+        self.user.allowed_tests.add(older_course)
+        Enrollment.objects.create(user=self.user, course=newer_course)
+        Enrollment.objects.create(user=self.user, course=older_course)
+
+        response = self.client.get(reverse("dashboard_student"))
+
+        self.assertEqual(list(response.context["courses"])[:2], [older_course, newer_course])
+        self.assertEqual(list(response.context["enrolled_courses"])[:2], [older_course, newer_course])
+
+    def test_direct_lesson_request_requires_student_access(self):
+        Enrollment.objects.filter(pk=self.enrollment.pk).update(is_archived=True)
+        test_course = Course.objects.create(
+            turkish_name="Restricted test", duration=timedelta(hours=1),
+            course_type=Course.CourseType.TEST, dashboard_activated=True,
+        )
+
+        for course in (self.course, test_course):
+            with self.subTest(course=course.pk):
+                self.assertRedirects(
+                    self.client.get(reverse("course_single", args=[course.pk])),
+                    reverse("dashboard_student"), fetch_redirect_response=False,
+                )
+        self.assertEqual(
+            self.client.get(reverse("course_random_question", args=[test_course.pk])).status_code,
+            403,
+        )
+
     @patch("skool.services.send_telegram")
     def test_single_question_is_saved_and_notified(self, notify):
         response = self.client.post(reverse("mentorship_request", args=[self.course.pk]), {
