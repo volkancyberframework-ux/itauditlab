@@ -88,7 +88,9 @@ class EnrollmentLockTests(TestCase):
             self.assertContains(self.client.post(self.login, credentials), 'Geçersiz email veya şifre.')
 
     def test_dashboard_has_warning_and_staff_registrations_are_exempt(self):
-        self.assertContains(self.client.get(self.url), '3 farklı derse elle kayıt olmayı denerseniz')
+        response = self.client.get(self.url)
+        self.assertContains(response, 'Aksi bir durumda hesabınız kilitlenebilir!')
+        self.assertNotContains(response, '3 farklı derse elle kayıt olmayı denerseniz')
         get_user_model().objects.filter(pk=self.user.pk).update(is_staff=True)
         for i in range(6):
             self.enroll(i)
