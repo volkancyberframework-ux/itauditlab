@@ -2,9 +2,6 @@
   'use strict';
   const dialog = document.getElementById('ot-bootcamp-modal');
   if (!dialog || typeof dialog.showModal !== 'function') return;
-  const key = 'grc-risk-scenarios-seen-v1';
-  let seen = false;
-  try { seen = localStorage.getItem(key) === 'true'; } catch (_) {}
   const close = () => dialog.close();
   dialog.querySelector('.ot-modal-close').addEventListener('click', close);
   dialog.querySelector('.ot-modal-dismiss').addEventListener('click', close);
@@ -25,11 +22,4 @@
   }});
   dialog.addEventListener('close', () => document.body.classList.remove('ot-offer-open'));
   document.querySelectorAll('[data-ot-announcement]').forEach(button => button.addEventListener('click', () => { dialog.showModal(); document.body.classList.add('ot-offer-open'); }));
-  if (seen || document.querySelector('[data-auto-open="true"]')) return;
-  window.setTimeout(() => {
-    if (document.querySelector('dialog[open]')) return;
-    dialog.showModal();
-    document.body.classList.add('ot-offer-open');
-    try { localStorage.setItem(key, 'true'); } catch (_) {}
-  }, 1400);
 })();

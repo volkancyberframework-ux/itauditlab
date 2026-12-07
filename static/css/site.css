@@ -564,3 +564,11 @@ html:not([lang="tr"]) :is(.program-campaign, .program-previous-price) { display:
 .footer-bottom .grc-legal-links button {
   padding: 0;
 }
+
+.newsletter-modal{max-height:calc(100dvh - 24px);overflow:auto}
+.founder-youtube-wrap{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+.career-community{display:block;text-align:center;margin-top:12px;text-decoration:underline}
+.bootcamp-card--industrial{border-color:#63e6d355}
+.bootcamp-purchase{grid-template-columns:1fr;align-items:stretch}
+.bootcamp-purchase .payment-readiness{margin-bottom:12px}
+@media(min-width:1100px){.bootcamp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

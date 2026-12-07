@@ -56,7 +56,7 @@ class ProgramPricingTests(TestCase):
             response=self.client.get(url)
             parser=Prices();parser.feed(response.content.decode())
             self.assertEqual(sorted(parser.keys),sorted(expected))
-            self.assertEqual(sorted(parser.forms),sorted(['grc_ustasi_80_saat','cisa','cism'] if url=='/' else ['ot_security']))
+            self.assertEqual(sorted(parser.forms),sorted(['grc_ustasi_80_saat','cisa','cism','ot_security'] if url=='/' else ['ot_security']))
             self.assertContains(response,'data-prices=')
             self.assertContains(response,'site-theme.js')
 

@@ -34,7 +34,7 @@ TOOLS = {
 PROGRAMS = {
     'cisa': ('CISA Bootcamp', '/#cisa-bootcamp'),
     'cism': ('CISM Bootcamp', '/#cism-bootcamp'),
-    'ot': ('OT Güvenliği Bootcamp', '/ot-guvenligi-bootcamp/'),
+    'ot': ('OT Güvenliği Bootcamp', '/#ot-guvenligi-bootcamp'),
     'grc': ('GRC Ustası Yoğun Eğitim Programı', '/#grc-yogun-egitim'),
 }
 

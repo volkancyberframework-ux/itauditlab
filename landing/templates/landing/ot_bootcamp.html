@@ -72,7 +72,8 @@
         <form data-program-checkout="ot_security" method="post" action="{% url 'landing:checkout' %}">
           {% csrf_token %}
           <input type="hidden" name="product" value="ot_security">
-          <button class="btn" type="submit">OT Güvenliği Bootcamp'e Katıl</button>
+          {% include "landing/_payment_readiness.html" %}
+          <button class="btn payment-action" type="submit">OT Güvenliği Bootcamp'e Katıl</button>
         </form>
         <small>Güvenli ödeme · Stripe</small>
       </section>

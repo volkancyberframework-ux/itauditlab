@@ -3,7 +3,7 @@
     <span class="bootcamp-icon" aria-hidden="true">{% if product.icon == 'shield' %}◇{% else %}⌁{% endif %}</span>
     <span class="bootcamp-badge">{{ product.badge }}</span>
   </div>
-  <p class="bootcamp-path">{{ product.title|slice:':4' }} <span>→</span> {{ product.path_label }}</p>
+  <p class="bootcamp-path">{% if product.key == "ot_security" %}OT{% else %}{{ product.title|slice:':4' }}{% endif %} <span>→</span> {{ product.path_label }}</p>
   <h3>{{ product.title }}</h3>
   <p class="bootcamp-subtitle">{{ product.subtitle }}</p>
   <p class="bootcamp-description">{{ product.description }}</p>
@@ -15,6 +15,7 @@
     <div>{% include "landing/_program_price.html" %}<small>{{ product.price_note }}</small></div>
     <form data-program-checkout="{{ product.key }}" method="post" action="{% url 'landing:checkout' %}">{% csrf_token %}
       <input type="hidden" name="language" value="{{ pricing_language }}">
-      <input type="hidden" name="displayed_amount" value="{{ product.current_amount }}"><p class="privacy-notice">Bu formdaki verilerin işlenmesi hakkında <a href="/yasal/kvkk/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a> ve <a href="/yasal/gizlilik/" target="_blank" rel="noopener">Gizlilik Politikası</a>.</p><input type="hidden" name="product" value="{{ product.key }}"><button class="btn" type="submit">{{ product.cta }} <span aria-hidden="true">→</span></button></form>
+      <input type="hidden" name="displayed_amount" value="{{ product.current_amount }}"><p class="privacy-notice">Bu formdaki verilerin işlenmesi hakkında <a href="/yasal/kvkk/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a> ve <a href="/yasal/gizlilik/" target="_blank" rel="noopener">Gizlilik Politikası</a>.</p><input type="hidden" name="product" value="{{ product.key }}">{% include "landing/_payment_readiness.html" %}<button class="btn payment-action" type="submit">{{ product.cta }} <span aria-hidden="true">→</span></button></form>
+    {% if product.key == "ot_security" %}<button class="ot-announcement" type="button" data-ot-announcement>Risk senaryolarını keşfet</button>{% endif %}
   </div>
 </article>

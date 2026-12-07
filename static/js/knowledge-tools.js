@@ -14,7 +14,7 @@ const roles = {
     audit: ['BT denetimi', ['Bir kullanıcı erişim sürecini çiz.', 'Beş kurgu erişim kaydını politika ölçütüne göre değerlendir.', 'Bir bulgu yaz ve başka bir kişiye incelet.'], '/#cisa-bootcamp'],
     risk: ['GRC ve risk', ['Bir iş sürecinin hedefi, sahibi ve bağımlılıklarını yaz.', 'Üç risk kaydı için etki ve işleme seçeneği belirle.', 'Yönetim için karar ve takip tarihi içeren bir özet hazırla.'], '/#grc-yogun-egitim'],
     manager: ['Güvenlik yönetimi', ['İş hedefiyle ilişkili iki güvenlik hedefi yaz.', 'Bir güvenlik yatırımını alternatifleri ve kalan riskiyle karşılaştır.', 'Olay kararlarını ve eskalasyonu içeren masa başı egzersizi tasarla.'], '/#cism-bootcamp'],
-    ot: ['OT güvenliği', ['Bir üretim hattının işlev ve varlık envanterini kurgula.', 'Bakım erişimi için sorumlular ve geri alma ölçütü belirle.', 'Bir üretim kesintisi senaryosunu bakım ve işletme ekipleri açısından değerlendir.'], '/ot-guvenligi-bootcamp/']
+    ot: ['OT güvenliği', ['Bir üretim hattının işlev ve varlık envanterini kurgula.', 'Bakım erişimi için sorumlular ve geri alma ölçütü belirle.', 'Bir üretim kesintisi senaryosunu bakım ve işletme ekipleri açısından değerlendir.'], '/#ot-guvenligi-bootcamp']
 };
 const form = document.querySelector('[data-knowledge-tool]');
 const result = document.querySelector('#tool-result');
