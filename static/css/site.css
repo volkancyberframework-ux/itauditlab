@@ -537,10 +537,9 @@ html[data-theme="light"] .theme-toggle:hover{background:#e6f0f7;color:#17334a}
 }
 .program-pricing-links a:hover,
 .program-pricing-links a:focus-visible { border-color: var(--cyan); }
-.program-campaign { color: var(--cyan); }
 .program-price { display: grid; gap: .2rem; }
 .program-previous-price { color: var(--muted); font-size: 1rem; }
-html:not([lang="tr"]) :is(.program-campaign, .program-previous-price) { display: none; }
+html:not([lang="tr"]) .program-previous-price { display: none; }
 .pricing .bootcamp-section { margin-top: 3.5rem; background: none; }
 .pricing :is(#grc-yogun-egitim, #bootcamp, #cisa-bootcamp, #cism-bootcamp, #ot-guvenligi-bootcamp) { scroll-margin-top: 6rem; }
 
@@ -566,7 +565,17 @@ html:not([lang="tr"]) :is(.program-campaign, .program-previous-price) { display:
 }
 
 .newsletter-modal{max-height:calc(100dvh - 24px);overflow:auto}
-.founder-youtube-wrap{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+.hero-flow-links { display: inline-flex; align-items: center; gap: 9px; }
+.hero-social-links { display: inline-flex; align-items: stretch; gap: 4px; }
+.hero-social-link { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 5px; border-radius: 8px; text-decoration: none; }
+.hero-social-link:hover { background: var(--line); }
+.hero-social-link:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.skool-wordmark { font-size: 19px; font-weight: 900; letter-spacing: -.06em; line-height: 1; }
+.skool-wordmark span:nth-child(1),
+.skool-wordmark span:nth-child(5) { color: #3784ed; }
+.skool-wordmark span:nth-child(2) { color: #ec554a; }
+.skool-wordmark span:nth-child(3) { color: #d99a0c; }
+.skool-wordmark span:nth-child(4) { color: #37a458; }
 .career-community{display:block;text-align:center;margin-top:12px;text-decoration:underline}
 .bootcamp-purchase{grid-template-columns:1fr;align-items:stretch}
 .bootcamp-purchase .payment-readiness{margin-bottom:12px}
