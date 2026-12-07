@@ -18,7 +18,9 @@
     <link rel="stylesheet" href="{% static 'assets/css/theme.min.css' %}">
     <link rel="stylesheet" href="{% static 'assets/libs/tiny-slider/dist/tiny-slider.css' %}" />
 
+    {% block page_metadata %}
     <title>{% if request.resolver_match.url_name == 'for_businesses' or request.resolver_match.url_name == 'landing' %}Siberkobi Kurumsal | Siber Güvenlik Denetimi ve Sürekli Kontrol{% else %}Siberkobi | Siber Güvenlik, IT Audit & GRC Kampları{% endif %}</title>
+    {% endblock %}
 
     <style>
       .navbar {

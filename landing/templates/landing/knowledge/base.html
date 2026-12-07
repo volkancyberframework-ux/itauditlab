@@ -1,0 +1,28 @@
+{% load static %}<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ title }} | GRC Ustası</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="icon" href="{% static 'img/favicon.ico' %}">
+  <script src="{% static 'js/site-theme.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <link rel="stylesheet" href="{% static 'css/knowledge.css' %}">
+  {% include 'landing/knowledge/schema.html' with data=schema only %}
+</head>
+<body>
+  <a class="skip" href="#main">İçeriğe geç</a>
+  <header class="knowledge-nav wrap">
+    <a class="brand" href="{% url 'landing:home' %}"><img src="{% static 'img/grc-ustasi-logo-160.webp' %}" alt="" width="42" height="42"><b>GRC <em>Ustası</em></b></a>
+    <nav aria-label="Ana navigasyon"><a href="{% url 'landing:knowledge_index' %}">Bilgi Merkezi</a><a href="{% url 'landing:knowledge_tools' %}">Ücretsiz araçlar</a><a href="/#bootcamp" data-training="bootcamp">Eğitimler</a></nav>
+  </header>
+  <main id="main" class="wrap knowledge section">
+    <h1>{{ title }}</h1>
+    <p class="knowledge-intro">{{ description }}</p>
+    {% block body %}{% endblock %}
+  </main>
+  <footer class="wrap knowledge-footer">{% include 'landing/_legal_links.html' %}</footer>
+</body>
+</html>

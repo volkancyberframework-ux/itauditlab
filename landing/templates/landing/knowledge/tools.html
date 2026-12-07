@@ -1,0 +1,4 @@
+{% extends 'landing/knowledge/base.html' %}
+{% block body %}
+<div class="knowledge-grid knowledge-tools-grid">{% for slug, detail in tools.items %}<article class="knowledge-card"><h2><a href="{% url 'landing:knowledge_tool' slug %}">{{ detail.0 }}</a></h2><p>{{ detail.1 }}</p></article>{% endfor %}</div>
+{% endblock %}

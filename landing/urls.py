@@ -1,4 +1,5 @@
 from django.urls import path
+from .knowledge import views as knowledge
 from . import business_network
 from . import regulation_views
 from . import legal
@@ -25,6 +26,11 @@ urlpatterns = [
     path('buzdolabi/onay', fridge.confirm, name='fridge_confirm'),
     path('api/business-network/cities/', business_network.cities, name='business_network_cities'),
     path('api/business-network/stats/', business_network.stats, name='business_network_stats'),
+    path('bilgi-merkezi/', knowledge.index, name='knowledge_index'),
+    path('bilgi-merkezi/<slug:category>/', knowledge.index, name='knowledge_category'),
+    path('bilgi-merkezi/<slug:category>/<slug:slug>/', knowledge.article, name='knowledge_article'),
+    path('ucretsiz-araclar/', knowledge.tools, name='knowledge_tools'),
+    path('ucretsiz-araclar/<slug:slug>/', knowledge.tools, name='knowledge_tool'),
     path('mevzuat/', regulation_views.page, name='regulations'),
     path('api/mevzuat/', regulation_views.fragment, name='regulation_fragment'),
     path('robots.txt', regulation_views.robots, name='robots'),

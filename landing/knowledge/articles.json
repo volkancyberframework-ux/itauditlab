@@ -1,0 +1,1186 @@
+[
+  {
+    "category": "grc",
+    "slug": "grc-nedir",
+    "title": "GRC nedir? Yönetişim, risk ve uyum aynı iş kararında",
+    "program": "grc",
+    "status": "draft",
+    "author": "Volkan Güler",
+    "expertise": "GRC Ustası eğitmeni · GRC ve BT denetimi",
+    "intro": "GRC, kurumun bir iş hedefi için kimin karar vereceğini, hangi belirsizliklerin yönetileceğini ve hangi yükümlülüklerin karşılanacağını birlikte ele alır.",
+    "related": [
+      "risk-kaydi",
+      "denetim-plani"
+    ],
+    "diagram": [
+      "Hedef ve yetki",
+      "Risk ve kontrol",
+      "Kanıt ve karar"
+    ],
+    "sections": [
+      {
+        "heading": "Konu anlatımı",
+        "paragraphs": [
+          "GRC, kurumun bir iş hedefi için kimin karar vereceğini, hangi belirsizliklerin yönetileceğini ve hangi yükümlülüklerin karşılanacağını birlikte ele alır. Bir kontrolün üç farklı raporda tekrar yazılması yerine, tek bir kontrol kaydını farklı gereksinimlere bağlamak mümkündür."
+        ]
+      },
+      {
+        "heading": "Kurgu vaka",
+        "paragraphs": [
+          "Kurgu senaryoda bir sağlık teknoloji şirketi yeni bir müşteri portalı açıyor. Ürün sahibi hizmet hedefini ve veri kapsamını belirler. Risk sahibi yetkisiz erişimin iş etkisini değerlendirir. Uyum sorumlusu uygulanabilir gereksinimleri belirler. Kimlik ekibi erişim kontrolünü işletir ve test için kayıt üretir."
+        ]
+      },
+      {
+        "heading": "Uygulama",
+        "paragraphs": [
+          "Bir tablo oluşturun. İlk satıra hedef olarak «yetkili klinik personelin kayda erişmesi» yazın. Riski, kontrolü, kontrol sahibini ve inceleme kanıtını doldurun. Altı ay sonra bu tabloyu okuyacak kişi kontrolün işletildiğine hangi kayıttan karar verebilir? Yanıt yalnızca bir politika dokümanıysa çalışma kanıtını ayrıca isteyin."
+        ]
+      },
+      {
+        "heading": "Çalışma çıktısı ve inceleme",
+        "paragraphs": [
+          "Bir uyum maddesi ile iş riski örtüşüyorsa kontrol sahipliği için tek kayıt açın, ancak her değerlendirmenin ölçütünü koruyun. Örneğin portal erişiminin kaldırılma kaydı hem kurum politikasının uygulanmasını hem de erişim riskinin yönetilmesini destekleyebilir. Kanıt kaynağı ortak olsa bile istisna onayı ve risk kabulü farklı sorumluluklara bağlı olabilir. Çalışma çıktısı olarak hedef, karar sahibi, risk sahibi, kontrol sahibi ve denetim rolünün ayrı satırlarda görüldüğü bir sorumluluk tablosu beklenir."
+        ]
+      }
+    ],
+    "video_id": "",
+    "sources": [
+      {
+        "title": "NIST Cybersecurity Framework 2.0",
+        "url": "https://doi.org/10.6028/NIST.CSWP.29"
+      },
+      {
+        "title": "GRC Ustası · Eğitim laboratuvarı 05, BT risk değerlendirmesi",
+        "url": ""
+      },
+      {
+        "title": "GRC Ustası · Denetim Masası S1, yerel Türkçe transkript",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "category": "grc",
+    "slug": "gorevler-ayriligi",
+    "title": "Görevler ayrılığı kontrolü nasıl tasarlanır?",
+    "program": "grc",
+    "status": "draft",
+    "author": "Volkan Güler",
+    "expertise": "GRC Ustası eğitmeni · GRC ve BT denetimi",
+    "intro": "Görevler ayrılığı, bir kişinin kritik bir işlemi başlatıp onaylama ve izleri değiştirme yetkilerinin birleşmesinden doğan riski azaltır.",
+    "related": [
+      "erisim-gozden-gecirme",
+      "grc-nedir"
+    ],
+    "diagram": [
+      "İşlem akışı",
+      "Çakışan roller",
+      "Bağımsız gözden geçirme"
+    ],
+    "sections": [
+      {
+        "heading": "Konu anlatımı",
+        "paragraphs": [
+          "Görevler ayrılığı, bir kişinin kritik bir işlemi başlatıp onaylama ve izleri değiştirme yetkilerinin birleşmesinden doğan riski azaltır. Uygulama rolü, kimlik grubu ve acil durum yetkisi birlikte incelenir. Bir çakışma matrisinin anlamı, iş kuralı ve gerçek yetki eşlemesi doğrulanınca ortaya çıkar."
+        ]
+      },
+      {
+        "heading": "Kurgu vaka",
+        "paragraphs": [
+          "Kurgu ödeme ekibinde az kişi çalışıyor. Aynı kullanıcı bankaya aktarılacak dosyayı hazırlayıp onaylayabiliyor. Rol tasarımı ayrıştırılabiliyorsa yeni rol oluşturulur. Küçük ekipte ayrı bir onaycı bulunamıyorsa, yetkili bağımsız bir kişi belirlenen sürede işlemleri kaynak kayıtlarla karşılaştırır."
+        ]
+      },
+      {
+        "heading": "Uygulama",
+        "paragraphs": [
+          "İki rol, dört yetki ve üç kullanıcıdan oluşan bir örnek matris çizin. Çakışan kullanıcıları işaretleyin. Geçici istisna için sahip ve bitiş tarihi ekleyin. Telafi edici incelemenin gerçekten yapıldığını görmek için inceleme kaydı, istisna ve kapanış kanıtını eşleştirin."
+        ]
+      },
+      {
+        "heading": "Çalışma çıktısı ve inceleme",
+        "paragraphs": [
+          "Matrisinizde «fatura açma + ödeme onayı» ile «rol tanımlama + kendi rolünü atama» çiftlerini ayrı işleyin. İlk çift finansal işlem bütünlüğünü, ikincisi kontrolün dolanılmasını etkiler. Örnek bir talep, bir onay ve bir muhasebe hareketi alın. Telafi edici kontrolün sahibi aynı yetkiyi taşıyorsa bağımsızlık şartını değerlendirin. İstisnayı, risk sahibinin kararından sonra tanımlı tarihte tekrar gözden geçirin."
+        ]
+      }
+    ],
+    "video_id": "",
+    "sources": [
+      {
+        "title": "GRC Ustası · Eğitim laboratuvarı 07, Görevler ayrılığı",
+        "url": ""
+      },
+      {
+        "title": "ISACA · CISA Exam Content Outline",
+        "url": "https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline"
+      }
+    ]
+  },
+  {
+    "category": "grc",
+    "slug": "kontrol-kaniti",
+    "title": "Kontrol kanıtı nasıl değerlendirilir?",
+    "program": "grc",
+    "status": "draft",
+    "author": "Volkan Güler",
+    "expertise": "GRC Ustası eğitmeni · GRC ve BT denetimi",
+    "intro": "Kanıtın ilgisi, kaynağı ve kapsadığı dönem, denetim sonucunun gücünü belirler.",
+    "related": [
+      "gorevler-ayriligi",
+      "bulgu-yazimi"
+    ],
+    "diagram": [
+      "Ölçüt",
+      "Kaynak ve dönem",
+      "Mutabakat",
+      "Sonuç"
+    ],
+    "sections": [
+      {
+        "heading": "Konu anlatımı",
+        "paragraphs": [
+          "Kanıtın ilgisi, kaynağı ve kapsadığı dönem, denetim sonucunun gücünü belirler. Ekran görüntüsü bir anı gösterir. Sistemden alınan bir rapor daha geniş bir dönemi kapsayabilir, ancak filtreler ve eksik kayıtlar değerlendirilmelidir. Paylaşılan belgeyi üretim ortamı veya iş birimi kapsamı ile eşleştirin."
+        ]
+      },
+      {
+        "heading": "Kurgu vaka",
+        "paragraphs": [
+          "Kurgu vakada bir yönetici üç aylık erişim incelemesini tamamladığını bildirir. Bir onay e-postası incelemenin yapıldığını destekler. İnceleme listesi, yorumlar ve kapatma kayıtları ise hangi erişimlerin değerlendirildiğini ve bulunan sorunların izlenip izlenmediğini gösterir."
+        ]
+      },
+      {
+        "heading": "Uygulama",
+        "paragraphs": [
+          "Bir kanıt fişine kaynak sistem, veri sahibi, tarih aralığı, filtreler, doğrulama ve sınırlılık alanları ekleyin. Raporun başlangıç ve bitiş tarihini test dönemine bağlayın. Bir kayıt eksikse «kontrol hiç işletilmedi» sonucuna geçmeden önce alternatif kanıt ve kapsamı değerlendirin."
+        ]
+      },
+      {
+        "heading": "Çalışma çıktısı ve inceleme",
+        "paragraphs": [
+          "Bir raporun tüm kayıtları kapsadığını desteklemek için kaynak ekranındaki toplamı ve rapor filtrelerini not edin. Satır sayısı aynı olsa bile mükerrer kayıtlar olabilir. Kimlik alanına göre tekil kayıt sayısını kontrol edin. Sonra iki örneği kaynağa geri izleyin. İlk dosyanın üzerine düzeltme yazmak yerine yeniden alınan raporun tarihini kaydedin. Böylece kanıtın ne zaman ve hangi kapsamla değiştiğini başka bir denetçi de takip edebilir."
+        ]
+      }
+    ],
+    "video_id": "",
+    "sources": [
+      {
+        "title": "GRC Ustası · Eğitim laboratuvarı 01, Kullanıcı yetkileri",
+        "url": ""
+      },
+      {
+        "title": "GRC Ustası · Eğitim laboratuvarı 04, Değişiklik yönetimi",
+        "url": ""
+      },
+      {
+        "title": "ISACA · CISA Exam Content Outline",
+        "url": "https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline"
+      }
+    ]
+  },
+  {
+    "category": "cisa",
+    "slug": "cisa-calisma-plani",
+    "title": "CISA çalışma planı nasıl hazırlanır?",
+    "program": "cisa",
+    "status": "draft",
+    "author": "Volkan Güler",
+    "expertise": "GRC Ustası eğitmeni · GRC ve BT denetimi",
+    "intro": "ISACA’nın içerik taslağı beş alanı kapsar.",
+    "related": [
+      "degisiklik-denetimi",
+      "denetim-plani"
+    ],
+    "diagram": [
+      "Alan haritası",
+      "Ön test",
+      "Vaka",
+      "Hata günlüğü"
+    ],
+    "sections": [
+      {
+        "heading": "Konu anlatımı",
+        "paragraphs": [
+          "ISACA’nın içerik taslağı beş alanı kapsar. Denetim sürecinden başlayıp BT yönetişimi, sistem edinimi ve geliştirme, operasyon ve dayanıklılık, bilgi varlıklarının korunması başlıklarını kendi çalışma planınıza bağlayın. Her başlıkta kavramı tanımlama ile bir vakada kullanabilme becerisini ayrı izleyin."
+        ]
+      },
+      {
+        "heading": "Kurgu vaka",
+        "paragraphs": [
+          "Kurgu e-ticaret uygulamasında ödeme sürümü sık güncelleniyor ve bazı kullanıcılar gereğinden geniş yetkili. Aynı vakayı üç farklı açıdan okuyabilirsiniz. Değişiklik yönetimi için sürüm onayını, denetim süreci için evren bütünlüğünü, bilgi varlıkları için yetki gözden geçirmesini incelersiniz."
+        ]
+      },
+      {
+        "heading": "Uygulama",
+        "paragraphs": [
+          "İlk oturumda her alandan bir alıştırma çözün. Her hatayı kavram, soru kökü veya sıra kararı olarak etiketleyin. Sonraki oturumda aynı soruyu ezberlemek yerine benzer bir vakada gerekçenizi yazın. Hazırlık seviyeniz için zayıf konuları görünür kılan bu kaydı haftalık güncelleyin."
+        ]
+      },
+      {
+        "heading": "Konu anlatımı",
+        "paragraphs": [
+          "Senaryo sorusunda rol, amaç ve karar anı seçenekleri daraltır. Bir denetçinin ilk işi, mevcut kanıtın yeterliliğine göre değişir. Soruda kapsam ve kanıt zaten doğrulanmışsa bir sonraki uygun adım bulgu değerlendirmesi olabilir. Temel kanıt belirsizse ek doğrulama gerekir."
+        ]
+      },
+      {
+        "heading": "Kurgu vaka",
+        "paragraphs": [
+          "Bir sürümün üretime alındığı ve onay belgesinin bulunamadığı kurgu bir olayı düşünün. Kayıtlarda acil değişiklik türü belirtilmiş ancak hangi prosedürün uygulandığı belirsiz. Normal değişiklik kontrolü ile acil değişiklik kontrolünün farklı zaman koşulları olabilir. Kayıt türü ve uygulanabilir ölçütü doğrulayın."
+        ]
+      },
+      {
+        "heading": "Uygulama",
+        "paragraphs": [
+          "Bir pratik soruyu iki kez yazın. İlk metinde acil değişiklik prosedürü belirtilmesin. İkinci metinde prosedür ve geriye dönük onayın geciktiği doğrulansın. İki metin için ayrı cevap ve gerekçe üretin. Değişen ayrıntının kararı nasıl değiştirdiğini açıklayın."
+        ]
+      },
+      {
+        "heading": "Çalışma çıktısı ve inceleme",
+        "paragraphs": [
+          "İki haftalık deneme planında ilk hafta her alandan bir senaryo ve bir özet kart üretin. İkinci hafta, en çok hata yapılan iki alanda yeni bağlamlar kullanın. Örneğin bankadaki onay problemini bir SaaS dağıtımına taşıyıp hangi kanıtın değiştiğini düşünün. Çalışma günlüğünde tarih, konu, seçilen cevap, hatalı varsayım ve bir sonraki uygulama yer alsın. Resmî sınav planı değiştiğinde bu tabloyu ISACA’nın güncel içerik taslağından yeniden eşleyin."
+        ]
+      }
+    ],
+    "video_id": "",
+    "sources": [
+      {
+        "title": "ISACA · CISA Exam Content Outline",
+        "url": "https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline"
+      },
+      {
+        "title": "GRC Ustası · Eğitim laboratuvarı 09, Uçtan uca BT denetimi",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "category": "cisa",
+    "slug": "dayaniklilik",
+    "title": "RTO ve RPO nasıl test edilir?",
+    "program": "cisa",
+    "status": "draft",
+    "author": "Volkan Güler",
+    "expertise": "GRC Ustası eğitmeni · GRC ve BT denetimi",
+    "intro": "RTO, hizmetin geri dönmesi için hedeflenen süreyi, RPO geri dönüş noktasında kabul edilen veri kaybı aralığını ifade eder.",
+    "related": [
+      "cisa-calisma-plani",
+      "risk-kaydi"
+    ],
+    "diagram": [
+      "İş hedefleri",
+      "Geri yükleme",
+      "İş doğrulaması",
+      "Boşluk"
+    ],
+    "sections": [
+      {
+        "heading": "Konu anlatımı",
+        "paragraphs": [
+          "RTO, hizmetin geri dönmesi için hedeflenen süreyi, RPO geri dönüş noktasında kabul edilen veri kaybı aralığını ifade eder. İş etki analizi bu hedeflerin belirlenmesine yardım eder. Teknik kurtarma ile iş işlevlerinin doğrulanması ayrı zaman noktaları olabilir."
+        ]
+      },
+      {
+        "heading": "Kurgu vaka",
+        "paragraphs": [
+          "Kurgu raporlama servisinin RTO hedefi dört saat, RPO hedefi bir saattir. Kesinti 12.00’de başlar. Ekip 15.30’da hizmeti doğrular ve doğrulanmış son veri 10.30’a aittir. Süre hedefi karşılanmış, veri kaybı aralığı aşılmıştır. Her iki sonuca kendi saatiyle dayanak gösterilir."
+        ]
+      },
+      {
+        "heading": "Uygulama",
+        "paragraphs": [
+          "Bir tatbikat tutanağına olay başlangıcı, doğrulanan son veri, erişim kazanılan zaman ve iş birimi kabul zamanını ekleyin. Ekip yalnızca uygulama açılış süresini veriyorsa entegrasyon ve iş kalitesi sonuçlarını ayrıca isteyin. İyileştirmeyi tekrar testiyle doğrulayın."
+        ]
+      },
+      {
+        "heading": "Çalışma çıktısı ve inceleme",
+        "paragraphs": [
+          "Aynı örnekte veri tüketen dış servis iki saat daha kapalı kalsaydı iş hizmeti için RTO sonucu değişebilirdi. İş birimine hangi bağımlılığın hizmet kabulünü engellediğini sorun. Tatbikat çıkışında «sistem açıldı», «veri doğrulandı» ve «müşteri işlemi yapıldı» zamanlarını ayrı kaydedin. Düzeltme olarak daha sık yedek, daha kısa geri yükleme veya entegrasyonun erken başlatılması seçeneklerini ayrı hedeflerle ilişkilendirin."
+        ]
+      }
+    ],
+    "video_id": "",
+    "sources": [
+      {
+        "title": "ISACA · CISA Exam Content Outline",
+        "url": "https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline"
+      },
+      {
+        "title": "GRC Ustası · Eğitim laboratuvarı 08, Yedekleme ve süreklilik",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "category": "cism",
+    "slug": "cism-calisma",
+    "title": "CISM çalışırken dört alanı yönetim kararlarına bağlamak",
+    "program": "cism",
+    "status": "draft",
+    "author": "Volkan Güler",
+    "expertise": "GRC Ustası eğitmeni · GRC ve BT denetimi",
+    "intro": "CISM hazırlığında dört alanı aynı işletme bağlamına taşıyın.",
+    "related": [
+      "kurul-raporu",
+      "olay-sonrasi"
+    ],
+    "diagram": [
+      "İş hedefi",
+      "Risk",
+      "Program",
+      "Olay"
+    ],
+    "sections": [
+      {
+        "heading": "Konu anlatımı",
+        "paragraphs": [
+          "CISM hazırlığında dört alanı aynı işletme bağlamına taşıyın. Yönetişim karar haklarını, risk yönetimi belirsizlik ve işleme seçeneklerini, güvenlik programı kaynaklar ve ölçümü, olay yönetimi ise hazırlık, koordinasyon ve iyileştirmeyi görünür kılar."
+        ]
+      },
+      {
+        "heading": "Kurgu vaka",
+        "paragraphs": [
+          "Kurgu finans firmasına uzaktan destek hizmeti alındığını varsayın. Yönetim risk toleransını belirler. Risk sahibi tedarikçi erişimini değerlendirir. Güvenlik programı erişim gözden geçirmesini kurar. Şüpheli oturum görülürse olay planı karar ve iletişim rollerini tanımlar."
+        ]
+      },
+      {
+        "heading": "Uygulama",
+        "paragraphs": [
+          "Dört sütunlu bir çalışma kartı hazırlayın. Her alan için şu üç öğeyi yazın: karar veren rol, kullanılan kanıt ve ölçülen çıktı. Bir alıştırmada teknik olarak uygulanabilir iki seçenek varsa hangi seçeneğin iş hedefine ve kurumun karar yetkilerine uyduğunu gerekçelendirin."
+        ]
+      },
+      {
+        "heading": "Çalışma çıktısı ve inceleme",
+        "paragraphs": [
+          "Bir olay senaryosunda «hangi aracı almalıyız?» sorusunu «hangi iş riskini ne kadar azaltmayı hedefliyoruz?» şeklinde yeniden yazın. Program planı için bütçe sahibini, hedef kapsamı ve ilerleme göstergesini belirtin. Olay yönetimi açısından ise eskalasyon sahibi, karar kayıtları ve iş birimine bilgi verme zamanı gereklidir. Çalışmanızın sonunda her önerinin bir risk, bir yetkili rol ve ölçülebilir bir sonuçla bağlantısını kontrol edin."
+        ]
+      }
+    ],
+    "video_id": "",
+    "sources": [
+      {
+        "title": "ISACA · CISM Exam Content Outline",
+        "url": "https://www.isaca.org/credentialing/cism/cism-exam-content-outline"
+      },
+      {
+        "title": "GRC Ustası · Eğitim laboratuvarı 10, Yönetim kuruluna siber risk raporlama",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "category": "cism",
+    "slug": "kurul-raporu",
+    "title": "Yönetim kuruluna bir sayfada siber risk nasıl anlatılır?",
+    "program": "cism",
+    "status": "draft",
+    "author": "Volkan Güler",
+    "expertise": "GRC Ustası eğitmeni · GRC ve BT denetimi",
+    "intro": "Kurul raporunun ilk satırı beklenen kararı belirtebilir.",
+    "related": [
+      "cism-calisma",
+      "risk-kaydi"
+    ],
+    "diagram": [
+      "Karar",
+      "İş etkisi",
+      "Seçenekler",
+      "İzleme"
+    ],
+    "sections": [
+      {
+        "heading": "Konu anlatımı",
+        "paragraphs": [
+          "Kurul raporunun ilk satırı beklenen kararı belirtebilir. Teknik ayrıntıları iş etkisine ve kaynak ihtiyacına çevirmek, risk sahibinin hangi seçenekleri tartacağını netleştirir. Bir önceki döneme göre değişimin kapsamını ve veri kaynağını yazın."
+        ]
+      },
+      {
+        "heading": "Kurgu vaka",
+        "paragraphs": [
+          "Kurgu finans kuruluşunda kritik uygulamalardaki ayrıcalıklı hesapların sahiplik doğrulaması eksik. Kuruldan, iki iş biriminin inceleme kapasitesi ayırması istenir. Rapor hangi uygulamaların kapsamda olduğunu, açık hesapların hangi iş süreçlerini etkileyebileceğini ve karar gecikirse ne olacağını özetler."
+        ]
+      },
+      {
+        "heading": "Uygulama",
+        "paragraphs": [
+          "Metrik olarak «doğrulanmış sahipliğe sahip kritik ayrıcalıklı hesaplar / kapsam içindeki kritik ayrıcalıklı hesaplar» oranını kullanın. Yanına ölçüm tarihi ve kapsam değişikliğini ekleyin. İki karar seçeneği için maliyet türünü, beklenen risk değişimini ve bir sonraki gözden geçirme tarihini yazın."
+        ]
+      },
+      {
+        "heading": "Çalışma çıktısı ve inceleme",
+        "paragraphs": [
+          "Tek sayfalık çıktıda karar özeti için bir paragraf, iki seçenek için bir karşılaştırma ve sonraki değerlendirme için bir satır kullanın. Ölçüm sadece kapsamın bir bölümünü gösteriyorsa kapsam dışını açıkça belirtin. Örneğin iki kritik uygulama ilk kez kapsama alındığında toplam oran düşebilir. Eğilim yorumunda bu değişimi, kontrolün gerçek performans farkından ayırın."
+        ]
+      }
+    ],
+    "video_id": "lbvNkMqbTWM",
+    "sources": [
+      {
+        "title": "GRC Ustası · Eğitim laboratuvarı 10, Yönetim kuruluna siber risk raporlama",
+        "url": ""
+      },
+      {
+        "title": "NIST Cybersecurity Framework 2.0",
+        "url": "https://doi.org/10.6028/NIST.CSWP.29"
+      },
+      {
+        "title": "Volkan Güler · Teknik Uzman Gibi Değil, Güvenlik Lideri Gibi Düşünebilirsen İş Çok! (Part 1)",
+        "url": "https://www.youtube.com/watch?v=lbvNkMqbTWM"
+      }
+    ]
+  },
+  {
+    "category": "cism",
+    "slug": "olay-sonrasi",
+    "title": "Siber olay sonrası GRC incelemesi nasıl yapılır?",
+    "program": "cism",
+    "status": "draft",
+    "author": "Volkan Güler",
+    "expertise": "GRC Ustası eğitmeni · GRC ve BT denetimi",
+    "intro": "Olay sonrası inceleme, müdahale zaman çizelgesi ile kontrol tasarımını ilişkilendirir.",
+    "related": [
+      "cism-calisma",
+      "kurul-raporu"
+    ],
+    "diagram": [
+      "Zaman çizelgesi",
+      "Kontrol boşluğu",
+      "Sorumlu ve tarih",
+      "Tekrar testi"
+    ],
+    "sections": [
+      {
+        "heading": "Konu anlatımı",
+        "paragraphs": [
+          "Olay sonrası inceleme, müdahale zaman çizelgesi ile kontrol tasarımını ilişkilendirir. Kanıtla doğrulanan olayları varsayımlardan ayırın. İlk görülen teknik belirti, riskin neden uzun süre ele alınamadığını tek başına açıklamayabilir."
+        ]
+      },
+      {
+        "heading": "Kurgu vaka",
+        "paragraphs": [
+          "Kurgu e-ticaret şirketinde destek hesabından şüpheli bir veri dışa aktarımı tespit edilir. İnceleme; erişim verme, veri aktarım onayı, izleme ve olay eskalasyonunun her birinde beklenen davranışı ve gerçekleşeni yazar. Birden çok ekip işin farklı parçalarını açıklayabilir."
+        ]
+      },
+      {
+        "heading": "Uygulama",
+        "paragraphs": [
+          "Her iyileştirme için sorumlu, hedef tarih ve yeniden test ölçütü tanımlayın. Örneğin test kaydı üretilince doğru ekibe uyarı ulaşıyor mu ve ekip bunu planlanan sürede kayda alıyor mu? Ölçülebilir kapanış, yalnızca yeni bir kontrol tanımı eklemekten daha fazla bilgi sağlar."
+        ]
+      },
+      {
+        "heading": "Çalışma çıktısı ve inceleme",
+        "paragraphs": [
+          "Örnek düzeltme kaydında gözlem olarak «gece oluşan uyarının sorumlu ekibe iletilmesi gecikti», çalışma nedeni olarak «vardiya dışında hazır bulunacak rol tanımlı değildi» yazılabilir. Bu nedeni vardiya kaydı ve olay zaman çizelgesiyle doğrulayın. Yeni prosedür bir çıktı, kontrollü tatbikatta doğru ekibe zamanında ulaşılması ise çalışma kanıtıdır. Olayın kapsamı değişirse eldeki sonuçları güncelleyin."
+        ]
+      }
+    ],
+    "video_id": "",
+    "sources": [
+      {
+        "title": "GRC Ustası · Eğitim laboratuvarı 06, Olay sonrası inceleme",
+        "url": ""
+      },
+      {
+        "title": "ISACA · CISM Exam Content Outline",
+        "url": "https://www.isaca.org/credentialing/cism/cism-exam-content-outline"
+      }
+    ]
+  },
+  {
+    "category": "it-audit",
+    "slug": "denetim-plani",
+    "title": "Risk bazlı BT denetim planı hazırlamak",
+    "program": "cisa",
+    "status": "draft",
+    "author": "Volkan Güler",
+    "expertise": "GRC Ustası eğitmeni · GRC ve BT denetimi",
+    "intro": "Bir denetim planı, incelenen hizmetin işlevinden başlar.",
+    "related": [
+      "kontrol-kaniti",
+      "bulgu-yazimi"
+    ],
+    "diagram": [
+      "Süreci anlamak",
+      "Kapsam",
+      "Testler",
+      "Kapanış"
+    ],
+    "sections": [
+      {
+        "heading": "Konu anlatımı",
+        "paragraphs": [
+          "Bir denetim planı, incelenen hizmetin işlevinden başlar. Kimlerin hangi kararı verdiğini, hangi sistemlerin bağımlılık olduğunu ve hangi hatanın iş sonucunu değiştireceğini öğrenin. Bu adım, denetim ölçütlerini sıralamadan önce kapsam kararına girdi sağlar."
+        ]
+      },
+      {
+        "heading": "Kurgu vaka",
+        "paragraphs": [
+          "Kurgu kredi karar platformunda veri entegrasyonu, karar kuralları ve kullanıcı erişimi denetim kapsamına adaydır. Plan kısıtlıysa karar kurallarının değişikliği ve onay zinciri yüksek iş etkisi nedeniyle incelenebilir. Hariç tutulan entegrasyon ve dönem gerekçesi de belgeye girer."
+        ]
+      },
+      {
+        "heading": "Uygulama",
+        "paragraphs": [
+          "Bir sayfaya amaç, birincil riskler, kapsam dışı alanlar, kanıt sahipleri ve teslim tarihlerini yazın. Her riskin karşısına bir test koyun. Plan görüşmesinde iş sahibine «Bu kontrol işlemezse hangi müşteri veya karar etkilenir?» diye sorun ve yanıta göre önceliği gözden geçirin."
+        ]
+      },
+      {
+        "heading": "Çalışma çıktısı ve inceleme",
+        "paragraphs": [
+          "Örnekleme yaklaşımını oluştururken dağıtım ve erişim evrenlerini ayrı ele alın. Kapsam içindeki kritik uygulamaların dönem, ortam ve işlem türlerini yazın. Kanıtların tamlığı doğrulanmadan istatistiksel genelleme yapmayın. İş süreci değişmişse dönem içindeki eski ve yeni kontrol uygulamalarına ayrı test tasarlayın. Denetim planının çıktısı, incelenecek sorular ve bunlara yanıt veren testleri bir arada göstermelidir."
+        ]
+      }
+    ],
+    "video_id": "",
+    "sources": [
+      {
+        "title": "GRC Ustası · Eğitim laboratuvarı 09, Uçtan uca BT denetimi",
+        "url": ""
+      },
+      {
+        "title": "ISACA · CISA Exam Content Outline",
+        "url": "https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline"
+      },
+      {
+        "title": "GRC Ustası · Denetim Masası S1, yerel Türkçe transkript",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "category": "it-audit",
+    "slug": "degisiklik-denetimi",
+    "title": "Üretim değişiklikleri için BT genel kontrol testi",
+    "program": "cisa",
+    "status": "draft",
+    "author": "Volkan Güler",
+    "expertise": "GRC Ustası eğitmeni · GRC ve BT denetimi",
+    "intro": "Değişiklik testi, onaylanan ve üretime geçen sürümler arasındaki bağı doğrular.",
+    "related": [
+      "kontrol-kaniti",
+      "cisa-calisma-plani"
+    ],
+    "diagram": [
+      "Üretim evreni",
+      "Değişiklik türü",
+      "Onay",
+      "Dağıtım eşleşmesi"
+    ],
+    "sections": [
+      {
+        "heading": "Konu anlatımı",
+        "paragraphs": [
+          "Değişiklik testi, onaylanan ve üretime geçen sürümler arasındaki bağı doğrular. Önce güvenilir dağıtım kayıtlarından bir evren oluşturun. İş takip sistemindeki taleplerle eşleştirin. Normal ve acil değişiklikler için uygulanabilir zaman kuralını belirleyin."
+        ]
+      },
+      {
+        "heading": "Kurgu vaka",
+        "paragraphs": [
+          "Kurgu banka ekibi, normal değişikliklerin canlıya çıkmadan onaylanmasını şart koşuyor. Acil değişiklikler için ayrı geriye dönük değerlendirme var. Denetçi dağıtılan derleme kimliğini, onaylı paketin kimliğini ve saat dilimi düzeltilmiş zaman damgalarını karşılaştırır."
+        ]
+      },
+      {
+        "heading": "Uygulama",
+        "paragraphs": [
+          "Çalışma kağıdına dağıtım kimliği, değişiklik numarası, tür, onay zamanı ve sonuç yazın. Kayıtların bir kısmı eşleşmiyorsa teknik isim farkı veya eksik entegrasyon ihtimalini araştırın. Bir sapmayı değerlendirirken hangi ölçütün, hangi işlemde ve nasıl karşılanmadığını yazın."
+        ]
+      },
+      {
+        "heading": "Çalışma çıktısı ve inceleme",
+        "paragraphs": [
+          "Eşleştirme tablosunda bir acil üretim değişikliği ve bir zamanlanmış dağıtım seçin. İlkinde aciliyet gerekçesi, yetkili karar ve sonradan yapılan incelemeyi doğrulayın. İkincisinde hazırlanan ve dağıtılan paketin aynı olup olmadığını kontrol edin. Git etiketi tek başına üretim kaydını ispatlamaz. Denetim ekibi, hangi ortamın ve hangi dağıtım olayının kullanıldığını işaretlemelidir."
+        ]
+      }
+    ],
+    "video_id": "",
+    "sources": [
+      {
+        "title": "GRC Ustası · Eğitim laboratuvarı 04, Değişiklik yönetimi",
+        "url": ""
+      },
+      {
+        "title": "ISACA · CISA Exam Content Outline",
+        "url": "https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline"
+      }
+    ]
+  },
+  {
+    "category": "it-audit",
+    "slug": "erisim-gozden-gecirme",
+    "title": "Kullanıcı yetkileri ve erişim gözden geçirme denetimi",
+    "program": "cisa",
+    "status": "draft",
+    "author": "Volkan Güler",
+    "expertise": "GRC Ustası eğitmeni · GRC ve BT denetimi",
+    "intro": "Erişim gözden geçirme, kullanıcının güncel görevi için gerekli yetkilerin sürdürülmesini sınar.",
+    "related": [
+      "gorevler-ayriligi",
+      "kontrol-kaniti"
+    ],
+    "diagram": [
+      "Hesap evreni",
+      "Sahiplik",
+      "Gereklilik",
+      "Kapanış"
+    ],
+    "sections": [
+      {
+        "heading": "Konu anlatımı",
+        "paragraphs": [
+          "Erişim gözden geçirme, kullanıcının güncel görevi için gerekli yetkilerin sürdürülmesini sınar. Kapsamı kullanıcı, hizmet ve ayrıcalıklı hesap türleri açısından belirleyin. Uygulama rolü ile kurumsal kimlik kaydını eşleştirin."
+        ]
+      },
+      {
+        "heading": "Kurgu vaka",
+        "paragraphs": [
+          "Kurgu bankada bir çalışan başka ekibe geçer ve eski rolü kaldırılmaz. Yeni rol onaylıdır ve bu tek başına eski erişimin uygunluğunu kanıtlamaz. İş sahibi eski rolün gerekliliğine ilişkin ayrı karar verir. Kaldırma işlemi daha sonra kaynak sistemden doğrulanır."
+        ]
+      },
+      {
+        "heading": "Uygulama",
+        "paragraphs": [
+          "On hesaptan oluşan kurgu tabloda bir ayrılan çalışan, bir rol değiştiren çalışan ve bir hizmet hesabı tanımlayın. Hesap sahibi, iş gerekçesi, inceleme tarihi ve kaldırma kaydı alanlarını doldurun. Hizmet hesabını kişisel hesap gibi yorumlamak yerine işletim sorumlusu ve kullanım amacını inceleyin."
+        ]
+      },
+      {
+        "heading": "Çalışma çıktısı ve inceleme",
+        "paragraphs": [
+          "İncelemeyi kimin yaptığını ve inceleyenin ilgili rolleri anlayıp anlamadığını da değerlendirin. Liste e-postayla gönderilmiş ve «tamam» yanıtı alınmışsa, istisnaların ayrı kaydı olup olmadığını sorun. Kapanış için kaldırılan yetkinin gerçek uygulama kaydına yansımasını doğrulayın. Yedek yönetici erişimi gibi iş sürekliliği gerekçeli istisnaları sahip, etkili süre ve takip koşullarıyla belgelendirin."
+        ]
+      }
+    ],
+    "video_id": "",
+    "sources": [
+      {
+        "title": "GRC Ustası · Eğitim laboratuvarı 01, Kullanıcı yetkileri",
+        "url": ""
+      },
+      {
+        "title": "ISACA · CISA Exam Content Outline",
+        "url": "https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline"
+      }
+    ]
+  },
+  {
+    "category": "it-audit",
+    "slug": "bulgu-yazimi",
+    "title": "BT denetim bulgusu nasıl yazılır?",
+    "program": "cisa",
+    "status": "draft",
+    "author": "Volkan Güler",
+    "expertise": "GRC Ustası eğitmeni · GRC ve BT denetimi",
+    "intro": "Etkili bulgu, beklenen uygulama ile gözlemlenen durumun farkını anlatır.",
+    "related": [
+      "denetim-plani",
+      "kontrol-kaniti"
+    ],
+    "diagram": [
+      "Ölçüt",
+      "Gözlem",
+      "Etki",
+      "Düzeltme"
+    ],
+    "sections": [
+      {
+        "heading": "Konu anlatımı",
+        "paragraphs": [
+          "Etkili bulgu, beklenen uygulama ile gözlemlenen durumun farkını anlatır. İncelenen örnek sayısını ve dönemini belirtin. Etkiyi operasyon, karar doğruluğu veya yükümlülük açısından ifade edin. Kök neden doğrulanmışsa dayanağını yazın."
+        ]
+      },
+      {
+        "heading": "Kurgu vaka",
+        "paragraphs": [
+          "Kurgu vakada politika, ekip değiştirenlerin eski rollerinin beş iş günü içinde değerlendirilmesini istiyor. İncelenen 12 olayın ikisinde değerlendirme kaydı bulunmuyor. Bu gözlem, örneklenen işlemlerle sınırlıdır. Yetkinin gereksiz biçimde devam edip etmediği ayrı bir kanıtla araştırılır."
+        ]
+      },
+      {
+        "heading": "Uygulama",
+        "paragraphs": [
+          "Bulgunun sonunda önerilen düzeltmeyi ve başarı ölçütünü yazın. Örneğin ekip değişikliğinin otomatik iş açması ve geciken işlerin haftalık izlenmesi. Kapanış incelemesinde yeni döneme ait kayıtları ve istisnalara ilişkin takibi kontrol edin."
+        ]
+      },
+      {
+        "heading": "Çalışma çıktısı ve inceleme",
+        "paragraphs": [
+          "Rapor için üç cümle deneyi yapın. Birinci cümle ölçütü, ikinci cümle örnek ve gözlemi, üçüncü cümle iş etkisini taşısın. Kök neden kesinleşmediyse doğrulanacak hipotez olarak çalışma kağıdında bırakın. Yönetime iletilen aksiyonda sorumlu rol, tarih ve kapanış kanıtı birlikte bulunmalı. Bu yapı, tekrar denetimde aynı bulgunun yorum gerektirmeden izlenmesini sağlar."
+        ]
+      }
+    ],
+    "video_id": "",
+    "sources": [
+      {
+        "title": "GRC Ustası · Eğitim laboratuvarı 09, Uçtan uca BT denetimi",
+        "url": ""
+      },
+      {
+        "title": "ISACA · CISA Exam Content Outline",
+        "url": "https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline"
+      },
+      {
+        "title": "GRC Ustası · Denetim Masası S1, yerel Türkçe transkript",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "category": "risk-management",
+    "slug": "risk-kaydi",
+    "title": "BT risk kaydı nasıl hazırlanır?",
+    "program": "grc",
+    "status": "draft",
+    "author": "Volkan Güler",
+    "expertise": "GRC Ustası eğitmeni · GRC ve BT denetimi",
+    "intro": "Risk kaydı, iş hedefini etkileyebilecek bir olayın hangi koşulda gerçekleşebileceğini ve olası sonucu gösterir.",
+    "related": [
+      "ucuncu-taraf-riski",
+      "grc-nedir"
+    ],
+    "diagram": [
+      "İş hedefi",
+      "Olay ve etki",
+      "Mevcut kontrol",
+      "Kalan risk"
+    ],
+    "sections": [
+      {
+        "heading": "Konu anlatımı",
+        "paragraphs": [
+          "Risk kaydı, iş hedefini etkileyebilecek bir olayın hangi koşulda gerçekleşebileceğini ve olası sonucu gösterir. Mevcut kontrolü ve kontrol sonrasındaki kalan riski ayırın. Her riskin sahibini, karar tarihini ve gözden geçirme koşulunu belirleyin."
+        ]
+      },
+      {
+        "heading": "Kurgu vaka",
+        "paragraphs": [
+          "Kurgu sağlık yazılımında veri aktarımı tek entegrasyona bağlı. Entegrasyon uzun süre çalışmazsa klinikler gerekli kayıtlara zamanında ulaşamayabilir. Mevcut izleme kesintiyi fark edebilir. Alternatif veri aktarım süreci ise aynı iş etkisini azaltmayı hedefler. İki kontrolün işlevi ve kanıtı farklıdır."
+        ]
+      },
+      {
+        "heading": "Uygulama",
+        "paragraphs": [
+          "Bir risk cümlesi yazın ve içinde neden, olay ve sonuç bulunup bulunmadığını kontrol edin. Risk iştahı sınırını ve önerilen işleme seçeneğini ekleyin. Kalan risk kabul edilecekse yetkili karar sahibini ve yeniden değerlendirme zamanını belirtin."
+        ]
+      },
+      {
+        "heading": "Çalışma çıktısı ve inceleme",
+        "paragraphs": [
+          "Kayıtta doğal risk ve kalan risk için aynı değerlendirme ölçüsünü kullanın. Örnek etki boyutları hizmet süresi ve etkilenen işlev olabilir. Ölçeğin ne zaman yüksek olarak uygulanacağını somut eşiklerle kurumunuz belirler. İki değerlendirici farklı skor verirse önce veri ve varsayımları karşılaştırın. Yeni bir kontrolün riski düşürdüğünü yazmadan önce uygulanmış ve çalıştığını gösteren kanıt arayın."
+        ]
+      }
+    ],
+    "video_id": "",
+    "sources": [
+      {
+        "title": "GRC Ustası · Eğitim laboratuvarı 05, BT risk değerlendirmesi",
+        "url": ""
+      },
+      {
+        "title": "NIST Cybersecurity Framework 2.0",
+        "url": "https://doi.org/10.6028/NIST.CSWP.29"
+      }
+    ]
+  },
+  {
+    "category": "risk-management",
+    "slug": "ucuncu-taraf-riski",
+    "title": "Tedarikçi riski sözleşme öncesinde ve sonrasında nasıl yönetilir?",
+    "program": "grc",
+    "status": "draft",
+    "author": "Volkan Güler",
+    "expertise": "GRC Ustası eğitmeni · GRC ve BT denetimi",
+    "intro": "Tedarikçi incelemesinin kapsamını üçüncü tarafın gördüğü veri, hizmetin iş açısından kritiklik seviyesi ve erişim yetkisi belirler.",
+    "related": [
+      "risk-kaydi",
+      "dayaniklilik"
+    ],
+    "diagram": [
+      "Hizmeti sınıflandır",
+      "Güvenceyi incele",
+      "Boşluğu kapat",
+      "Yenile"
+    ],
+    "sections": [
+      {
+        "heading": "Konu anlatımı",
+        "paragraphs": [
+          "Tedarikçi incelemesinin kapsamını üçüncü tarafın gördüğü veri, hizmetin iş açısından kritiklik seviyesi ve erişim yetkisi belirler. Sözleşme öncesinde iş birimi ve güvenlik ekibi hangi kanıtın gerektiğini tanımlar. Sonrasında değişen hizmet ve bağımlılıkları izler."
+        ]
+      },
+      {
+        "heading": "Kurgu vaka",
+        "paragraphs": [
+          "Kurgu fintech, müşteri destek platformuna geçmiş işlem bilgisi gönderiyor. Tedarikçinin sunduğu güvence raporu destek uygulamasını kapsıyor ancak arşiv alt hizmetini kapsamıyor. Risk ekibi kapsam boşluğunu belgeleyip alt hizmete ilişkin ek kanıt ve sözleşme görüşmesi ister."
+        ]
+      },
+      {
+        "heading": "Uygulama",
+        "paragraphs": [
+          "Kritik bir tedarikçi için veri akışını çizin. İhlal bildirimi, hizmet kesintisi, alt yüklenici değişikliği ve çıkış planı için kontrol soruları yazın. Her sorunun karşısına kanıt sahibi ve gözden geçirme tetikleyicisi koyun. Sözleşme yenilemesini tek tetikleyici olarak kullanmayın."
+        ]
+      },
+      {
+        "heading": "Çalışma çıktısı ve inceleme",
+        "paragraphs": [
+          "Güvence incelemesinde rapor dönemi, kapsanan hizmet, kapsam dışında kalan alt yüklenici ve müşterinin sorumluluğunu kaydedin. Platformun kullanıcı hesabını müşteri yönetiyorsa tedarikçinin güvence raporu bu kullanıcıların güncel ve uygun olduğunu tek başına göstermez. Çıkış denemesinde verinin hangi biçimde teslim edileceğini ve işin hangi süre içinde başka sisteme taşınabileceğini uygulama ekibiyle doğrulayın."
+        ]
+      }
+    ],
+    "video_id": "",
+    "sources": [
+      {
+        "title": "GRC Ustası · Eğitim laboratuvarı 02, Üçüncü taraf riski",
+        "url": ""
+      },
+      {
+        "title": "NIST Cybersecurity Framework 2.0",
+        "url": "https://doi.org/10.6028/NIST.CSWP.29"
+      }
+    ]
+  },
+  {
+    "category": "iso-27001",
+    "slug": "bgys-kapsami",
+    "title": "ISO 27001 için BGYS kapsamı ve Uygulanabilirlik Bildirgesi",
+    "program": "grc",
+    "status": "draft",
+    "author": "Volkan Güler",
+    "expertise": "GRC Ustası eğitmeni · GRC ve BT denetimi",
+    "intro": "Bilgi güvenliği yönetim sistemi kapsamı, hangi hizmetlerin, ekiplerin ve bağımlılıkların BGYS içinde ele alındığını açıklar.",
+    "related": [
+      "iso-ic-denetim",
+      "risk-kaydi"
+    ],
+    "diagram": [
+      "Süreç sınırı",
+      "Bağımlılık",
+      "Risk işleme",
+      "Kontrol gerekçesi"
+    ],
+    "sections": [
+      {
+        "heading": "Konu anlatımı",
+        "paragraphs": [
+          "Bilgi güvenliği yönetim sistemi kapsamı, hangi hizmetlerin, ekiplerin ve bağımlılıkların BGYS içinde ele alındığını açıklar. Kapsamı bir teknoloji listesinden ibaret bırakmayın. Hizmet sınırının dışında kalan ancak hizmeti etkileyen bağımlılıkları belgeleyin."
+        ]
+      },
+      {
+        "heading": "Kurgu vaka",
+        "paragraphs": [
+          "Kurgu yazılım şirketi müşteri portalını kapsamına alır. Dış bulut altyapısının sorumluluk payı ve ortak kimlik hizmetinin portalla ilişkisi kapsam tanımında görünür olur. Risk işleme kararları kontrol ihtiyacını şekillendirir. Uygulanabilirlik Bildirgesi bu kararların gerekçesini ve uygulama durumunu izlenebilir kılar."
+        ]
+      },
+      {
+        "heading": "Uygulama",
+        "paragraphs": [
+          "Örnek kayıt oluşturun. Hizmet olarak portalı, bağımlılık olarak kimlik sağlayıcısını, risk olarak ayrıcalıklı oturumların izlenememesini yazın. Gerekli kontrolü, gerekçesini, sorumlusunu ve uygulama kanıtını ekleyin. Standart gerekliliklerini değerlendirmek için yetkili metne başvurun."
+        ]
+      },
+      {
+        "heading": "Çalışma çıktısı ve inceleme",
+        "paragraphs": [
+          "Uygulanabilirlik kaydında kontrol gerekçesini bir risk kimliğine veya yükümlülüğe bağlayın. «Uygulandı» durumunu bir sahip ve erişilebilir kanıtla destekleyin. Dış kaynaklı kimlik yönetiminde, sağlayıcının güvence sorumluluğu ile uygulama sahibinin erişim onayı sorumluluğunu ayrı yazın. Kapsam değiştiğinde kayıtları güncellemenin kimde olduğunu ve değişikliklerin hangi toplantıda ele alınacağını tanımlayın."
+        ]
+      }
+    ],
+    "video_id": "",
+    "sources": [
+      {
+        "title": "ISO · ISO/IEC 27001:2022",
+        "url": "https://www.iso.org/standard/27001"
+      },
+      {
+        "title": "GRC Ustası · Eğitim laboratuvarı 03, ISO 27001 iç denetimi",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "category": "iso-27001",
+    "slug": "iso-ic-denetim",
+    "title": "ISO 27001 iç denetimi için kanıt ve takip planı",
+    "program": "grc",
+    "status": "draft",
+    "author": "Volkan Güler",
+    "expertise": "GRC Ustası eğitmeni · GRC ve BT denetimi",
+    "intro": "BGYS iç denetimi, kurumun belirlediği ölçütler ve uygulanabilir gerekliliklere karşı yönetim sistemini değerlendirir.",
+    "related": [
+      "bgys-kapsami",
+      "bulgu-yazimi"
+    ],
+    "diagram": [
+      "Ölçüt ve kapsam",
+      "Görüşme ve kanıt",
+      "Bulgu",
+      "Düzeltme"
+    ],
+    "sections": [
+      {
+        "heading": "Konu anlatımı",
+        "paragraphs": [
+          "BGYS iç denetimi, kurumun belirlediği ölçütler ve uygulanabilir gerekliliklere karşı yönetim sistemini değerlendirir. Denetim programında kapsam, hedef, zamanlama ve tarafsızlığı nasıl sağlayacağınızı belirleyin. Bir kontrol listesini doldurmanın ötesinde çalışma kanıtını inceleyin."
+        ]
+      },
+      {
+        "heading": "Kurgu vaka",
+        "paragraphs": [
+          "Kurgu yazılım şirketinin risk kayıtları güncel görünür. İç denetçi seçili risklerin sahipleriyle görüşür, risk işleme kararlarını ve bunlara bağlı kontrol kanıtını karşılaştırır. Eski bir riskin kapandığı belirtilmiş ama kapanış kanıtı bulunmamışsa bu durum karar sürecini incelemek için başlangıçtır."
+        ]
+      },
+      {
+        "heading": "Uygulama",
+        "paragraphs": [
+          "Kapsam içindeki bir süreç için belge, görüşme ve kayıt olmak üzere üç kanıt türü seçin. Çalışma kağıdında hangisinin tasarımı, hangisinin işletimi desteklediğini gösterin. Düzeltici faaliyet için neden analizi, sorumlu ve yeniden değerlendirme ölçütü kaydedin."
+        ]
+      },
+      {
+        "heading": "Çalışma çıktısı ve inceleme",
+        "paragraphs": [
+          "Bir iç denetçi kendi işlettiği kontrolü değerlendirmek zorunda kalabileceği küçük ekiplerde, inceleme veya karar rolünü tarafsız bir kişiye verecek düzeni belgeleyin. Denetim kaydında kritere dayalı gözlem ile iyileştirme fikrinin hangi bölümlerde yer alacağını önceden tanımlayın. Kapanıştaki tekrar testi, yalnızca planın yazıldığını değil, yeni uygulamanın belirlenen dönem içinde çalıştığını gösterecek şekilde tasarlanabilir."
+        ]
+      }
+    ],
+    "video_id": "",
+    "sources": [
+      {
+        "title": "ISO · ISO/IEC 27001:2022",
+        "url": "https://www.iso.org/standard/27001"
+      },
+      {
+        "title": "GRC Ustası · Eğitim laboratuvarı 03, ISO 27001 iç denetimi",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "category": "ot-security",
+    "slug": "ot-envanteri",
+    "title": "OT varlık envanteri güvenli biçimde nasıl oluşturulur?",
+    "program": "ot",
+    "status": "draft",
+    "author": "Volkan Güler",
+    "expertise": "GRC Ustası eğitmeni · GRC ve BT denetimi",
+    "intro": "OT envanteri, üretim ya da fiziksel hizmette her bileşenin hangi işlevi desteklediğini gösterir.",
+    "related": [
+      "ot-uzak-erisim",
+      "risk-kaydi"
+    ],
+    "diagram": [
+      "İşlev",
+      "Varlık",
+      "Bağımlılık",
+      "Doğrulama"
+    ],
+    "sections": [
+      {
+        "heading": "Konu anlatımı",
+        "paragraphs": [
+          "OT envanteri, üretim ya da fiziksel hizmette her bileşenin hangi işlevi desteklediğini gösterir. Cihaz adı, sorumlu, konum, kritik bağımlılık, bakım durumu ve kayıt kaynağı gibi alanlar bakım ve risk yönetiminde kullanılabilir."
+        ]
+      },
+      {
+        "heading": "Kurgu vaka",
+        "paragraphs": [
+          "Kurgu fabrikada eski bir operatör istasyonu paketleme hattına hizmet veriyor. Varlık listesi, bakım kayıtları ve ağ şeması farklı bilgiler içeriyor. Ekip önce belgeleri sorumlularla karşılaştırır. Gerekli gözlem yöntemini operasyon ekibi, saha güvenliği ve değişiklik yetkileri çerçevesinde onaylar."
+        ]
+      },
+      {
+        "heading": "Uygulama",
+        "paragraphs": [
+          "Bir hattı üç temel işlevle çizin. Her işlev için sorumlu, varlık ve hizmetin kesilmesi durumunda oluşabilecek etkiyi yazın. Doğrulanmamış her satıra kayıt kaynağı ve takip tarihi koyun. Envanteri bakım sonrası değişiklik sürecine bağlayın."
+        ]
+      },
+      {
+        "heading": "Çalışma çıktısı ve inceleme",
+        "paragraphs": [
+          "Envanter satırlarına «bakım sahibi» ve «işlev kaybında güvenli durum» alanları ekleyin. Ekipman modeli belirsizse saha onayı gelene kadar kaydı doğrulanmadı olarak işaretleyin. Tesisin değişiklik izinleri izin vermiyorsa üretim üzerinde yeni veri toplama yöntemi denemeyin. Onaylı bakım kayıtları, üretici belgeleri ve mevcut topolojiyle başlayın. Teslim edilen envanterde belirsizliğin sahibi ve kapatma koşulu görünür olmalıdır."
+        ]
+      }
+    ],
+    "video_id": "",
+    "sources": [
+      {
+        "title": "NIST SP 800-82 Rev. 3 · Guide to Operational Technology Security",
+        "url": "https://doi.org/10.6028/NIST.SP.800-82r3"
+      },
+      {
+        "title": "NIST Cybersecurity Framework 2.0",
+        "url": "https://doi.org/10.6028/NIST.CSWP.29"
+      }
+    ]
+  },
+  {
+    "category": "ot-security",
+    "slug": "ot-uzak-erisim",
+    "title": "OT bakım erişimi için risk ve kontrol tasarımı",
+    "program": "ot",
+    "status": "draft",
+    "author": "Volkan Güler",
+    "expertise": "GRC Ustası eğitmeni · GRC ve BT denetimi",
+    "intro": "Tedarikçi uzaktan bakım erişimi, işin kapsamı, erişim süresi ve tesisin güvenli çalışma şartlarıyla birlikte tasarlanır.",
+    "related": [
+      "ot-envanteri",
+      "ucuncu-taraf-riski"
+    ],
+    "diagram": [
+      "Bakım talebi",
+      "Güvenli pencere",
+      "Süreli erişim",
+      "Kapanış"
+    ],
+    "sections": [
+      {
+        "heading": "Konu anlatımı",
+        "paragraphs": [
+          "Tedarikçi uzaktan bakım erişimi, işin kapsamı, erişim süresi ve tesisin güvenli çalışma şartlarıyla birlikte tasarlanır. Erişim talebi yetkili kişi, hedef varlık, bakım süresi ve geri alma kararından sorumlu kişiyi belirlemelidir."
+        ]
+      },
+      {
+        "heading": "Kurgu vaka",
+        "paragraphs": [
+          "Kurgu tesiste bir bakım yüklenicisi yalnızca planlı duruşta kontrol istasyonuna erişecek. Ekip onayı, kimliğe bağlı süreli erişim, belirlenen oturum kaydı ve iş bitiminde kaldırma doğrulamasını bakım akışına bağlar. Bir sapma olursa operasyon, güvenli çalışma durumuna göre devam veya durdurma kararı verir."
+        ]
+      },
+      {
+        "heading": "Uygulama",
+        "paragraphs": [
+          "Bir bakım kontrol formu hazırlayın. Başlangıç koşulu, izin bitiş zamanı ve kapatma kanıtını doldurun. Bakımın uzaması halinde kimin yeniden onay vereceğini belirtin. İş bittikten sonra yetkinin kaldırıldığını ve kaydın incelenebilir olduğunu ayrı ayrı doğrulayın."
+        ]
+      },
+      {
+        "heading": "Çalışma çıktısı ve inceleme",
+        "paragraphs": [
+          "Bir bakım prosedürüne gecikme ve kesinti için iki ayrı karar ekleyin. Geçici erişim süresi dolarsa işletme uzatmayı yeniden onaylar. Bakım hizmeti kesilirse ekibin hangi güvenli duruma geçeceği önceden belirlenir. Kapanış kaydında onay, gerçek erişim süresi, yapılan bakımın kabulü ve yetki kaldırma kanıtı bulunur. Böylece bakım başarısı ile güvenlik kontrolünün işletimi iki ayrı sonuç olarak izlenebilir."
+        ]
+      }
+    ],
+    "video_id": "",
+    "sources": [
+      {
+        "title": "NIST SP 800-82 Rev. 3 · Guide to Operational Technology Security",
+        "url": "https://doi.org/10.6028/NIST.SP.800-82r3"
+      },
+      {
+        "title": "GRC Ustası · Eğitim laboratuvarı 02, Üçüncü taraf riski",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "category": "kariyer",
+    "slug": "grc-portfoy",
+    "title": "GRC portföyü için incelenebilir üç çalışma örneği",
+    "program": "grc",
+    "status": "draft",
+    "author": "Volkan Güler",
+    "expertise": "GRC Ustası eğitmeni · GRC ve BT denetimi",
+    "intro": "Bir portföy, hangi problemi ele aldığınızı, hangi bilgileri kullandığınızı ve hangi kararı verdiğinizi gösterir.",
+    "related": [
+      "rol-secimi",
+      "bulgu-yazimi"
+    ],
+    "diagram": [
+      "Kurgu senaryo",
+      "Çalışma dosyası",
+      "Gerekçeli karar",
+      "Geri bildirim"
+    ],
+    "sections": [
+      {
+        "heading": "Konu anlatımı",
+        "paragraphs": [
+          "Bir portföy, hangi problemi ele aldığınızı, hangi bilgileri kullandığınızı ve hangi kararı verdiğinizi gösterir. Aynı kurgu şirket üzerinden risk kaydı, denetim çalışma kağıdı ve yönetim özeti üretmek, bu belgelerin birbirini nasıl desteklediğini gösterir."
+        ]
+      },
+      {
+        "heading": "Kurgu vaka",
+        "paragraphs": [
+          "Kurgu SaaS şirketinin ayrıcalıklı erişim sürecinde risk sahibi ve periyodik inceleme eksikleri olduğunu düşünün. Risk kaydında iş etkisini yazın. Denetim dosyasında bir örnek ve test kriteri gösterin. Yönetim özetinde karar, sorumlu ve takip ölçütünü anlatın."
+        ]
+      },
+      {
+        "heading": "Uygulama",
+        "paragraphs": [
+          "Her dosyaya amaç, kapsam, varsayımlar ve sınırlılıklar ekleyin. Bir akrandan yalnızca belgenize bakarak ulaştığınız sonucu yeniden kurmasını isteyin. Eksik bağlantıları tamamlayın. Çalışma örneklerinde kurgu veri veya paylaşımına izin verilmiş materyal kullanın."
+        ]
+      },
+      {
+        "heading": "Çalışma çıktısı ve inceleme",
+        "paragraphs": [
+          "Kapsamı bir sayfalık özet, bir çalışma dosyası ve bir örnek kayıtla sınırlayarak incelemeyi kolaylaştırın. Sürüm geçmişinde hangi akran geri bildiriminden sonra neyi değiştirdiğinizi kaydedin. Mülakatta önce iş problemini, sonra neden o kanıtı seçtiğinizi anlatın. Son olarak neyi henüz doğrulayamadığınızı açıklayın. Bu akış, adayın tek bir örnekten geniş sonuç çıkarıp çıkarmadığını değerlendirmeye yardımcı olur."
+        ]
+      }
+    ],
+    "video_id": "",
+    "sources": [
+      {
+        "title": "GRC Ustası · Eğitim laboratuvarı 05, BT risk değerlendirmesi",
+        "url": ""
+      },
+      {
+        "title": "GRC Ustası · Eğitim laboratuvarı 09, Uçtan uca BT denetimi",
+        "url": ""
+      },
+      {
+        "title": "GRC Ustası · Denetim Masası S1, yerel Türkçe transkript",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "category": "kariyer",
+    "slug": "rol-secimi",
+    "title": "GRC, BT denetimi ve güvenlik yönetimi arasında rol seçmek",
+    "program": "grc",
+    "status": "draft",
+    "author": "Volkan Güler",
+    "expertise": "GRC Ustası eğitmeni · GRC ve BT denetimi",
+    "intro": "Rol tercihinde günlük görevleri karşılaştırın.",
+    "related": [
+      "grc-portfoy",
+      "grc-nedir"
+    ],
+    "diagram": [
+      "Günlük iş",
+      "Küçük uygulama",
+      "Geri bildirim",
+      "Sonraki adım"
+    ],
+    "sections": [
+      {
+        "heading": "Konu anlatımı",
+        "paragraphs": [
+          "Rol tercihinde günlük görevleri karşılaştırın. BT denetiminde kriter ve kanıta göre bağımsız değerlendirme öne çıkar. Risk ve GRC ekipleri risk işleme kararlarının izlenebilirliğini ve kontrol koordinasyonunu destekler. Güvenlik yönetiminde program önceliği, kaynaklar ve operasyon ekipleri arasında karar koordinasyonu daha görünürdür."
+        ]
+      },
+      {
+        "heading": "Kurgu vaka",
+        "paragraphs": [
+          "Kurgu bir şirketin ayrıcalıklı erişim sorunu için üç rolün ürettiği belgeyi karşılaştırın. Denetçi örneklenen kanıtla sapmayı yazar. Risk uzmanı kalan risk ve işleme seçeneklerini belgeler. Güvenlik yöneticisi kapsam, zaman ve kaynak kararını program planına taşır."
+        ]
+      },
+      {
+        "heading": "Uygulama",
+        "paragraphs": [
+          "Bir çalışma haftasında her rol için kırk dakikalık bir görev deneyin. Hangi çıktıyı üretirken daha çok soru sorduğunuzu ve neyi geliştirmek istediğinizi kaydedin. İlginizi, gerçek iş ilanlarındaki sorumluluklar ve bir akranın geri bildirimiyle karşılaştırın."
+        ]
+      },
+      {
+        "heading": "Çalışma çıktısı ve inceleme",
+        "paragraphs": [
+          "Rol denemesi sonunda üç soruyu yazılı yanıtlayın. Hangi görevde iyi bir çıktı ürettiniz? Hangi görev için daha fazla yöntem öğrenmeniz gerekiyor? Hangi sorumluluğu iş ortamında taşımak istiyorsunuz? İlan okurken yalnızca unvana bakmayın. İş tanımındaki raporlama çizgisi, günlük teslimatlar ve teknik beklentiler kurumlar arasında değişebilir. Aynı ilana başvurmadan önce portföyünüzde somut olarak hangi çıktıyı göstereceğinizi seçin."
+        ]
+      }
+    ],
+    "video_id": "lbvNkMqbTWM",
+    "sources": [
+      {
+        "title": "ISACA · CISA Exam Content Outline",
+        "url": "https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline"
+      },
+      {
+        "title": "ISACA · CISM Exam Content Outline",
+        "url": "https://www.isaca.org/credentialing/cism/cism-exam-content-outline"
+      },
+      {
+        "title": "Volkan Güler · Teknik Uzman Gibi Değil, Güvenlik Lideri Gibi Düşünebilirsen İş Çok! (Part 1)",
+        "url": "https://www.youtube.com/watch?v=lbvNkMqbTWM"
+      }
+    ]
+  }
+]

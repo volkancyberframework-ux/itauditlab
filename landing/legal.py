@@ -1,3 +1,5 @@
+import re
+
 from django.conf import settings
 from django.core import signing
 from django.http import JsonResponse, Http404
@@ -9,10 +11,19 @@ CONSENT_VERSION = '2026-10-11'
 CONSENT_AGE = 60 * 60 * 24 * 180
 
 
+def google_analytics_id():
+    value = settings.GA4_MEASUREMENT_ID
+    return value if re.fullmatch(r'G-[A-Z0-9]+', value) else ''
+
+
+def analytics_consent_version():
+    return CONSENT_VERSION + '-ga4' if google_analytics_id() else CONSENT_VERSION
+
+
 def analytics_allowed(request):
     try:
         value = signing.loads(request.COOKIES.get(CONSENT_COOKIE, ''), salt='grc-cookie-consent', max_age=CONSENT_AGE)
-        return value.get('version') == CONSENT_VERSION and value.get('analytics') is True
+        return value.get('version') == analytics_consent_version() and value.get('analytics') is True
     except (signing.BadSignature, AttributeError, TypeError):
         return False
 
@@ -22,8 +33,9 @@ def cookie_consent(request):
     choice = request.POST.get('analytics')
     if choice not in ('true', 'false'):
         return JsonResponse({'ok': False}, status=400)
-    response = JsonResponse({'ok': True, 'analytics': choice == 'true', 'version': CONSENT_VERSION})
-    response.set_cookie(CONSENT_COOKIE, signing.dumps({'version': CONSENT_VERSION, 'analytics': choice == 'true'}, salt='grc-cookie-consent'), max_age=CONSENT_AGE, secure=not settings.DEBUG, httponly=True, samesite='Lax')
+    version = analytics_consent_version()
+    response = JsonResponse({'ok': True, 'analytics': choice == 'true', 'version': version})
+    response.set_cookie(CONSENT_COOKIE, signing.dumps({'version': version, 'analytics': choice == 'true'}, salt='grc-cookie-consent'), max_age=CONSENT_AGE, secure=not settings.DEBUG, httponly=True, samesite='Lax')
     if choice == 'false':
         response.delete_cookie('grc_vid', samesite='Lax')
     return response

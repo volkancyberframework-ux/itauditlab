@@ -1,0 +1,16 @@
+{% extends 'landing/knowledge/base.html' %}
+{% block body %}
+<nav class="knowledge-grid" aria-label="Konular">
+  {% for key, label, path in groups %}<a class="knowledge-card" href="{{ path }}"{% if key == category %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+</nav>
+{% if tool %}
+<p><a class="btn" href="{% url 'landing:knowledge_tool' tool.0 %}">{{ tool.1 }}</a>
+<a href="{{ program.1 }}" data-training>{{ program.0 }}</a></p>
+{% endif %}
+{% if entries %}
+  <h2>Makaleler</h2>
+  <div class="knowledge-grid">{% for item, path in entries %}<article class="knowledge-card"><h3><a href="{{ path }}">{{ item.title }}</a></h3><p>{{ item.intro }}</p></article>{% endfor %}</div>
+{% else %}
+  <p>Makaleler editoryal incelemede. Bu sırada <a href="{% url 'landing:knowledge_tools' %}">ücretsiz araçlarla</a> pratik yapabilirsiniz.</p>
+{% endif %}
+{% endblock %}

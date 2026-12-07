@@ -1,6 +1,6 @@
 from decimal import Decimal
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from django.contrib.auth.models import AnonymousUser
 from django.test import SimpleTestCase, RequestFactory, override_settings
@@ -32,10 +32,22 @@ class CheckoutCompatibilityTests(SimpleTestCase):
         self.assertNotIn('payment_method_types', create.call_args.kwargs)
 
     def test_legacy_bootcamp_uses_dashboard_payment_methods(self):
-        product = SimpleNamespace(title='Bootcamp', description='Training', currency='try', price=Decimal('100'))
-        with patch('core.views.get_object_or_404', return_value=product), patch('core.views.BootcampInterest.objects.create'), patch('stripe.checkout.Session.create') as create:
+        product = SimpleNamespace(pk=7, title='Bootcamp', description='Training',
+                                  currency='try', price=Decimal('100'))
+        grant = Mock(pk='test-grant', product='bootcamp:7')
+        with (
+            patch('core.views.get_object_or_404', return_value=product),
+            patch('core.views.BootcampInterest.objects.create'),
+            patch('mobile_api.bootcamp_membership.prepare', return_value=grant) as prepare,
+            patch('stripe.checkout.Session.create') as create,
+        ):
             create.return_value.url = 'https://checkout.stripe.com/session'
+            create.return_value.id = 'cs_test_bootcamp'
             response = views.bootcamp_checkout(self.request(), 'bootcamp')
         self.assertEqual(response.status_code, 302)
         self.assertNotIn('payment_method_types', create.call_args.kwargs)
         self.assertEqual(create.call_args.kwargs['line_items'][0]['price_data']['unit_amount'], 10000)
+        self.assertEqual(create.call_args.kwargs['metadata']['bootcamp_checkout_id'], 'test-grant')
+        prepare.assert_called_once_with('bootcamp:7', 10000, 'try')
+        self.assertEqual(grant.checkout_session_id, 'cs_test_bootcamp')
+        grant.save.assert_called_once_with(update_fields=['checkout_session_id'])

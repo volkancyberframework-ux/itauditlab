@@ -1,0 +1,37 @@
+{% extends 'landing/knowledge/base.html' %}
+{% load static %}
+{% block body %}
+{% if tool == 'soru-bankasi' %}
+<label for="question-filter">Konu</label><select id="question-filter"><option value="">Tüm konular</option></select>
+<div id="question-bank">
+{% for q in questions %}<details data-domain="{{ q.domain }}" class="knowledge-card"><summary>{{ q.prompt }}</summary><ol>{% for option in q.options %}<li>{{ option }}</li>{% endfor %}</ol><p><strong>Yanıt {{ q.answer|add:1 }}</strong> · {{ q.explanation }}</p></details>{% endfor %}
+</div>
+{% else %}
+<form data-knowledge-tool="{{ tool }}">
+{% if questions %}
+  <p>Özgün alıştırmalar. Sonuç, çalışılacak konuları gösterir.</p>
+  {% for q in questions %}
+  <fieldset data-question data-domain="{{ q.domain }}"><legend>{{ q.prompt }}</legend>
+    {% for option in q.options %}<label><input type="radio" name="q{{ forloop.parentloop.counter }}" value="{{ forloop.counter0 }}" required> {{ option }}</label>{% endfor %}
+  </fieldset>
+  {% endfor %}
+  {{ questions|json_script:"knowledge-questions" }}
+{% elif tool == 'kariyer-yol-haritasi' %}
+  <label for="goal">Hedef rol</label><select id="goal" name="goal"><option value="audit">BT denetçisi</option><option value="risk">GRC ve risk uzmanı</option><option value="manager">Güvenlik yöneticisi</option><option value="ot">OT güvenliği uzmanı</option></select>
+  <label for="hours">Haftalık süre</label><select id="hours" name="hours"><option>2</option><option>4</option><option>6</option></select>
+  <label for="level">Deneyim</label><select id="level" name="level"><option value="start">Alana yeni giriyorum</option><option value="practice">İş deneyimim veya temel eğitimim var</option></select>
+{% else %}
+  <p>Her ifadeyi ilginize göre puanlayın. 1 düşük, 5 yüksek ilgi.</p>
+  <fieldset><legend>BT denetimi</legend><label>Bir erişim yetkisinin doğru kişiye verildiğini kanıtlarla sınamayı severim. <input type="number" name="audit" min="1" max="5" required></label><label>Tutarsızlıkları belgeleyip anlaşılır bulgulara dönüştürmeyi severim. <input type="number" name="audit" min="1" max="5" required></label></fieldset>
+  <fieldset><legend>GRC ve risk</legend><label>İş birimleriyle çalışıp risklerin sahibini ve etkisini netleştirmeyi severim. <input type="number" name="risk" min="1" max="5" required></label><label>Farklı gereksinimleri uygulanabilir kontrol hedeflerine çevirmeyi severim. <input type="number" name="risk" min="1" max="5" required></label></fieldset>
+  <fieldset><legend>Güvenlik yönetimi</legend><label>Sınırlı bütçede güvenlik yatırımlarını önceliklendirmeyi severim. <input type="number" name="manager" min="1" max="5" required></label><label>Olay sırasında teknik ve iş ekipleri arasında kararları koordine etmeyi severim. <input type="number" name="manager" min="1" max="5" required></label></fieldset>
+  <fieldset><legend>OT güvenliği</legend><label>Üretim ekipleriyle bakım ve erişim kararlarını planlamak ilgimi çeker. <input type="number" name="ot" min="1" max="5" required></label><label>Bir güvenlik değişikliğinin fiziksel süreçlere etkisini incelemek ilgimi çeker. <input type="number" name="ot" min="1" max="5" required></label></fieldset>
+{% endif %}
+<button class="btn" type="submit">Sonucu göster</button>
+</form>
+<noscript><p>Sonuçları hesaplamak için JavaScript’i etkinleştirin.</p></noscript>
+<section id="tool-result" class="knowledge-result" tabindex="-1" aria-live="polite" hidden></section>
+{% endif %}
+<p><a class="btn" href="{{ program.1 }}" data-training>{{ program.0 }}</a></p>
+<script defer src="{% static 'js/knowledge-tools.js' %}"></script>
+{% endblock %}

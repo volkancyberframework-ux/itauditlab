@@ -31,6 +31,7 @@ class PublicLanguageMiddleware:
         match = getattr(request, 'resolver_match', None)
         public = match and (
             (match.namespace == 'landing' and match.url_name != 'traffic_dashboard'
+             and not (match.url_name or '').startswith('knowledge_')
              and not (match.url_name or '').startswith('chip_'))
             or match.view_name == 'login'
         )
@@ -71,14 +72,17 @@ class PublicLanguageMiddleware:
             json.dumps(catalogs), json.dumps(prices), language,
         )
         # Appended after existing deferred scripts so their initial copy is included.
-        if match.namespace == 'landing' and match.url_name in ('home','corporate','ot_bootcamp','regulations'):
+        if match.namespace == 'landing' and match.url_name in ('home','career_compass','ot_bootcamp','regulations'):
+            seo_path = '/' if match.url_name == 'career_compass' else request.path
             content = re.sub(r'<link\b[^>]*rel=[\"\'](?:canonical|alternate)[\"\'][^>]*>', '', content, flags=re.I)
-            seo = str(format_html('<link rel="canonical" href="{}">', locale_url(request.path,language,country)))
+            seo = str(format_html('<link rel="canonical" href="{}">', locale_url(seo_path,language,country)))
             for alternate, countries in LANGUAGE_COUNTRIES.items():
                 for code in countries:
-                    tag = ('en-150' if code == 'EU' else alternate if alternate == 'zh-CN' else alternate+'-'+code)
-                    seo += str(format_html('<link rel="alternate" hreflang="{}" href="{}">', tag,locale_url(request.path,alternate,code)))
-            seo += str(format_html('<link rel="alternate" hreflang="x-default" href="{}">', locale_url(request.path,'tr','TR')))
+                    if code == 'EU':
+                        continue
+                    tag = alternate if alternate == 'zh-CN' else alternate+'-'+code
+                    seo += str(format_html('<link rel="alternate" hreflang="{}" href="{}">', tag,locale_url(seo_path,alternate,code)))
+            seo += str(format_html('<link rel="alternate" hreflang="x-default" href="{}">', locale_url(seo_path,'tr','TR')))
             if match.url_name == 'regulations':
                 localized={'title':COUNTRY_NAMES[country]+' · '+UI[language][0]+' | GRC Ustası', 'description':UI[language][1]+' '+COUNTRY_NAMES[country]}
             else:
@@ -94,7 +98,7 @@ class PublicLanguageMiddleware:
                 content=re.sub(r'<meta\b[^>]*'+attribute+'="'+key+r'"[^>]*>', '',content,flags=re.I)
                 seo+=str(format_html('<meta {}="{}" content="{}">',attribute,key,value))
             content=re.sub(r'<meta property="og:(?:locale|url)"[^>]*>','',content)
-            seo+=str(format_html('<meta property="og:url" content="{}"><meta property="og:locale" content="{}">',locale_url(request.path,language,country),language.replace('-','_')+'_'+country if '-' not in language else language.replace('-','_')))
+            seo+=str(format_html('<meta property="og:url" content="{}"><meta property="og:locale" content="{}">',locale_url(seo_path,language,country),language.replace('-','_')+'_'+country if '-' not in language else language.replace('-','_')))
             assets = seo + str(assets)
         content = content.replace('</head>', str(assets) + '</head>', 1)
         panel = render_to_string('landing/_language_switcher.html', request=request)

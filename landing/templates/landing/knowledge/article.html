@@ -1,0 +1,16 @@
+{% extends 'landing/knowledge/base.html' %}
+{% block body %}
+<article class="knowledge-prose">
+  <p><a href="{% url 'landing:knowledge_category' item.category %}">{{ category_label }}</a> · {{ item.author }} · {{ item.expertise }}</p>
+  {% for section in item.sections %}<section><h2>{{ section.heading }}</h2>{% for paragraph in section.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}</section>{% endfor %}
+  <figure><figcaption>Uygulama adımları</figcaption><ol class="knowledge-steps">{% for step in item.diagram %}<li>{{ step }}</li>{% endfor %}</ol></figure>
+  {% if item.video_id %}
+  <h2>İlgili video</h2>
+  <div data-video="{{ item.video_id }}"><a href="https://www.youtube.com/watch?v={{ item.video_id }}">YouTube’da izle</a> <button type="button" data-embed>Burada yükle</button></div>
+  {% load static %}<script defer src="{% static 'js/knowledge-video.js' %}"></script>
+  {% endif %}
+  {% if related %}<h2>İlgili makaleler</h2><ul>{% for title, url in related %}<li><a href="{{ url }}">{{ title }}</a></li>{% endfor %}</ul>{% endif %}
+  <h2>Kaynaklar</h2><ul>{% for source in item.sources %}{% if source.url %}<li><a href="{{ source.url }}">{{ source.title }}</a></li>{% else %}<li>{{ source.title }}</li>{% endif %}{% endfor %}</ul>
+  <a class="btn" href="{{ program.1 }}" data-training="{{ item.program }}">{{ program.0 }}</a>
+</article>
+{% endblock %}

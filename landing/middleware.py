@@ -7,7 +7,7 @@ from django.db.models import F
 from django.utils import timezone
 from django.utils.crypto import salted_hmac
 
-from .legal import analytics_allowed
+from .legal import analytics_allowed, analytics_consent_version, google_analytics_id
 from .models import DailyTrafficMetric, LandingVisit
 
 
@@ -127,7 +127,24 @@ class LandingLegalMiddleware:
             from django.utils.cache import patch_cache_control, patch_vary_headers
             content = response.content.decode(response.charset)
             if '</body>' in content:
-                panel = render_to_string('landing/_cookie_consent.html', request=request)
+                measurement_id = google_analytics_id()
+                panel = render_to_string('landing/_cookie_consent.html', {
+                    'consent_version': analytics_consent_version(),
+                    'google_analytics_enabled': bool(measurement_id),
+                }, request=request)
+                route = match.url_name or ''
+                tracked = route in {'home', 'career_compass', 'ot_bootcamp', 'regulations'} or route.startswith('knowledge_')
+                if tracked and measurement_id:
+                    panel += render_to_string('landing/knowledge/analytics.html', {
+                        'measurement_id': measurement_id,
+                        'analytics_allowed': analytics_allowed(request),
+                    })
+                if route == 'home' and settings.GOOGLE_SITE_VERIFICATION:
+                    from django.utils.html import format_html
+                    content = content.replace('</head>', format_html(
+                        '<meta name="google-site-verification" content="{}"></head>',
+                        settings.GOOGLE_SITE_VERIFICATION,
+                    ), 1)
                 if 'data-legal-links' not in content:
                     panel = render_to_string('landing/_legal_links.html', request=request) + panel
                 content = content.replace('</head>', '<script src="' + static('js/legal-theme.js') + '"></script></head>')

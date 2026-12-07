@@ -1,0 +1,274 @@
+[
+  {
+    "tools": [
+      "cisa-testi",
+      "denetci-degerlendirmesi"
+    ],
+    "domain": "Denetim süreci",
+    "prompt": "Yöneticinin ekran görüntüsü, üç aylık erişim gözden geçirmesinin tamamlandığını gösteriyor. Önce hangi ek kanıtı istersiniz?",
+    "options": [
+      "Kapsam, tarih ve kapatılan istisnaları içeren inceleme kaydı",
+      "Güncel organizasyon şeması",
+      "Geçen yılın yazılı prosedürü"
+    ],
+    "answer": 0,
+    "explanation": "İnceleme kaydı işlemin hangi kullanıcıları kapsadığını ve istisnalara ne yapıldığını gösterir."
+  },
+  {
+    "tools": [
+      "cisa-testi"
+    ],
+    "domain": "BT yönetişimi",
+    "prompt": "Kurumsal uygulama kesintisi için risk kabul kararı kimde olmalıdır?",
+    "options": [
+      "Dış denetçide",
+      "Yetkilendirilmiş iş riski sahibinde",
+      "Uygulama tedarikçisinin destek ekibinde"
+    ],
+    "answer": 1,
+    "explanation": "Risk sahibi iş etkisi üzerinden karar verir ve kurumun yetki sınırlarına uyar."
+  },
+  {
+    "tools": [
+      "cisa-testi",
+      "denetci-degerlendirmesi"
+    ],
+    "domain": "Edinim ve değişiklik",
+    "prompt": "Üretime geçen bir sürüm, onaylı test sürümüyle aynı mı? Hangi kanıt en doğrudan yanıt verir?",
+    "options": [
+      "Toplantı daveti",
+      "Geliştiricinin sözlü beyanı",
+      "Onaylı derleme kimliğiyle eşleşen dağıtım kaydı"
+    ],
+    "answer": 2,
+    "explanation": "Derleme kimliği, test edilen paket ile devreye alınan paketi bağlar."
+  },
+  {
+    "tools": [
+      "cisa-testi",
+      "denetci-degerlendirmesi"
+    ],
+    "domain": "Operasyon ve dayanıklılık",
+    "prompt": "Gece yedeklemeleri başarılı görünüyor. Uygulamanın kritik işlevlerine geri dönülebildiğini en iyi hangi çalışma gösterir?",
+    "options": [
+      "Kontrollü geri yükleme ve iş birimi doğrulaması",
+      "Yedek boyutlarının karşılaştırılması",
+      "Daha sık yedek alınması"
+    ],
+    "answer": 0,
+    "explanation": "İşlev doğrulaması ve ölçülen geri dönüş süresi kurtarma kabiliyetine doğrudan kanıt sağlar."
+  },
+  {
+    "tools": [
+      "cisa-testi"
+    ],
+    "domain": "Bilgi varlıklarının korunması",
+    "prompt": "Yüklenici yalnızca kendi bakım işi süresince ayrıcalıklı erişime ihtiyaç duyuyor. Hangi kontrol en uygun?",
+    "options": [
+      "Kalıcı ortak hesap",
+      "Süreli kişisel yetki ve oturum kaydı",
+      "Yıllık parola değişikliği"
+    ],
+    "answer": 1,
+    "explanation": "Kimliğe bağlı ve zaman sınırlı yetki, erişim kapsamını küçültür ve izlenebilirlik sağlar."
+  },
+  {
+    "tools": [
+      "cisa-testi",
+      "denetci-degerlendirmesi"
+    ],
+    "domain": "Denetim süreci",
+    "prompt": "Örneklem listesine aktarılan değişiklik kaydı sayısı kaynak sistemden düşük. Sonuç yazmadan önce ne yapılmalı?",
+    "options": [
+      "Örneklem sayısını büyütmek",
+      "Eksik satırları varsayarak sonuç yazmak",
+      "Dışa aktarma kapsamını kaynakla mutabık kılmak"
+    ],
+    "answer": 2,
+    "explanation": "Eksik evrenden seçilen daha büyük örneklem kapsam sorununu çözmez."
+  },
+  {
+    "tools": [
+      "cism-testi"
+    ],
+    "domain": "Güvenlik yönetişimi",
+    "prompt": "Yönetim kurulu güvenlik yatırımını onaylarken en çok hangi bilgiye ihtiyaç duyar?",
+    "options": [
+      "İş hedefi, iş riski ve beklenen risk azaltımı",
+      "Teknik araçların tüm özellikleri",
+      "Olay günlüklerinin ham çıktısı"
+    ],
+    "answer": 0,
+    "explanation": "Yönetişim kararı kaynak tahsisini iş hedefleri ve riskle ilişkilendirir."
+  },
+  {
+    "tools": [
+      "cism-testi"
+    ],
+    "domain": "Bilgi güvenliği riski",
+    "prompt": "Bir istisnanın bitiş tarihi yok ve kontrol hâlâ uygulanamıyor. Güvenlik yöneticisi öncelikle neyi netleştirmeli?",
+    "options": [
+      "Yeni kontrol ürününün markasını",
+      "Yetkili risk sahibini, geçici önlemi ve yeniden değerlendirme tarihini",
+      "Denetim raporunun renklerini"
+    ],
+    "answer": 1,
+    "explanation": "Süre ve sorumluluk, geçici istisnanın düzenli olarak yeniden ele alınmasını sağlar."
+  },
+  {
+    "tools": [
+      "cism-testi"
+    ],
+    "domain": "Güvenlik programı",
+    "prompt": "Kimlik programı için hangi metrik yönetim kararına daha iyi bağlanır?",
+    "options": [
+      "Ekip toplantısı sayısı",
+      "Satın alınan lisans sayısı",
+      "Sahibi doğrulanmış kritik ayrıcalıklı hesapların oranı"
+    ],
+    "answer": 2,
+    "explanation": "Oran, kontrol kapsamındaki açığı ve programın ele alacağı önceliği görünür kılar."
+  },
+  {
+    "tools": [
+      "cism-testi"
+    ],
+    "domain": "Olay yönetimi",
+    "prompt": "Ödeme hizmeti kesiliyor ve olay kapsamı belirsiz. İlk yönetim adımı nedir?",
+    "options": [
+      "Olay planını etkinleştirip koordinasyonu, öncelikleri ve iletişim sorumlularını belirlemek",
+      "Kesin kök neden bulunana kadar eskalasyonu bekletmek",
+      "Tüm sistemleri aynı anda kapatmak"
+    ],
+    "answer": 0,
+    "explanation": "Olay planı, belirsizlik varken bile karar ve iletişim sorumluluğunu belirler."
+  },
+  {
+    "tools": [
+      "cism-testi"
+    ],
+    "domain": "Olay yönetimi",
+    "prompt": "Olay sonrası değerlendirmeden hangi çıktı izlenebilir iyileştirme sağlar?",
+    "options": [
+      "Katılımcı listesi",
+      "Sahibi, tarihi ve doğrulama ölçütü olan aksiyonlar",
+      "Anonim bir başarı notu"
+    ],
+    "answer": 1,
+    "explanation": "Bir iyileştirmenin tamamlandığı ve işe yaradığı belirlenen ölçütle doğrulanabilir."
+  },
+  {
+    "tools": [
+      "cism-testi"
+    ],
+    "domain": "Bilgi güvenliği riski",
+    "prompt": "Bir tedarikçi kontrol raporu kritik alt hizmeti kapsamıyor. Uygun karar nedir?",
+    "options": [
+      "Rapor var diye riski kapatmak",
+      "Tedarikçiye tam puan vermek",
+      "Kapsam boşluğu için ek kanıt ve işleme kararı istemek"
+    ],
+    "answer": 2,
+    "explanation": "Güvence belgelerinin sınırları, kalan risk değerlendirmesinin bir parçasıdır."
+  },
+  {
+    "tools": [
+      "denetci-degerlendirmesi"
+    ],
+    "domain": "Bulgu yazımı",
+    "prompt": "Hangisi doğrulanabilir bulgu ifadesidir?",
+    "options": [
+      "İncelenen 12 erişimin ikisinde politika uyarınca gerekli kapatma kaydı bulunamadı.",
+      "Kimlik yönetimi kötü.",
+      "Her kullanıcı hesabı riskli."
+    ],
+    "answer": 0,
+    "explanation": "İfade kriteri, örneği ve gözlemi açıkça sınırlar."
+  },
+  {
+    "tools": [
+      "denetci-degerlendirmesi"
+    ],
+    "domain": "İyileştirme takibi",
+    "prompt": "Bulgunun sahibi otomatik kapatma kuralının uygulandığını belirtti. Kapatmadan önce ne yapılmalı?",
+    "options": [
+      "Beyanı arşivleyip kapatmak",
+      "Yeni kuralın çalışma kayıtlarını ve istisnalarını yeniden incelemek",
+      "Orijinal bulguya yeni tarih vermek"
+    ],
+    "answer": 1,
+    "explanation": "Kapanış, düzeltmenin gerçek koşullarda işlediğine dair kanıt gerektirir."
+  },
+  {
+    "tools": [],
+    "domain": "ISO 27001",
+    "prompt": "Bir kontrol değerlendirme dışında bırakılıyorsa hangi kayıt kararın dayanağını görünür kılar?",
+    "options": [
+      "Ders katılım listesi",
+      "Aylık toplantı gündemi",
+      "Gerekçesi ve risk işleme ilişkisiyle Uygulanabilirlik Bildirgesi"
+    ],
+    "answer": 2,
+    "explanation": "Uygulanabilirlik Bildirgesi gerekli kontrolleri ve ilgili dahil etme veya dışlama gerekçelerini izlenebilir kılar."
+  },
+  {
+    "tools": [],
+    "domain": "OT güvenliği",
+    "prompt": "Tesiste devredeki eski bir istasyon için planlı güncelleme henüz yapılamıyor. Geçici risk işleme için en uygun başlangıç nedir?",
+    "options": [
+      "Operasyonla birlikte bağımlılık ve güvenli bakım penceresini değerlendirip erişimi sınırlandırmak",
+      "Onaysız güncellemek",
+      "Üretim ekibine sormadan cihazı sökmek"
+    ],
+    "answer": 0,
+    "explanation": "Operasyon, bakım ve güvenlik ekipleri güvenli çalışma şartlarını ve geçici kontrolleri birlikte belirler."
+  },
+  {
+    "tools": [],
+    "domain": "Görevler ayrılığı",
+    "prompt": "Küçük ekipte ödeme talebini başlatan ve onaylayan roller ayrıştırılamıyor. Hangi telafi edici kontrol daha anlamlı?",
+    "options": [
+      "Onay alanını kaldırmak",
+      "Bağımsız kişinin ödeme kayıtlarını düzenli incelemesi ve istisnaları izlemesi",
+      "Çalışana ikinci bir kullanıcı adı vermek"
+    ],
+    "answer": 1,
+    "explanation": "Bağımsız inceleme aynı kişinin tek başına hareket etmesinden doğan riski azaltır."
+  },
+  {
+    "tools": [],
+    "domain": "Risk yönetimi",
+    "prompt": "Kalan risk nedir?",
+    "options": [
+      "Yalnızca geçmişte oluşmuş zarar",
+      "Varlığın satın alma bedeli",
+      "Uygulanan risk işleme önlemlerinden sonra devam eden risk"
+    ],
+    "answer": 2,
+    "explanation": "Kalan risk, yetkili risk sahibinin kararına girdi sağlar."
+  },
+  {
+    "tools": [],
+    "domain": "OT güvenliği",
+    "prompt": "Üretimde bir güvenlik değişikliğini devreye alırken kritik hazırlık hangisi?",
+    "options": [
+      "Operasyon onayı, güvenli durum ve geri alma ölçütü",
+      "Hızlı dağıtım için belgelemenin ertelenmesi",
+      "Sadece daha uzun parola"
+    ],
+    "answer": 0,
+    "explanation": "Fiziksel süreç ve çalışan güvenliği, teknik değişiklik planıyla birlikte ele alınır."
+  },
+  {
+    "tools": [],
+    "domain": "Kariyer",
+    "prompt": "Bir denetim portföyünde en iyi örnek hangisidir?",
+    "options": [
+      "Eski işverenin ham kayıtları",
+      "Kurgu veriyle kriter, test adımları, kanıt ve sınırlılıkları gösteren dosya",
+      "Sadece sertifika logolarının listesi"
+    ],
+    "answer": 1,
+    "explanation": "Kurgu veriyle hazırlanmış çalışma yöntemi gösterirken gizli bilgileri korur."
+  }
+]

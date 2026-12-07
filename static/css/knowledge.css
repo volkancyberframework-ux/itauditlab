@@ -1,0 +1,19 @@
+.knowledge-nav,.knowledge-footer{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding-block:1rem}
+.knowledge-nav nav{display:flex;flex-wrap:wrap;gap:1rem}
+.knowledge{padding-block:clamp(2rem,7vw,5rem);min-height:70vh}
+.knowledge h1{font-size:clamp(2rem,6vw,4rem);line-height:1.12;margin:0 0 1rem}
+.knowledge h2{font-size:clamp(1.25rem,3vw,1.8rem);margin-block:1.5rem .7rem}
+.knowledge-intro,.knowledge-prose,.knowledge form{max-width:74ch}
+.knowledge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;margin-block:1.5rem}
+.knowledge-card,.knowledge fieldset,.knowledge-result,.knowledge-steps li{border:1px solid var(--line, currentColor);border-radius:.85rem;padding:1rem;overflow-wrap:anywhere}
+.knowledge-card h2,.knowledge-card h3{margin-top:0}
+.knowledge a:not(.btn):hover,.knowledge a[aria-current]{text-decoration:underline}
+.knowledge p,.knowledge li{line-height:1.65}
+.knowledge fieldset{margin-block:1rem;min-width:0}
+.knowledge label{display:block;padding:.3rem 0}
+.knowledge select,.knowledge button:not(.btn){padding:.5rem}
+.knowledge-result{margin-block:1rem;scroll-margin-top:1rem}
+.knowledge-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.7rem;list-style-position:inside;padding:0}
+.knowledge iframe{width:100%;height:auto;aspect-ratio:16/9;border:0}
+.knowledge-card,.knowledge-result,.knowledge-steps li{background:var(--panel,transparent)}
+@media(min-width:900px){.knowledge-tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

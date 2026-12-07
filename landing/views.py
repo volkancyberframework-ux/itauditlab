@@ -55,6 +55,11 @@ def home(request):
     language, _ = preference(request)
     request.program_prices_at = timezone.now()
     return render(request, 'landing/index.html', {
+        'website_schema': {
+            '@context': 'https://schema.org', '@type': 'WebSite', 'name': 'GRC Ustası',
+            'url': django_settings.PUBLIC_BASE_URL.rstrip('/') + '/',
+            'publisher': {'@type': 'Organization', 'name': 'GRC Ustası'},
+        },
         'pricing_language': language,
         'price_updated': request.GET.get('fiyat_guncellendi') == '1',
         'site': site, 'payment_url': payment_url, 'jobs': JobMarketCount.objects.all(),

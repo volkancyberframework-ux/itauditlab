@@ -17,4 +17,7 @@ def preference(request):
     return language, country if country in allowed else allowed[0]
 
 def locale_url(path, language, country):
-    return 'https://www.grcustasi.com' + path + '?' + urlencode({'lang':language,'country':country})
+    origin = 'https://www.grcustasi.com' + path
+    if (language, country) == ('tr', 'TR'):
+        return origin
+    return origin + '?' + urlencode({'lang': language, 'country': country})

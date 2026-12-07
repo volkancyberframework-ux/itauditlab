@@ -4,7 +4,9 @@ from django.template.loader import render_to_string
 from django.views.decorators.http import require_GET
 from django.views.decorators.cache import never_cache
 from django.utils.html import escape
+from django.urls import reverse
 from . import legal_registry
+from .knowledge.views import canonical, sitemap_paths
 from .jurisdictions import LANGUAGE_COUNTRIES, locale_url
 
 @require_GET
@@ -21,7 +23,9 @@ def page(request):
 
 @require_GET
 def sitemap(request):
-    urls=[]
+    public_routes = ('bootcamps', 'for_individuals', 'landing:travel_bootcamp')
+    paths = [*(reverse(name) for name in public_routes), *sitemap_paths()]
+    urls = [f'<url><loc>{escape(canonical(path))}</loc></url>' for path in paths]
     for path in ('/','/ot-guvenligi-bootcamp/','/mevzuat/'):
         for language,countries in LANGUAGE_COUNTRIES.items():
             for country in countries:

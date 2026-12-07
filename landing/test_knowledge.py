@@ -1,0 +1,67 @@
+from io import StringIO
+from unittest.mock import patch
+from xml.etree import ElementTree
+
+from django.core.management import call_command
+from django.test import TestCase, override_settings
+from django.urls import reverse
+from django.utils import timezone
+
+from landing.knowledge.views import CATEGORIES, TOOLS, article_path, load
+from mobile_api.models import BootcampMobileGrant
+
+
+class KnowledgeTests(TestCase):
+    def test_drafts_never_appear_in_public_pages_or_sitemap(self):
+        drafts = load('articles')
+        self.assertEqual(len(drafts), 20)
+        self.assertEqual(len({item['slug'] for item in drafts}), 20)
+        tree = ElementTree.fromstring(self.client.get('/sitemap.xml').content)
+        paths = {entry.text for entry in tree.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
+        self.assertIn('https://www.grcustasi.com/', paths)
+        for category in CATEGORIES:
+            response = self.client.get(reverse('landing:knowledge_category', args=[category]))
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response['X-Robots-Tag'], 'noindex')
+        for draft in drafts:
+            url = article_path(draft)
+            self.assertEqual(self.client.get(url).status_code, 404)
+            self.assertNotIn('https://www.grcustasi.com' + url, paths)
+
+    def test_approved_article_has_rendered_content_canonical_and_schema(self):
+        article = load('articles')[0]
+        url = article_path(article)
+        with patch('landing.knowledge.views.articles', return_value=[article]):
+            response = self.client.get(url, {'utm_source': 'newsletter'})
+            self.assertContains(response, article['sections'][0]['paragraphs'][0])
+            self.assertContains(response, f'rel="canonical" href="https://www.grcustasi.com{url}"', count=1)
+            self.assertContains(response, '"@type": "Article"')
+            self.assertContains(self.client.get('/sitemap.xml'), url)
+
+    @override_settings(GA4_MEASUREMENT_ID='G-TEST000', GOOGLE_SITE_VERIFICATION='test-token')
+    def test_tools_and_measurement_require_real_consent(self):
+        for slug, (title, _) in TOOLS.items():
+            response = self.client.get(reverse('landing:knowledge_tool', args=[slug]))
+            self.assertContains(response, title)
+            self.assertContains(response, 'data-analytics-consent="false"')
+            self.assertNotContains(response, 'googletagmanager.com')
+        self.client.post(reverse('landing:cookie_consent'), {'analytics': 'true'})
+        response = self.client.get('/')
+        self.assertContains(response, 'data-analytics-consent="true"')
+        self.assertContains(response, 'name="google-site-verification" content="test-token"')
+        self.client.post(reverse('landing:cookie_consent'), {'analytics': 'false'})
+        self.assertContains(self.client.get('/'), 'data-analytics-consent="false"')
+
+    def test_sales_report_includes_only_verified_live_records(self):
+        stamp = timezone.now()
+        day = timezone.localdate(stamp).isoformat()
+        for suffix, fulfilled in [('live_paid', stamp), ('test_paid', stamp), ('live_pending', None)]:
+            BootcampMobileGrant.objects.create(
+                product='cisa', amount_minor=100, currency='try', fulfilled_at=fulfilled,
+                payment_intent_id='pi_' + suffix if fulfilled else None,
+                checkout_session_id='cs_' + suffix,
+            )
+        output = StringIO()
+        call_command('grc_verified_sales', '--start', day, '--end', day, stdout=output)
+        self.assertIn(f'{day},cisa,1', output.getvalue())
+        self.assertNotIn('cs_', output.getvalue())
