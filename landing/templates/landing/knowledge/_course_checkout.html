@@ -5,7 +5,6 @@
         <input type="hidden" name="product" value="{{ product.key }}">
         <input type="hidden" name="language" value="tr">
         <input type="hidden" name="displayed_amount" value="{{ product.current_amount }}">
-        <p class="privacy-notice">Verilerinizin işlenmesi hakkında <a href="{% url 'landing:legal' 'kvkk' %}">KVKK Aydınlatma Metni</a> ve <a href="{% url 'landing:legal' 'gizlilik' %}">Gizlilik Politikası</a>.</p>
         {% include 'landing/_payment_readiness.html' %}
         <button class="btn payment-action" type="submit">{{ product.cta|default:"Stripe ile Peşin Öde" }} <span aria-hidden="true">→</span></button>
       </form>

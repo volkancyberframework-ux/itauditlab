@@ -65,7 +65,6 @@
           <input type="hidden" name="product" value="ot_security">
           <input type="hidden" name="language" value="{{ pricing_language }}">
           <input type="hidden" name="displayed_amount" value="{{ product.current_amount }}">
-          <p class="privacy-notice">Bu formdaki verilerin işlenmesi hakkında <a href="{% url 'landing:legal' 'kvkk' %}">KVKK Aydınlatma Metni</a> ve <a href="{% url 'landing:legal' 'gizlilik' %}">Gizlilik Politikası</a>.</p>
           {% include "landing/_payment_readiness.html" %}
           <button class="btn payment-action" type="submit">OT Güvenliği Bootcamp'e Katıl</button>
         </form>
