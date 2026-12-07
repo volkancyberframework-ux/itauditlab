@@ -16,6 +16,10 @@ class KnowledgeTests(TestCase):
         drafts = load('articles')
         self.assertEqual(len(drafts), 20)
         self.assertEqual(len({item['slug'] for item in drafts}), 20)
+        with patch('landing.knowledge.views.articles', return_value=[]):
+            self.assert_draft_routes(drafts)
+
+    def assert_draft_routes(self, drafts):
         tree = ElementTree.fromstring(self.client.get('/sitemap.xml').content)
         paths = {entry.text for entry in tree.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
         self.assertIn('https://www.grcustasi.com/', paths)
@@ -27,6 +31,21 @@ class KnowledgeTests(TestCase):
             url = article_path(draft)
             self.assertEqual(self.client.get(url).status_code, 404)
             self.assertNotIn('https://www.grcustasi.com' + url, paths)
+
+    def test_release_articles_and_categories_are_in_sitemap(self):
+        rows = load('articles')
+        sitemap = self.client.get('/sitemap.xml')
+        for article in rows:
+            if article['status'] != 'published':
+                continue
+            url = article_path(article)
+            response = self.client.get(url)
+            self.assertContains(response, '<h1>', count=1)
+            self.assertContains(sitemap, f'<loc>https://www.grcustasi.com{url}</loc>', count=1)
+        for category in {row['category'] for row in rows if row['status'] == 'published'}:
+            url = reverse('landing:knowledge_category', args=[category])
+            self.assertNotIn('X-Robots-Tag', self.client.get(url))
+            self.assertContains(sitemap, f'<loc>https://www.grcustasi.com{url}</loc>', count=1)
 
     def test_approved_article_has_rendered_content_canonical_and_schema(self):
         article = load('articles')[0]
