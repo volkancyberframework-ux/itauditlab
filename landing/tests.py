@@ -92,6 +92,8 @@ class LandingTests(TestCase):
         self.assertContains(response, 'id="cisa-bootcamp"')
         self.assertContains(response, 'id="cism-bootcamp"')
         self.assertContains(response, 'Kariyer Yolunu Seç')
+        self.assertContains(response, '<a href="#grc-yogun-egitim">GRC Bootcamp</a>')
+        self.assertContains(response, 'GRC Bootcamp’e Katıl')
         self.assertContains(response, 'name="product" value="cisa"')
         self.assertContains(response, 'name="product" value="cism"')
         self.assertContains(response, 'Gerçeğe Uygun Denetim Vakaları')

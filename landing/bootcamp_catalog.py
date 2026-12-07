@@ -62,6 +62,7 @@ BOOTCAMPS_BY_KEY[OT_BOOTCAMP["key"]] = OT_BOOTCAMP
 GRC_PROGRAM = {
     "key": "grc_ustasi_80_saat", "title": "80 Saatlik GRC Ustası Yoğun Eğitim Programı",
     "description": "6 ay eğitim ve uygulama, 6 ay kariyer desteği, ömür boyu içerik erişimi.",
+    "cta": "GRC Bootcamp’e Katıl",
     "case_disclaimer": CASE_DISCLAIMER,
     "price": PROGRAM_CASH_PRICE, "price_display": "₺69.999",
 }
