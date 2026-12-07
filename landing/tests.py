@@ -4,7 +4,6 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
 from django.urls import resolve, reverse
 from django.utils import timezone
-from .bootcamp_catalog import CAMPAIGN_END
 from .models import (
     AssessmentSession, Certificate, CorporateInquiry, DailyTrafficMetric, DailyTrafficReport,
     LandingVisit, Lead, NewsletterSubscriber, PartnerApplication,
@@ -48,9 +47,9 @@ class LandingTests(TestCase):
         self.assertNotContains(response, 'Haritada gösterilen Türkiye deneyimi')
         self.assertNotContains(response, 'CREDENDO VE KBC BELÇİKA DÖNEMİYLE PARALEL İLERLEYEN DENEYİMLER')
         self.assertContains(response, 'FREELANCE ÇALIŞMALARIM')
-        self.assertContains(response, '₺89.999', count=3)
+        self.assertContains(response, '₺69.999', count=3)
         self.assertNotContains(response, '59.999')
-        self.assertNotContains(response, 'Taksit')
+        self.assertContains(response, 'Taksit için e-posta atınız', count=3)
         self.assertNotContains(response, '3 × 25.000 TL')
         self.assertNotContains(response, 'toplam 75.000 TL')
         self.assertContains(response, 'Tek seferlik 249 USD değerinde Skool topluluğu')
@@ -84,7 +83,7 @@ class LandingTests(TestCase):
         self.assertContains(response, 'type="checkbox" required', count=12)
         self.assertContains(response, 'data-program-checkout="ot_security"')
         self.assertContains(response, 'class="hero-social-link"', count=2)
-        self.assertContains(response, 'Skool topluluğumuzu keşfet ↗', count=1)
+        self.assertContains(response, 'Skool topluluğunu keşfet</span>', count=1)
         self.assertNotContains(response, '8 Aralık 2026 gün sonuna kadar kampanya fiyatı')
         self.assertNotContains(response, 'Tek başlarına ulusal kanun değildir')
         self.assertNotContains(response, 'destek@grcustasi.co')
@@ -104,8 +103,7 @@ class LandingTests(TestCase):
         self.assertContains(response, f'href="{reverse("login")}">Giriş →</a>')
 
     @override_settings(STRIPE_SECRET_KEY='sk_test_placeholder')
-    @patch('landing.bootcamp_catalog.timezone.now', return_value=CAMPAIGN_END)
-    def test_checkout_creates_grc_ustasi_stripe_session(self, _now):
+    def test_checkout_creates_grc_ustasi_stripe_session(self):
         from unittest.mock import patch
         with patch('stripe.checkout.Session.create') as create_session:
             create_session.return_value.id = 'cs_catalog_test'
@@ -116,12 +114,11 @@ class LandingTests(TestCase):
         payload = create_session.call_args.kwargs
         self.assertNotIn('payment_method_types', payload)
         self.assertEqual(payload['mode'], 'payment')
-        self.assertEqual(payload['line_items'][0]['price_data']['unit_amount'], 8_999_900)
+        self.assertEqual(payload['line_items'][0]['price_data']['unit_amount'], 6_999_900)
         self.assertEqual(payload['line_items'][0]['price_data']['currency'], 'try')
 
     @override_settings(STRIPE_SECRET_KEY='sk_test_placeholder')
-    @patch('landing.bootcamp_catalog.timezone.now', return_value=CAMPAIGN_END)
-    def test_cisa_checkout_uses_catalog_product(self, _now):
+    def test_cisa_checkout_uses_catalog_product(self):
         with patch('stripe.checkout.Session.create') as create_session:
             create_session.return_value.id = 'cs_catalog_test'
             create_session.return_value.url = 'https://checkout.stripe.com/cisa-session'
@@ -131,7 +128,7 @@ class LandingTests(TestCase):
         self.assertNotIn('payment_method_types', payload)
         self.assertEqual(payload['metadata']['product'], 'cisa')
         self.assertEqual(payload['line_items'][0]['price_data']['product_data']['name'], 'CISA Bootcamp')
-        self.assertEqual(payload['line_items'][0]['price_data']['unit_amount'], 8_999_900)
+        self.assertEqual(payload['line_items'][0]['price_data']['unit_amount'], 6_999_900)
 
     @override_settings(STRIPE_SECRET_KEY='sk_test_placeholder')
     def test_retired_student_package_cannot_start_checkout(self):

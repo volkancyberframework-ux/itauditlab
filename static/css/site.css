@@ -576,6 +576,34 @@ html:not([lang="tr"]) .program-previous-price { display: none; }
 .skool-wordmark span:nth-child(2) { color: #ec554a; }
 .skool-wordmark span:nth-child(3) { color: #d99a0c; }
 .skool-wordmark span:nth-child(4) { color: #37a458; }
-.career-community{display:block;text-align:center;margin-top:12px;text-decoration:underline}
+.career-community {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto 0;
+  padding: 9px 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: .88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.career-community:hover, .career-community:focus-visible { border-color: var(--blue); }
+.career-community:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.program-installments { display: grid; gap: 4px; margin: 8px 0 12px; font-size: .88rem; }
+.program-installments a { color: var(--blue); text-underline-offset: 3px; }
+@media (max-width: 720px) {
+  .hero .actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .hero-flow-links { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .hero .actions .btn { width: 100%; justify-content: center; }
+  .hero-social-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .hero-social-link { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+}
 .bootcamp-purchase{grid-template-columns:1fr;align-items:stretch}
 .bootcamp-purchase .payment-readiness{margin-bottom:12px}

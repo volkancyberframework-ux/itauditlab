@@ -1,13 +1,7 @@
 """Single source of truth for bootcamp content and Stripe product metadata."""
 
-from datetime import datetime
-from zoneinfo import ZoneInfo
-
-from django.utils import timezone
-
-
-CAMPAIGN_END = datetime(2026, 12, 9, tzinfo=ZoneInfo("Europe/Istanbul"))
-CAMPAIGN_PRICE = 47_500
+PROGRAM_CASH_PRICE = 69_999
+PROGRAM_INSTALLMENT_TOTAL = 89_999
 CASE_DISCLAIMER = "Tüm vaka ve kurum adları eğitim amacıyla kurgulanmıştır. Gerçek kurumlarla herhangi bir bağlantısı veya ilgisi yoktur."
 
 
@@ -27,8 +21,8 @@ BOOTCAMPS = (
         "case_disclaimer": CASE_DISCLAIMER,
         "duration": "12 Aylık Yolculuk",
         "duration_detail": "6 Ay Eğitim + 6 Ay İş Bulma Desteği",
-        "price": 89_999,
-        "price_display": "₺89.999",
+        "price": PROGRAM_CASH_PRICE,
+        "price_display": "₺69.999",
         "price_note": "Tek seferlik program ücreti",
         "cta": "CISA Bootcamp’e Katıl",
     },
@@ -46,8 +40,8 @@ BOOTCAMPS = (
         "features": ("40+ Saat Bootcamp", "5.000+ Soruluk Soru Bankası", "Yönetim ve GRC Vakaları", "Quizler ve Deneme Sınavları", "Canlı Sınıflar", "Birebir Görüşmeler", "6 Ay Eğitim", "+6 Ay İş Bulma ve Kariyer Desteği"),
         "duration": "12 Aylık Yolculuk",
         "duration_detail": "6 Ay Eğitim + 6 Ay İş Bulma Desteği",
-        "price": 89_999,
-        "price_display": "₺89.999",
+        "price": PROGRAM_CASH_PRICE,
+        "price_display": "₺69.999",
         "price_note": "Tek seferlik program ücreti",
         "cta": "CISM Bootcamp’e Katıl",
     },
@@ -69,7 +63,7 @@ GRC_PROGRAM = {
     "key": "grc_ustasi_80_saat", "title": "80 Saatlik GRC Ustası Yoğun Eğitim Programı",
     "description": "6 ay eğitim ve uygulama, 6 ay kariyer desteği, ömür boyu içerik erişimi.",
     "case_disclaimer": CASE_DISCLAIMER,
-    "price": 89_999, "price_display": "₺89.999",
+    "price": PROGRAM_CASH_PRICE, "price_display": "₺69.999",
 }
 BOOTCAMPS_BY_KEY[GRC_PROGRAM["key"]] = GRC_PROGRAM
 PUBLIC_LANGUAGES = ('tr', 'en', 'fr', 'es', 'ja', 'zh-CN', 'vi', 'ar')
@@ -83,13 +77,10 @@ def program_quote(product_key, language='tr', *, at=None):
     currency = 'try' if language == 'tr' else 'eur' if language in ('fr', 'es') else 'usd'
     ot = product_key == 'ot_security'
     amount = product['price'] if currency == 'try' else (2499 if ot else 1899) if currency == 'eur' else (2599 if ot else 1999)
-    if currency == 'try' and not ot and (at or timezone.now()) < CAMPAIGN_END:
-        amount = CAMPAIGN_PRICE
     return {'amount': amount, 'currency': currency}
 
 
 def public_program_prices(at=None):
-    at = at or timezone.now()
     return {key: {language: program_quote(key, language, at=at) for language in PUBLIC_LANGUAGES}
             for key in BOOTCAMPS_BY_KEY}
 
@@ -99,4 +90,4 @@ def program_card(product, language, at):
     amount = quote['amount']
     currency = quote['currency']
     display = f"₺{amount:,}".replace(',', '.') if currency == 'try' else f"{amount:,} {currency.upper()}"
-    return {**product, 'current_price_display': display, 'current_amount': amount, 'campaign_active': at < CAMPAIGN_END}
+    return {**product, 'current_price_display': display, 'current_amount': amount, 'installment_total': f'{PROGRAM_INSTALLMENT_TOTAL:,}'.replace(',', '.') if product['key'] != 'ot_security' else ''}
