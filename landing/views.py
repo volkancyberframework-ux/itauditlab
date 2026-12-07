@@ -120,7 +120,20 @@ def traffic_dashboard(request):
 
 
 def ot_bootcamp(request):
-    return render(request, 'landing/ot_bootcamp.html', {'product': OT_BOOTCAMP})
+    language, _ = preference(request)
+    request.program_prices_at = timezone.now()
+    product = program_card(OT_BOOTCAMP, language, request.program_prices_at)
+    url = django_settings.PUBLIC_BASE_URL.rstrip('/') + reverse('landing:ot_bootcamp')
+    return render(request, 'landing/ot_bootcamp.html', {
+        'product': product,
+        'pricing_language': language,
+        'course_schema': {
+            '@context': 'https://schema.org', '@type': 'Course',
+            'name': 'OT Güvenliği Eğitimi', 'description': product['description'],
+            'url': url, 'inLanguage': 'tr',
+            'provider': {'@type': 'Organization', 'name': 'GRC Ustası'},
+        } if language == 'tr' else None,
+    })
 
 
 @require_POST

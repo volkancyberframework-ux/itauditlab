@@ -4,10 +4,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>OT Güvenliği Bootcamp — 12 Aylık Birebir Program</title>
+  <title>{% if pricing_language == "tr" %}OT Güvenliği Eğitimi | GRC Ustası{% else %}OT Güvenliği Bootcamp — 12 Aylık Birebir Program{% endif %}</title>
   <meta name="description" content="OT ağları, ICS, SCADA ve risk yönetimi: 12 aylık birebir program. 150 saat çalışma ve 150 saat uygulamalı aktivite. ₺119.999.">
   <meta property="og:title" content="OT Güvenliği Bootcamp — 12 Aylık Birebir Program">
   <meta property="og:description" content="OT ağları, ICS, SCADA ve risk yönetimi: 12 aylık birebir program. 150 saat çalışma ve 150 saat uygulamalı aktivite. ₺119.999.">
+  {% if course_schema %}{% include 'landing/knowledge/schema.html' with data=course_schema only %}{% endif %}
   <link rel="icon" href="{% static 'img/favicon-32x32.png' %}">
   <script src="{% static 'js/site-theme.js' %}"></script>
   <link rel="stylesheet" href="{% static 'css/site.css' %}">
@@ -32,7 +33,8 @@
   <main id="main" class="wrap ot-page">
     <section class="ot-hero" aria-labelledby="ot-title">
       <div class="ot-hero-copy">
-        <h1 id="ot-title">{{ product.title }}</h1>
+        <h1 id="ot-title">{% if pricing_language == "tr" %}OT Güvenliği Eğitimi{% else %}{{ product.title }}{% endif %}</h1>
+        {% if pricing_language == "tr" %}<p>{{ product.title }}</p>{% endif %}
         <p class="ot-lead">Endüstriyel kontrol sistemlerini, üretim ortamlarını, OT ağlarını ve kritik altyapıları güvenlik ve risk yönetimi bakış açısıyla inceleyin.</p>
         <div class="ot-hero-actions">
           <a class="btn" href="#kayit">OT Güvenliği Bootcamp'e Katıl</a>
@@ -55,18 +57,24 @@
       <section class="ot-detail-panel ot-enrollment" id="kayit" aria-labelledby="ot-price-title">
         <h2 id="ot-price-title">Ücret</h2>
         <p class="bootcamp-case-note"><span aria-hidden="true">i</span>{{ product.case_disclaimer }}</p>
-        <strong class="ot-price" data-program-price="ot_security" translate="no">{{ product.price_display }}</strong>
+        <strong class="ot-price" data-program-price="ot_security" translate="no">{{ product.current_price_display }}</strong>
         <p>Toplam 300 saatlik çalışma ve uygulama</p>
         <p class="ot-membership">Ücretsiz ömür boyu GRC Ustası mobil uygulaması üyeliği tüm katılımcılara dahildir.</p>
         <form data-program-checkout="ot_security" method="post" action="{% url 'landing:checkout' %}">
           {% csrf_token %}
           <input type="hidden" name="product" value="ot_security">
+          <input type="hidden" name="language" value="{{ pricing_language }}">
+          <input type="hidden" name="displayed_amount" value="{{ product.current_amount }}">
+          <p class="privacy-notice">Bu formdaki verilerin işlenmesi hakkında <a href="{% url 'landing:legal' 'kvkk' %}">KVKK Aydınlatma Metni</a> ve <a href="{% url 'landing:legal' 'gizlilik' %}">Gizlilik Politikası</a>.</p>
           {% include "landing/_payment_readiness.html" %}
           <button class="btn payment-action" type="submit">OT Güvenliği Bootcamp'e Katıl</button>
         </form>
         <small>Güvenli ödeme · Stripe</small>
       </section>
     </div>
+    {% if pricing_language == "tr" %}
+    {% include 'landing/knowledge/_ot_resources.html' %}
+    {% endif %}
   </main>
 
 </body>

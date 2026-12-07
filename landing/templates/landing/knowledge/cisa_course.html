@@ -18,18 +18,7 @@
 
   <section class="knowledge-card" id="kayit" aria-labelledby="cisa-enrollment">
     <h2 id="cisa-enrollment">Ücret ve kayıt</h2>
-    <div class="bootcamp-purchase">
-      <div>{% include 'landing/_program_price.html' %}<small>{{ product.price_note }}</small></div>
-      <form method="post" action="{% url 'landing:checkout' %}" data-program-checkout="{{ product.key }}">
-        {% csrf_token %}
-        <input type="hidden" name="product" value="{{ product.key }}">
-        <input type="hidden" name="language" value="tr">
-        <input type="hidden" name="displayed_amount" value="{{ product.current_amount }}">
-        <p class="privacy-notice">Verilerinizin işlenmesi hakkında <a href="{% url 'landing:legal' 'kvkk' %}">KVKK Aydınlatma Metni</a> ve <a href="{% url 'landing:legal' 'gizlilik' %}">Gizlilik Politikası</a>.</p>
-        {% include 'landing/_payment_readiness.html' %}
-        <button class="btn payment-action" type="submit">{{ product.cta }} <span aria-hidden="true">→</span></button>
-      </form>
-    </div>
+    {% include 'landing/knowledge/_course_checkout.html' %}
   </section>
 </div>
 

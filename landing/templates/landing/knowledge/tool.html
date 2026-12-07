@@ -3,6 +3,7 @@
 {% block body %}
 {% if tool == 'soru-bankasi' %}
 <label for="question-filter">Konu</label><select id="question-filter"><option value="">Tüm konular</option></select>
+<p id="ot-guvenligi">OT sorularının ardından <a href="{{ ot_program.1 }}" data-training="ot">{{ ot_program.0 }}</a>.</p>
 <div id="question-bank">
 {% for q in questions %}<details data-domain="{{ q.domain }}" class="knowledge-card"><summary>{{ q.prompt }}</summary><ol>{% for option in q.options %}<li>{{ option }}</li>{% endfor %}</ol><p><strong>Yanıt {{ q.answer|add:1 }}</strong> · {{ q.explanation }}</p></details>{% endfor %}
 </div>
@@ -32,6 +33,6 @@
 <noscript><p>Sonuçları hesaplamak için JavaScript’i etkinleştirin.</p></noscript>
 <section id="tool-result" class="knowledge-result" tabindex="-1" aria-live="polite" hidden></section>
 {% endif %}
-<p><a class="btn" href="{{ program.1 }}" data-training>{{ program.0 }}</a></p>
+<p><a class="btn" id="tool-training-link" href="{{ program.1 }}" data-training>{{ program.0 }}</a></p>
 <script defer src="{% static 'js/knowledge-tools.js' %}"></script>
 {% endblock %}

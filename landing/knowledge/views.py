@@ -9,6 +9,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_GET
 
 from ..bootcamp_catalog import BOOTCAMPS_BY_KEY, program_card
+from .courses import COURSES
 
 ROOT = Path(__file__).parent
 CATEGORIES = {
@@ -20,7 +21,7 @@ CATEGORY_DETAILS = {
     'grc': ('İş hedefi, risk, kontrol ve kanıt ilişkisini kurun.', 'grc-kariyer-testi', 'grc'),
     'cisa': ('CISA çalışma alanlarını vaka sorularıyla keşfedin.', 'cisa-testi', 'cisa'),
     'cism': ('Yönetişim, güvenlik riski, program ve olay kararlarını çalışın.', 'cism-testi', 'cism'),
-    'it-audit': ('Kriter, örneklem, kanıt ve bulgu arasındaki bağlantıyı kurun.', 'denetci-degerlendirmesi', 'cisa'),
+    'it-audit': ('Kriter, örneklem, kanıt ve bulgu arasındaki bağlantıyı kurun.', 'denetci-degerlendirmesi', 'it-audit'),
     'risk-management': ('BT risklerini tanımlama, sahiplik ve işleme kararları üzerinde çalışın.', 'soru-bankasi', 'grc'),
     'iso-27001': ('BGYS kapsamı, kontrol gerekçesi ve iç denetimle başlayın.', 'soru-bankasi', 'grc'),
     'ot-security': ('Üretim süreçleri, varlık envanteri ve güvenli bakım kararlarını inceleyin.', 'soru-bankasi', 'ot'),
@@ -35,16 +36,18 @@ TOOLS = {
     'soru-bankasi': ('GRC soru bankası', 'Özgün soruları konuya göre süzün ve gerekçeli yanıtları inceleyin.'),
 }
 PROGRAMS = {
-    'cism': ('CISM Bootcamp', '/#cism-bootcamp'),
-    'ot': ('OT Güvenliği Bootcamp', '/#ot-guvenligi-bootcamp'),
-    'grc': ('GRC Ustası Yoğun Eğitim Programı', '/#grc-yogun-egitim'),
+    'cisa': ('CISA Eğitimini İncele', 'knowledge_cisa_course'),
+    'it-audit': ('BT Denetimi Eğitimini İncele', COURSES['it-audit']['route']),
+    'cism': ('CISM Eğitimini İncele', COURSES['cism']['route']),
+    'ot': ('OT Güvenliği Eğitimini İncele', 'ot_bootcamp'),
+    'grc': ('GRC Eğitimini İncele', COURSES['grc']['route']),
 }
 
 
 def program_link(key):
-    if key == 'cisa':
-        return 'CISA Eğitimini İncele', reverse('landing:knowledge_cisa_course')
-    return PROGRAMS.get(key)
+    if key in PROGRAMS:
+        label, route = PROGRAMS[key]
+        return label, reverse(f'landing:{route}')
 
 
 def load(name):
@@ -102,7 +105,7 @@ def article(request, category, slug):
         raise Http404
     related = [(row['title'], article_path(row)) for row in rows if row['slug'] in item['related']]
     return page(request, 'article', item['title'], item['intro'], item=item, related=related,
-                category_label=CATEGORIES[category], program=program_link(item['program']),
+                category_label=CATEGORIES[category], program=program_link('it-audit' if category == 'it-audit' else item['program']),
                 schema={'@type': 'Article', 'headline': item['title'],
                         'author': {'@type': 'Person', 'name': item['author']},
                         'mainEntityOfPage': canonical(request.path)})
@@ -118,9 +121,10 @@ def tools(request, slug=None):
         raise Http404
     title, description = TOOLS[slug]
     questions = [q for q in load('questions') if slug == 'soru-bankasi' or slug in q['tools']]
-    program = {'cisa-testi': 'cisa', 'cism-testi': 'cism'}.get(slug, 'grc')
+    program = {'cisa-testi': 'cisa', 'cism-testi': 'cism',
+               'denetci-degerlendirmesi': 'it-audit'}.get(slug, 'grc')
     return page(request, 'tool', title, description, tool=slug, questions=questions,
-                program=program_link(program), schema={'@type': 'WebPage'})
+                program=program_link(program), ot_program=program_link('ot'), schema={'@type': 'WebPage'})
 
 
 @require_GET
@@ -135,7 +139,22 @@ def cisa_course(request):
     )
 
 
+@require_GET
+def education_course(request, course_key):
+    course = COURSES[course_key]
+    product = program_card(BOOTCAMPS_BY_KEY[course['product']], 'tr', timezone.now())
+    return page(
+        request, 'education_course', course['title'], course['description'],
+        course=course, product=product,
+        schema={'@type': 'Course', 'provider': {'@type': 'Organization', 'name': 'GRC Ustası',
+                                               'url': canonical('/')}},
+    )
+
+
 def sitemap_paths():
+    yield reverse('landing:knowledge_cisa_course')
+    for course in COURSES.values():
+        yield reverse(f"landing:{course['route']}")
     yield reverse('landing:knowledge_index')
     yield reverse('landing:knowledge_tools')
     for slug in TOOLS:

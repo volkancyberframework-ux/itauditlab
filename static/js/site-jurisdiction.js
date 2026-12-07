@@ -7,6 +7,7 @@ const read=key=>{try{return localStorage.getItem(key)}catch{return null}};
 function countryFor(language,initial=false){const allowed=config.countries[language];const query=new URL(location.href).searchParams;const explicit=initial?query.get('country'):null;const saved=read('grc-country-'+language);return allowed.includes(explicit)?explicit:allowed.includes(saved)?saved:allowed[0]}
 function metadata(language,country){
  const url=new URL(location.href);url.search='';url.searchParams.set('lang',language);url.searchParams.set('country',country);
+ if(config.otPage&&language==='tr'&&country==='TR'){url.search='';url.hash=''}
  document.querySelector('link[rel=canonical]')?.setAttribute('href',url.href.replace(location.origin,'https://www.grcustasi.com'));
  const copy=config.legalPage?{title:config.names[country]+' · '+config.eyebrows[language]+' | GRC Ustası',description:config.headings[language]+' '+config.names[country]}:config.seo[language];
  if(copy&&config.otPage){const quote=config.prices[language];const formatted=language==='tr'?new Intl.NumberFormat('tr-TR').format(quote.amount)+' TL':new Intl.NumberFormat(language,{style:'currency',currency:quote.currency,currencyDisplay:'code',maximumFractionDigits:0}).format(quote.amount);for(const key of Object.keys(copy))copy[key]=copy[key].replace(/119[.,]999[\s\S]*$/,formatted+'.')}

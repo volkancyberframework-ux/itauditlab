@@ -89,6 +89,32 @@ class KnowledgeTests(TestCase):
             self.assertContains(self.client.get(source), f'href="{url}"')
         self.assertContains(self.client.get('/sitemap.xml'), f'<loc>{canonical}</loc>', count=1)
 
+    def test_education_pages_are_indexable_and_linked_from_resources(self):
+        courses = (
+            ('knowledge_it_audit_course', 'cisa', 'it-audit', 'denetim-plani', 'denetci-degerlendirmesi'),
+            ('knowledge_grc_course', 'grc_ustasi_80_saat', 'grc', 'grc-nedir', 'grc-kariyer-testi'),
+            ('knowledge_cism_course', 'cism', 'cism', 'cism-calisma', 'cism-testi'),
+            ('ot_bootcamp', 'ot_security', 'ot-security', 'ot-envanteri', 'soru-bankasi'),
+        )
+        sitemap = self.client.get('/sitemap.xml')
+        for route, product, category, article, tool in courses:
+            with self.subTest(route=route):
+                path = reverse(f'landing:{route}')
+                canonical = f'https://www.grcustasi.com{path}'
+                response = self.client.get(path, {'utm_source': 'test'})
+                self.assertContains(response, f'rel="canonical" href="{canonical}"', count=1)
+                self.assertContains(response, '"@type": "Course"')
+                self.assertNotIn('X-Robots-Tag', response)
+                self.assertContains(response, f'action="{reverse("landing:checkout")}"')
+                self.assertContains(response, f'name="product" value="{product}"')
+                self.assertContains(response, 'type="checkbox" required', count=3)
+                self.assertContains(sitemap, f'<loc>{canonical}</loc>', count=1)
+                for source in (
+                    reverse('landing:knowledge_article', args=[category, article]),
+                    reverse('landing:knowledge_tool', args=[tool]),
+                ):
+                    self.assertContains(self.client.get(source), f'href="{path}"')
+
     def test_sales_report_includes_only_verified_live_records(self):
         stamp = timezone.now()
         day = timezone.localdate(stamp).isoformat()

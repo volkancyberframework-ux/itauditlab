@@ -1,0 +1,46 @@
+{% extends 'landing/knowledge/base.html' %}
+{% block body %}
+<div class="actions">
+  <a class="btn" href="#kayit">Ücret ve kayıt</a>
+  <a href="{% url 'landing:knowledge_tool' course.tool.0 %}">{{ course.tool.1 }} →</a>
+</div>
+
+<div class="knowledge-grid">
+  <section class="knowledge-card" aria-labelledby="course-program">
+    <h2 id="course-program">Program kapsamı</h2>
+    <p>{{ course.focus }}</p>
+    <ul class="bootcamp-features">
+      {% for topic in course.topics %}<li>{{ topic }}</li>{% endfor %}
+      <li>Ücretsiz ömür boyu GRC Ustası mobil uygulaması üyeliği</li>
+    </ul>
+  </section>
+
+  <section class="knowledge-card" id="kayit" aria-labelledby="course-enrollment">
+    <h2 id="course-enrollment">Ücret ve kayıt</h2>
+    <p><strong>{{ product.title }}</strong></p>
+    {% include 'landing/knowledge/_course_checkout.html' %}
+  </section>
+</div>
+
+<div class="knowledge-prose">
+  <section>
+    <h2>Örnek uygulama</h2>
+    <p>{{ course.example }}</p>
+    <p>{{ product.case_disclaimer }}</p>
+  </section>
+  <section>
+    <h2>Eğitmen</h2>
+    <p><strong>Volkan Güler</strong> · BT denetimi, GRC ve teknoloji riski. <a href="{% url 'landing:home' %}#egitmen">Eğitmenin deneyimini inceleyin</a>.</p>
+  </section>
+  <section>
+    <h2>Ücretsiz hazırlık kaynakları</h2>
+    <ul>
+      <li><a href="{% url 'landing:knowledge_article' course.article.0 course.article.1 %}">{{ course.article.2 }}</a></li>
+      <li><a href="{% url 'landing:knowledge_tool' course.tool.0 %}">{{ course.tool.1 }}</a></li>
+    </ul>
+    {% if course.certification_url %}
+    <p>Eğitim sınava hazırlık sağlar. Sınav başvurusu ve sertifika koşulları ISACA’ya aittir. <a href="{{ course.certification_url }}">ISACA’nın CISM sertifika koşulları</a>.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
