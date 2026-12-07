@@ -63,6 +63,7 @@ class ProgramPricingTests(TestCase):
     def test_installments_and_stale_checkout(self):
         for url, count in [('/', 3), ('/grc-egitimi/', 1), ('/cisa-egitimi/', 1), ('/cism-egitimi/', 1), ('/bt-denetimi-egitimi/', 1), ('/ot-guvenligi-bootcamp/', 0)]:
             response = self.client.get(url)
+            self.assertContains(response, '<del class="program-previous-price" translate="no">₺89.999</del>', count=count)
             self.assertContains(response, 'Toplam 89.999 TL', count=count)
             self.assertContains(response, 'Taksit için e-posta atınız', count=count)
             self.assertNotContains(response, 'data-jurisdiction-menu')

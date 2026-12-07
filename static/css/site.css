@@ -596,7 +596,8 @@ html:not([lang="tr"]) .program-previous-price { display: none; }
 }
 .career-community:hover, .career-community:focus-visible { border-color: var(--blue); }
 .career-community:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-.program-installments { display: grid; gap: 4px; margin: 8px 0 12px; font-size: .88rem; }
+.program-installments, .price p.program-installments { display: grid; gap: 4px; margin: 10px 0 12px; font-size: .8125rem; line-height: 1.45; letter-spacing: normal; }
+.program-installment-summary { font-weight: 600; }
 .program-installments a { color: var(--blue); text-underline-offset: 3px; }
 @media (max-width: 720px) {
   .hero .actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
