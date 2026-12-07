@@ -10,8 +10,7 @@
     <div class="source-links"><a href="{{ item.official_source_url }}" target="_blank" rel="noopener noreferrer">{{ legal_ui.source }} ↗</a></div><small class="legal-verified">{{ legal_ui.verified }}: <time datetime="{{ item.last_verified_at }}">{{ item.last_verified_at }}</time></small>
    </article>{% empty %}<p>{{ legal_ui.empty }}</p>{% endfor %}</div>
   {% if legal_show_outcome %}{% include "landing/_regulation_outcome.html" %}{% endif %}
-  <p class="regulation-note" translate="no">{{ legal_ui.disclaimer }}</p><p class="legal-provider-note" translate="no">{{ legal_ui.provider_note }}</p>
-  {% if not legal_detailed %}<a class="btn" translate="no" data-legal-link href="/mevzuat/?lang={{ legal_language }}&amp;country={{ legal_country }}">{{ legal_ui.explore }} →</a>{% endif %}
+  <p class="regulation-note" translate="no">{{ legal_ui.disclaimer }}</p>
  </div>
 </section>
 
