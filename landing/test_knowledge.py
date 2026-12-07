@@ -71,6 +71,24 @@ class KnowledgeTests(TestCase):
         self.client.post(reverse('landing:cookie_consent'), {'analytics': 'false'})
         self.assertContains(self.client.get('/'), 'data-analytics-consent="false"')
 
+    def test_cisa_course_is_discoverable_and_uses_existing_checkout(self):
+        url = reverse('landing:knowledge_cisa_course')
+        canonical = 'https://www.grcustasi.com' + url
+        response = self.client.get(url, {'utm_source': 'test'})
+        self.assertContains(response, f'rel="canonical" href="{canonical}"', count=1)
+        self.assertContains(response, '"@type": "Course"')
+        self.assertNotContains(response, 'site-jurisdiction.js')
+        self.assertNotIn('X-Robots-Tag', response)
+        self.assertContains(response, f'action="{reverse("landing:checkout")}"')
+        self.assertContains(response, 'name="product" value="cisa"')
+        self.assertContains(response, 'type="checkbox" required', count=3)
+        for source in (
+            reverse('landing:knowledge_article', args=['cisa', 'cisa-calisma-plani']),
+            reverse('landing:knowledge_tool', args=['cisa-testi']),
+        ):
+            self.assertContains(self.client.get(source), f'href="{url}"')
+        self.assertContains(self.client.get('/sitemap.xml'), f'<loc>{canonical}</loc>', count=1)
+
     def test_sales_report_includes_only_verified_live_records(self):
         stamp = timezone.now()
         day = timezone.localdate(stamp).isoformat()

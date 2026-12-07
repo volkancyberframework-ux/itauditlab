@@ -5,7 +5,10 @@ from django.conf import settings
 from django.http import Http404
 from django.shortcuts import render
 from django.urls import reverse
+from django.utils import timezone
 from django.views.decorators.http import require_GET
+
+from ..bootcamp_catalog import BOOTCAMPS_BY_KEY, program_card
 
 ROOT = Path(__file__).parent
 CATEGORIES = {
@@ -32,11 +35,16 @@ TOOLS = {
     'soru-bankasi': ('GRC soru bankası', 'Özgün soruları konuya göre süzün ve gerekçeli yanıtları inceleyin.'),
 }
 PROGRAMS = {
-    'cisa': ('CISA Bootcamp', '/#cisa-bootcamp'),
     'cism': ('CISM Bootcamp', '/#cism-bootcamp'),
     'ot': ('OT Güvenliği Bootcamp', '/#ot-guvenligi-bootcamp'),
     'grc': ('GRC Ustası Yoğun Eğitim Programı', '/#grc-yogun-egitim'),
 }
+
+
+def program_link(key):
+    if key == 'cisa':
+        return 'CISA Eğitimini İncele', reverse('landing:knowledge_cisa_course')
+    return PROGRAMS.get(key)
 
 
 def load(name):
@@ -79,7 +87,7 @@ def index(request, category=None):
     ))
     response = page(request, 'index', CATEGORIES.get(category, 'GRC Bilgi Merkezi'), description,
                     groups=groups, entries=entries, category=category,
-                    tool=(tool, TOOLS[tool][0]) if tool else None, program=PROGRAMS.get(program),
+                    tool=(tool, TOOLS[tool][0]) if tool else None, program=program_link(program),
                     schema={'@type': 'CollectionPage'})
     if category and not entries:
         response['X-Robots-Tag'] = 'noindex'
@@ -94,7 +102,7 @@ def article(request, category, slug):
         raise Http404
     related = [(row['title'], article_path(row)) for row in rows if row['slug'] in item['related']]
     return page(request, 'article', item['title'], item['intro'], item=item, related=related,
-                category_label=CATEGORIES[category], program=PROGRAMS[item['program']],
+                category_label=CATEGORIES[category], program=program_link(item['program']),
                 schema={'@type': 'Article', 'headline': item['title'],
                         'author': {'@type': 'Person', 'name': item['author']},
                         'mainEntityOfPage': canonical(request.path)})
@@ -112,7 +120,19 @@ def tools(request, slug=None):
     questions = [q for q in load('questions') if slug == 'soru-bankasi' or slug in q['tools']]
     program = {'cisa-testi': 'cisa', 'cism-testi': 'cism'}.get(slug, 'grc')
     return page(request, 'tool', title, description, tool=slug, questions=questions,
-                program=PROGRAMS[program], schema={'@type': 'WebPage'})
+                program=program_link(program), schema={'@type': 'WebPage'})
+
+
+@require_GET
+def cisa_course(request):
+    product = program_card(BOOTCAMPS_BY_KEY['cisa'], 'tr', timezone.now())
+    return page(
+        request, 'cisa_course', 'CISA Eğitimi ve Sınav Hazırlığı',
+        'CISA sınavına Türkçe hazırlanın. BT denetimi vakaları, uygulamalı çalışmalar ve birebir görüşmelerle ilerleyin. Programı, güncel ücreti ve kayıt koşullarını inceleyin.',
+        product=product,
+        schema={'@type': 'Course', 'provider': {'@type': 'Organization', 'name': 'GRC Ustası',
+                                               'url': canonical('/')}},
+    )
 
 
 def sitemap_paths():

@@ -23,7 +23,7 @@ def page(request):
 
 @require_GET
 def sitemap(request):
-    public_routes = ('bootcamps', 'for_individuals', 'landing:travel_bootcamp')
+    public_routes = ('bootcamps', 'for_individuals', 'landing:travel_bootcamp', 'landing:knowledge_cisa_course')
     paths = [*(reverse(name) for name in public_routes), *sitemap_paths()]
     urls = [f'<url><loc>{escape(canonical(path))}</loc></url>' for path in paths]
     for path in ('/','/ot-guvenligi-bootcamp/','/mevzuat/'):

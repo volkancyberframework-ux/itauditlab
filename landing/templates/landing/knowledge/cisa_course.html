@@ -1,0 +1,56 @@
+{% extends 'landing/knowledge/base.html' %}
+{% block body %}
+<div class="actions">
+  <a class="btn" href="#kayit">Ücret ve kayıt</a>
+  <a href="{% url 'landing:knowledge_tool' 'cisa-testi' %}">Ücretsiz CISA testini çöz →</a>
+</div>
+
+<div class="knowledge-grid">
+  <section class="knowledge-card" aria-labelledby="cisa-program">
+    <h2 id="cisa-program">CISA Bootcamp programı</h2>
+    <p>{{ product.description }}</p>
+    <p><strong>{{ product.duration_detail }}</strong></p>
+    <ul class="bootcamp-features">
+      {% for feature in product.features %}<li>{{ feature }}</li>{% endfor %}
+      <li>Ücretsiz ömür boyu GRC Ustası mobil uygulaması üyeliği</li>
+    </ul>
+  </section>
+
+  <section class="knowledge-card" id="kayit" aria-labelledby="cisa-enrollment">
+    <h2 id="cisa-enrollment">Ücret ve kayıt</h2>
+    <div class="bootcamp-purchase">
+      <div>{% include 'landing/_program_price.html' %}<small>{{ product.price_note }}</small></div>
+      <form method="post" action="{% url 'landing:checkout' %}" data-program-checkout="{{ product.key }}">
+        {% csrf_token %}
+        <input type="hidden" name="product" value="{{ product.key }}">
+        <input type="hidden" name="language" value="tr">
+        <input type="hidden" name="displayed_amount" value="{{ product.current_amount }}">
+        <p class="privacy-notice">Verilerinizin işlenmesi hakkında <a href="{% url 'landing:legal' 'kvkk' %}">KVKK Aydınlatma Metni</a> ve <a href="{% url 'landing:legal' 'gizlilik' %}">Gizlilik Politikası</a>.</p>
+        {% include 'landing/_payment_readiness.html' %}
+        <button class="btn payment-action" type="submit">{{ product.cta }} <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<div class="knowledge-prose">
+  <section>
+    <h2>Nasıl çalışacaksınız?</h2>
+    <p>Örnek bir denetim vakasında, işten ayrılan kullanıcıların erişimlerinin zamanında kapatılıp kapatılmadığını inceleyin. Ayrılış kayıtlarıyla erişim kayıtlarını karşılaştırın, istisnalar için kanıt toplayın ve tespit ettiğiniz riski bir denetim bulgusuna dönüştürün.</p>
+    <p>Canlı sınıflar, deneme soruları ve birebir görüşmelerle hem sınav hazırlığınızı hem de vakayı bir mülakatta nasıl anlatacağınızı çalışın.</p>
+    <p>{{ product.case_disclaimer }}</p>
+  </section>
+  <section>
+    <h2>Eğitmen</h2>
+    <p><strong>Volkan Güler</strong> · BT denetimi, GRC ve teknoloji riski. <a href="{% url 'landing:home' %}#egitmen">Eğitmenin deneyimini inceleyin</a>.</p>
+  </section>
+  <section>
+    <h2>CISA sınavı ve sertifika koşulları</h2>
+    <p>Bu eğitim sınava hazırlık sağlar. CISA sınav başvurusunu ve deneyim dahil sertifika koşullarını ISACA yönetir. <a href="https://www.isaca.org/credentialing/cisa/get-cisa-certified">ISACA’nın sertifika koşullarını inceleyin</a>.</p>
+    <ul>
+      <li><a href="{% url 'landing:knowledge_article' 'cisa' 'cisa-calisma-plani' %}">CISA sınavı için çalışma planı</a></li>
+      <li><a href="{% url 'landing:knowledge_tool' 'cisa-testi' %}">Ücretsiz CISA sınavına hazırlık testi</a></li>
+    </ul>
+  </section>
+</div>
+{% endblock %}

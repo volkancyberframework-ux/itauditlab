@@ -35,6 +35,7 @@ urlpatterns = [
     path('api/mevzuat/', regulation_views.fragment, name='regulation_fragment'),
     path('robots.txt', regulation_views.robots, name='robots'),
     path('sitemap.xml', regulation_views.sitemap, name='sitemap'),
+    path('cisa-egitimi/', knowledge.cisa_course, name='knowledge_cisa_course'),
     path('ot-guvenligi-bootcamp/', views.ot_bootcamp, name='ot_bootcamp'),
     path('yasal/<slug:slug>/', legal.document, name='legal'),
     path('api/cerez-tercihi/', legal.cookie_consent, name='cookie_consent'),
