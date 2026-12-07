@@ -198,3 +198,12 @@ html[data-theme="light"] .ot-detail {
 .risk-scenario-title { margin: .6rem 0; font-size: clamp(1.25rem, 3vw, 1.75rem); }
 .risk-scenario-link { color: var(--ot-accent); text-decoration: underline; }
 .ot-modal [hidden] { display: none; }
+
+.ot-card .ot-curriculum{font-size:.9rem;color:var(--ot-muted)}
+.ot-card .ot-curriculum li{padding:5px 0}
+.ot-purchase form .btn{width:100%}
+@media(min-width:1000px){
+  .ot-card .ot-curriculum{columns:2;column-gap:25px}
+  .ot-card .ot-curriculum li{break-inside:avoid}
+  .ot-card .ot-curriculum li + li{border-block-start:0}
+}

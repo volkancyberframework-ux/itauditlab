@@ -59,12 +59,6 @@ BOOTCAMPS_BY_KEY = {item["key"]: item for item in BOOTCAMPS}
 OT_BOOTCAMP = {
     "key": "ot_security", "title": "OT Güvenliği Bootcamp — 12 Aylık Birebir Program",
     "description": "12 ay boyunca birebir çalışma modeliyle 150 saatlik öğrenme ve 150 saatlik uygulamalı aktivite içeren kapsamlı bir program.",
-    "anchor": "ot-guvenligi-bootcamp", "theme": "industrial", "icon": "shield",
-    "badge": "OT GÜVENLİĞİ BOOTCAMP", "path_label": "Endüstriyel Siber Güvenlik",
-    "subtitle": "OT ağları • ICS • SCADA",
-    "features": ("OT ağları ve endüstriyel kontrol sistemleri", "150 saat çalışma", "150 saat uygulamalı aktivite"),
-    "duration": "12 Aylık Yolculuk", "duration_detail": "Birebir Eğitim",
-    "price_note": "Tek seferlik program ücreti", "cta": "OT Güvenliği Bootcamp’e Katıl",
     "case_disclaimer": CASE_DISCLAIMER,
     "price": 119_999, "price_display": "₺119.999",
 }

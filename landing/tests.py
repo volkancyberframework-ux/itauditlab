@@ -156,7 +156,10 @@ class LandingTests(TestCase):
             self.assertContains(response, '₺119.999')
             self.assertNotContains(response, '13.999')
             self.assertNotContains(response, 'grc_student')
-        self.assertContains(self.client.get('/'), 'id="ot-bootcamp-modal"')
+        home = self.client.get('/')
+        self.assertContains(home, 'class="ot-card" id="ot-guvenligi-bootcamp"')
+        self.assertContains(home, 'IEC 62443, NIST SP 800-82')
+        self.assertNotContains(home, 'Risk senaryolarını keşfet')
 
     def test_checkout_rejects_unknown_bootcamp(self):
         response = self.client.post(reverse('landing:checkout'), {'product': 'unknown'})
@@ -466,7 +469,7 @@ class OTTranslationTests(TestCase):
         from .bootcamp_catalog import OT_BOOTCAMP
         root=Path(__file__).resolve().parent.parent
         parser=CopyParser()
-        for name in ('_ot_card.html','_ot_popup.html','ot_bootcamp.html'):
+        for name in ('_ot_card.html','_ot_curriculum.html','ot_bootcamp.html'):
             parser.feed((root/'landing/templates/landing'/name).read_text())
         sources=parser.copy | {OT_BOOTCAMP['title'],OT_BOOTCAMP['description'],OT_BOOTCAMP['price_display']}
         for language in ('en','fr','es','ja','zh-CN','vi','ar'):

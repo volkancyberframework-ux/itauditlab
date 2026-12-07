@@ -1,4 +1,23 @@
-<article class="ot-card" id="ot-guvenligi-bootcamp">
-<div><span class="ot-eyebrow">OT GÜVENLİĞİ BOOTCAMP</span><h3>Dijital Dünyadan Fiziksel Sistemlere: Siber Güvenliğin Gerçek Etkisini Öğrenin.</h3><p>Endüstriyel kontrol sistemlerini, üretim ortamlarını, OT ağlarını ve kritik altyapıları güvenlik ve risk yönetimi bakış açısıyla inceleyin.</p><p>12 ay boyunca birebir çalışma modeliyle 150 saatlik öğrenme ve 150 saatlik uygulamalı aktivite içeren kapsamlı bir program.</p>
-<p class="bootcamp-case-note"><span aria-hidden="true">i</span>{{ ot_bootcamp.case_disclaimer }}</p></div>
-<div class="ot-purchase"><strong data-program-price="ot_security" translate="no">{{ ot_bootcamp.current_price_display }}</strong><p>12 Ay | 150 Saat Çalışma | 150 Saat Aktivite | Birebir Eğitim</p><a class="btn" href="{% url 'landing:ot_bootcamp' %}">OT Güvenliği Bootcamp'i İncele</a><button class="ot-announcement" type="button" data-ot-announcement>Risk senaryolarını keşfet</button></div></article>
+<article class="ot-card" id="ot-guvenligi-bootcamp" aria-labelledby="home-ot-title">
+  <div>
+    <span class="ot-eyebrow">OT GÜVENLİĞİ BOOTCAMP</span>
+    <h3 id="home-ot-title">{{ ot_bootcamp.title }}</h3>
+    <p>Endüstriyel kontrol sistemlerini, üretim ortamlarını, OT ağlarını ve kritik altyapıları güvenlik ve risk yönetimi bakış açısıyla inceleyin.</p>
+    <h4>Program kapsamı</h4>
+    {% include "landing/_ot_curriculum.html" %}
+    <p class="bootcamp-case-note"><span aria-hidden="true">i</span>{{ ot_bootcamp.case_disclaimer }}</p>
+  </div>
+  <div class="ot-purchase">
+    {% include "landing/_program_price.html" with product=ot_bootcamp %}
+    <p>12 Ay | 150 Saat Çalışma | 150 Saat Aktivite | Birebir Eğitim</p>
+    <p>Ücretsiz ömür boyu GRC Ustası mobil uygulaması üyeliği tüm katılımcılara dahildir.</p>
+    <form data-program-checkout="ot_security" method="post" action="{% url 'landing:checkout' %}">
+      {% csrf_token %}
+      <input type="hidden" name="product" value="ot_security">
+      <input type="hidden" name="language" value="{{ pricing_language }}">
+      <input type="hidden" name="displayed_amount" value="{{ ot_bootcamp.current_amount }}">
+      {% include "landing/_payment_readiness.html" %}
+      <button class="btn payment-action" type="submit">OT Güvenliği Bootcamp'e Katıl</button>
+    </form>
+  </div>
+</article>

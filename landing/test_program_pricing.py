@@ -52,7 +52,7 @@ class ProgramPricingTests(TestCase):
                 if 'data-program-price' in attrs:
                     self.keys.append(attrs['data-program-price'])
                     assert attrs.get('translate')=='no'
-        for url,expected in [('/', ['ot_security','grc_ustasi_80_saat','cisa','cism','ot_security']),('/ot-guvenligi-bootcamp/',['ot_security'])]:
+        for url,expected in [('/', ['grc_ustasi_80_saat','cisa','cism','ot_security']),('/ot-guvenligi-bootcamp/',['ot_security'])]:
             response=self.client.get(url)
             parser=Prices();parser.feed(response.content.decode())
             self.assertEqual(sorted(parser.keys),sorted(expected))
