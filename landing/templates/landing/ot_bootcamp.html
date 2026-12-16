@@ -51,7 +51,6 @@
     <div class="ot-detail-grid">
       <section class="ot-detail-panel" id="program" aria-labelledby="ot-program-title">
         <h2 id="ot-program-title">Program kapsamı</h2>
-        {% include "landing/_bootcamp_scope_note.html" %}
         {% include "landing/_ot_curriculum.html" %}
       </section>
 
@@ -60,7 +59,7 @@
         <p class="bootcamp-case-note"><span aria-hidden="true">i</span>{{ product.case_disclaimer }}</p>
         <strong class="ot-price" data-program-price="ot_security" translate="no">{{ product.current_price_display }}</strong>
         <p>Toplam 300 saatlik çalışma ve uygulama</p>
-        <p class="ot-membership">Ücretsiz ömür boyu GRC Ustası mobil uygulaması üyeliği program kapsamına dahildir.</p>
+        <p class="ot-membership">Ücretsiz ömür boyu GRC Ustası mobil uygulaması üyeliği tüm katılımcılara dahildir.</p>
         <form data-program-checkout="ot_security" method="post" action="{% url 'landing:checkout' %}">
           {% csrf_token %}
           <input type="hidden" name="product" value="ot_security">
