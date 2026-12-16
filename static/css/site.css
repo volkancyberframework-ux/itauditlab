@@ -523,20 +523,16 @@ html[data-theme="light"] .theme-toggle:hover{background:#e6f0f7;color:#17334a}
 }
 .program-pricing-heading h2 { margin-bottom: .65rem; }
 .program-pricing-heading .program-pricing-note {
-  max-width: 68ch;
-  margin: 0 0 1rem;
-  padding: .85rem 1rem;
-  border: 1px solid var(--line);
-  border-inline-start: 3px solid var(--blue);
-  border-radius: .5rem;
-  background: var(--panel);
+  max-width: 74ch;
+  margin: .8rem auto 0;
   color: var(--muted);
   font-size: .9375rem;
-  line-height: 1.55;
-  text-align: start;
+  line-height: 1.6;
+  text-align: center;
 }
+.program-pricing-note span { display: block; text-wrap: balance; }
+.program-pricing-note span + span { margin-top: .2rem; }
 .program-pricing-note strong { color: var(--ink); }
-
 .program-pricing-links {
   display: flex;
   flex-wrap: wrap;
