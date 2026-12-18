@@ -11,7 +11,7 @@ from core.models import ContactChangeNotice, Course, Enrollment
 
 @override_settings(STUDENT_LOGIN_ONLY=True, TELEGRAM_BOT_TOKEN="", TELEGRAM_CHAT_ID="")
 class StudentEntryTests(TestCase):
-    def test_home_shows_public_announcement_without_login_or_promotions(self):
+    def test_home_shows_transition_and_student_link_without_auto_redirect(self):
         for url in ("/", "/?utm_source=old", "/?lang=en", "/?next=/login/"):
             with self.subTest(url=url):
                 page = self.client.get(url)
@@ -20,10 +20,11 @@ class StudentEntryTests(TestCase):
                 for copy in ("Tüm program kontenjanlarım dolmuştur.", "Gösterdiğiniz ilgi için teşekkür ederim.",
                              "Platformu ve iş birliklerimizi geliştirmek için çalışıyoruz.",
                              "Yeni projelerimi YouTube kanalım üzerinden takip edebilirsiniz.",
-                             "kendilerine sağlanan kanaldan erişime devam edebilirler.",
+                             "GRC <b>Ustası</b>", "Kilit <b>Kafa</b>", "kilit-kafa-channel", "grc-ustasi-logo-160",
+                             "Kilit Kafa YouTube kanalı", "Öğrenci girişi", f'href="{reverse("login")}"',
                              "https://www.youtube.com/channel/UCki5h5npPunCWXENktDcNBA"):
                     self.assertContains(page, copy, count=1)
-                for text in ("<form", "/login/", "dashboard-student", "data-program-checkout",
+                for text in ("<form", "dashboard-student", "data-program-checkout",
                              "grc-cookie-banner", "site-language.js", "bootcamp-capacity", "Nisan 2027"):
                     self.assertNotContains(page, text)
 
