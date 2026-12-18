@@ -18,6 +18,7 @@ from .travel import next_monday, notify_registration
     STATICFILES_STORAGE='django.contrib.staticfiles.storage.StaticFilesStorage',
     STRIPE_SECRET_KEY='sk_test_placeholder', TRAVEL_BOOTCAMP_WEBHOOK_SECRET='whsec_test',
 )
+@override_settings(STUDENT_LOGIN_ONLY=False)
 class TravelTests(TestCase):
     def event(self, **overrides):
         session = {

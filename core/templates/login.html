@@ -1,167 +1,56 @@
 {% load static %}
 <!doctype html>
 <html lang="tr">
-  <head>
-    <!-- Gerekli meta etiketleri -->
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="author" content="Codescandy" />
-
-<!-- Favicon -->
-<link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any" />
-<link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32x32.png' %}" />
-<link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}" />
-
-<!-- Karanlık mod js -->
-<script src="{% static 'assets/js/vendors/darkMode.js' %}"></script>
-
-<!-- Libs CSS -->
-<link href="{% static 'assets/fonts/feather/feather.css' %}" rel="stylesheet" />
-<link href="{% static 'assets/libs/bootstrap-icons/font/bootstrap-icons.min.css' %}" rel="stylesheet" />
-<link href="{% static 'assets/libs/simplebar/dist/simplebar.min.css' %}" rel="stylesheet" />
-
-<!-- Tema CSS -->
-<link rel="stylesheet" href="{% static 'assets/css/theme.min.css' %}">
-    <meta name="robots" content="noindex">
-    <title>GRC Ustası | Öğrenci Girişi</title>
-  </head>
-
-  <body>
-    <!-- Sayfa içeriği -->
-    <main>
-      <section class="container d-flex flex-column min-vh-100">
-        <div class="row align-items-center justify-content-center g-0 h-lg-100 py-8">
-          <div class="col-lg-5 col-md-8 py-8 py-xl-0">
-            <!-- Kart -->
-            <div class="card shadow">
-              <!-- Kart gövdesi -->
-              <div class="card-body p-6 d-flex flex-column gap-4">
-                <div>
-                  <a href="{% url 'landing' %}" class="d-inline-flex align-items-center gap-3 mb-4 text-decoration-none"><img src="{% static 'img/grc-ustasi-logo.png' %}" width="100" height="100" style="object-fit:contain" alt="GRC Ustası logosu" /><span class="fs-2 fw-bold text-body">GRC <span class="text-warning">Ustası</span></span></a>
-                  <div class="d-flex flex-column gap-1">
-                    <h1 class="mb-0 fw-bold">Giriş yap</h1>
-                    <small class="text-muted">
-                      Not: Bireysel kullanıcı olarak satın alma yapmadan hiçbir içeriğe erişemezsiniz.
-                      İçeriklere erişebilmek için öncelikle bir Bootcamp programına dahil olmalısınız.
-                    </small>
-                  </div>
-
-                </div>
-                <!-- Form -->
-                <form method="post" class="needs-validation" novalidate>
-                 {% csrf_token %}
-
-                 <!-- Hata mesajı -->
-                 {% if error %}
-                   <div class="alert alert-danger">{{ error }}</div>
-                 {% endif %}
-
-                 <!-- E-posta -->
-                 <div class="mb-3">
-                     <label for="signInEmail" class="form-label">E-posta</label>
-                     <input type="email" id="signInEmail" class="form-control" name="email" placeholder="E-posta adresinizi yazın" required />
-                     <div class="invalid-feedback">Lütfen geçerli bir e-posta girin.</div>
-                 </div>
-
-                 <!-- Parola -->
-                 <div class="mb-3">
-                     <label for="signInPassword" class="form-label">Parola</label>
-                     <input type="password" id="signInPassword" class="form-control" name="password" placeholder="**************" required />
-                     <div class="invalid-feedback">Lütfen geçerli bir parola girin.</div>
-                 </div>
-
-                 <!-- Beni hatırla (yalnızca UI; backend'de kullanılmıyor) -->
-                 <div class="d-lg-flex justify-content-between align-items-center mb-4">
-                     <div class="form-check">
-                         <input type="checkbox" class="form-check-input" id="rememberme" />
-                         <label class="form-check-label" for="rememberme">Beni hatırla</label>
-                     </div>
-
-                 </div>
-
-                 <!-- Gönder -->
-                 <div class="d-grid">
-                     <button type="submit" class="btn btn-primary">Giriş yap</button>
-                 </div>
-             </form>
-
-              </div>
-            </div>
-          </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>GRC Ustası | Öğrenci Girişi</title>
+  <link rel="icon" href="{% static 'img/favicon.ico' %}">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+  <script src="{% static 'js/site-theme.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'css/student-login.css' %}">
+</head>
+<body>
+  <main>
+    <section class="entry" aria-labelledby="entry-title">
+      <header class="nav-inner">
+        <div class="brand" translate="no">
+          <img src="{% static 'img/grc-ustasi-logo.png' %}" srcset="{% static 'img/grc-ustasi-logo-160.webp' %} 160w" sizes="54px" width="54" height="54" alt="">
+          <span>GRC <b>Ustası</b></span>
         </div>
-        {% if show_password_change_popup %}
-        <!-- Modal -->
-        <div class="modal fade show" id="firstLoginModal" tabindex="-1" aria-labelledby="firstLoginModalLabel" style="display: block;" aria-modal="true" role="dialog">
-          <div class="modal-dialog">
-            <div class="modal-content">
-              <form method="post" action="{% url 'force_password_change_popup' %}">
-                {% csrf_token %}
-                <div class="modal-header">
-                  <h5 class="modal-title" id="firstLoginModalLabel">Parolanızı Değiştirin</h5>
-                </div>
-                <div class="modal-body">
-                  {% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
-                  <div class="mb-3">
-                    <label>Yeni Parola</label>
-                    <input type="password" name="new_password" class="form-control" required>
-                  </div>
-                  <div class="mb-3">
-                    <label>Parolayı Doğrulayın</label>
-                    <input type="password" name="confirm_password" class="form-control" required>
-                  </div>
-                </div>
-                <div class="modal-footer">
-                  <button type="submit" class="btn btn-primary">Parolayı Güncelle</button>
-                </div>
-              </form>
-            </div>
+        <button class="theme-toggle" type="button" aria-label="Temayı değiştir"><span aria-hidden="true">☀</span></button>
+      </header>
+      {% if show_password_change_popup %}
+        <h1 id="entry-title">Parolanızı Değiştirin</h1>
+        <form method="post" action="{% url 'force_password_change_popup' %}">
+          {% csrf_token %}
+          {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+          <label>Yeni Parola<input type="password" name="new_password" autocomplete="new-password" required></label>
+          <label>Parolayı Doğrulayın<input type="password" name="confirm_password" autocomplete="new-password" required></label>
+          <button type="submit">Parolayı Güncelle</button>
+        </form>
+      {% else %}
+        {% if student_login_only %}
+          <div class="notice">
+            <strong>Tüm programlar dolmuştur.</strong>
+            <span>İlginiz için teşekkür ederim.</span>
           </div>
-        </div>
-
-        <!-- Arka planı devre dışı bırakma -->
-        <div class="modal-backdrop fade show"></div>
         {% endif %}
-
-      </section>
-
-      <div class="position-absolute bottom-0 m-4">
-        <div class="dropdown">
-          <button class="btn btn-light btn-icon rounded-circle d-flex align-items-center" type="button" aria-expanded="false" data-bs-toggle="dropdown" aria-label="Temayı değiştir (otomatik)">
-            <i class="bi theme-icon-active"></i>
-            <span class="visually-hidden bs-theme-text">Temayı değiştir</span>
-          </button>
-          <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bs-theme-text">
-            <li>
-              <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
-                <i class="bi theme-icon bi-sun-fill"></i>
-                <span class="ms-2">Açık</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false">
-                <i class="bi theme-icon bi-moon-stars-fill"></i>
-                <span class="ms-2">Koyu</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto" aria-pressed="true">
-                <i class="bi theme-icon bi-circle-half"></i>
-                <span class="ms-2">Otomatik</span>
-              </button>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </main>
-    <!-- Scriptler -->
-    <!-- Libs JS -->
-<script src="{% static 'assets/libs/@popperjs/core/dist/umd/popper.min.js' %}"></script>
-<script src="{% static 'assets/libs/bootstrap/dist/js/bootstrap.min.js' %}"></script>
-<script src="{% static 'assets/libs/simplebar/dist/simplebar.min.js' %}"></script>
-
-<!-- Tema JS -->
-<script src="{% static 'assets/js/theme.min.js' %}"></script>
-
-    <script src="{% static 'assets/js/vendors/validation.js' %}"></script>
-  </body>
+        <h1 id="entry-title">Öğrenci girişi</h1>
+        <form method="post" action="{% url 'login' %}">
+          {% csrf_token %}
+          {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+          <label for="signInEmail">E-posta
+            <input type="email" id="signInEmail" name="email" autocomplete="username" autocapitalize="none" required>
+          </label>
+          <label for="signInPassword">Parola
+            <input type="password" id="signInPassword" name="password" autocomplete="current-password" required>
+          </label>
+          <button type="submit">Giriş yap</button>
+        </form>
+      {% endif %}
+    </section>
+  </main>
+</body>
 </html>

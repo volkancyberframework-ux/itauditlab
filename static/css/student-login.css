@@ -1,0 +1,64 @@
+:root {
+  color-scheme: dark;
+  --page: #06111f;
+  --card: #0d1d30;
+  --text: #f2f7ff;
+  --muted: #bfccda;
+  --line: #2c4159;
+  --accent: #efc46a;
+  --note: #efc46a0e;
+  --error: #ffb7ba;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #f2f5f9;
+  --card: #fff;
+  --text: #102039;
+  --muted: #46596f;
+  --line: #cad4e0;
+  --accent: #895907;
+  --note: #fff7e6;
+  --error: #a6192b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+main { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 24px 14px; }
+.entry {
+  width: min(100%, 438px);
+  padding: clamp(20px, 6vw, 36px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 12px 48px #04142612;
+}
+header, .brand { display: flex; align-items: center; gap: 10px; }
+.brand { margin-inline-end: auto; font-size: 21px; font-weight: 750; letter-spacing: -.6px; }
+.brand img { object-fit: contain; }
+.brand b { color: var(--accent); }
+button, input { font: inherit; border: 1px solid var(--line); border-radius: 10px; color: inherit; }
+button { cursor: pointer; }
+.theme-toggle { width: 38px; height: 38px; font-size: 19px; background: transparent; }
+.notice { margin-top: 24px; border-inline-start: 3px solid var(--accent); background: var(--note); padding: 12px 15px; border-radius: 3px 10px 10px 3px; }
+.notice strong { color: var(--accent); font-weight: 650; }
+.notice span { display: block; color: var(--muted); font-size: 15px; }
+h1 { font-size: 24px; line-height: 1.3; letter-spacing: -.65px; margin: 26px 0 18px; }
+form { display: grid; gap: 17px; }
+label { font-weight: 550; font-size: 14px; }
+input { display: block; width: 100%; font-size: 16px; font-weight: 400; padding: 11px 13px; margin-top: 6px; background: var(--page); }
+form button { color: #06111f; background: #efc46a; border: none; font-weight: 700; min-height: 48px; margin-top: 5px; }
+form button:hover { background: #f8cf7e; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.error { margin: 0; color: var(--error); font-size: 15px; }
+@media (max-width: 364px) {
+  .brand { font-size: 17px; gap: 4px; }
+  .brand img { width: 39px; height: 39px; }
+  header { gap: 6px; }
+}
+.entry .nav-inner { padding-block: 0; min-block-size: 0; gap: 8px; }
+.entry .nav-inner .brand { flex: 0 0 auto; white-space: nowrap; }
+.entry .nav-inner .brand > span { display: inline; }
+.entry .nav-inner > .grc-language { margin-inline-end: 0; }
+@media (max-width: 380px) {
+  .entry .nav-inner { gap: 5px; }
+  .entry .nav-inner .brand { font-size: 17px; gap: 4px; }
+}

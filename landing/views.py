@@ -39,7 +39,7 @@ def _notify_telegram(message):
         logger.exception('Kariyer pusulası Telegram bildirimi gönderilemedi.')
 
 
-def home(request):
+def reconcile_bootcamp_return(request):
     # Reconcile return visits as well as signed webhooks; never trust query amounts.
     checkout_id=request.GET.get('bootcamp_session','')
     if checkout_id.startswith('cs_') and len(checkout_id)<=255 and django_settings.STRIPE_SECRET_KEY:
@@ -51,6 +51,10 @@ def home(request):
                 fulfil(session)
         except Exception:
             logger.exception('Bootcamp üyeliği ödeme dönüşünde uzlaştırılamadı.')
+
+
+def home(request):
+    reconcile_bootcamp_return(request)
     site = SiteSetting.load()
     payment_url = site.payment_url or getattr(django_settings, 'PAYMENT_URL', '')
     language, _ = preference(request)

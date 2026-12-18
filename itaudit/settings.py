@@ -37,6 +37,8 @@ SKOOL_AUDIO_URL = config("SKOOL_AUDIO_URL", default="")
 
 import os
 
+# Hide the marketing pages independently of opening a cohort for payment.
+STUDENT_LOGIN_ONLY = config("STUDENT_LOGIN_ONLY", default=True, cast=bool)
 # Reopen registrations explicitly once the next cohort is ready.
 BOOTCAMP_ENROLLMENT_OPEN = config("BOOTCAMP_ENROLLMENT_OPEN", default=False, cast=bool)
 STRIPE_SECRET_KEY = config("STRIPE_SECRET_KEY", default="")
@@ -120,6 +122,7 @@ MIDDLEWARE = [
     'core.enrollment_lock.EnrollmentLockMiddleware',
     'core.middleware.FirstLoginPasswordMiddleware',
     'core.contact_notice.ContactNoticeMiddleware',
+    'landing.middleware.StudentEntryMiddleware',
     'landing.language.PublicLanguageMiddleware',
     'landing.middleware.LandingLegalMiddleware',
     'landing.middleware.LandingTrafficMiddleware',

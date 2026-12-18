@@ -102,6 +102,7 @@ def about_view(request):
     return render(request, "about.html")
 
 
+@never_cache
 def custom_login_view(request):
     from .contact_notice import WHATSAPP_NOTICE_PENDING
     from .enrollment_lock import LOCK_MESSAGE, is_enrollment_locked

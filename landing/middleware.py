@@ -1,7 +1,11 @@
 import logging
 import secrets
+from urllib.parse import urlencode
 
 from django.conf import settings
+from django.shortcuts import redirect
+from django.urls import reverse
+from django.utils.cache import add_never_cache_headers
 from django.db import IntegrityError, transaction
 from django.db.models import F
 from django.utils import timezone
@@ -28,6 +32,46 @@ def _is_bot(request):
 
 def _visitor_hash(identifier):
     return salted_hmac('landing-visitor', identifier, secret=settings.SECRET_KEY).hexdigest()
+
+
+class StudentEntryMiddleware:
+    """Pause promotion without intercepting lessons, account checks or payment callbacks."""
+
+    marketing_pages = {
+        "landing:home", "landing:career_compass", "landing:ot_bootcamp",
+        "landing:travel_bootcamp", "landing:regulations", "landing:corporate",
+        "landing:mobile_waitlist", "bootcamps", "for_individuals", "about", "coming-soon",
+    }
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        return self.get_response(request)
+
+    def process_view(self, request, view_func, view_args, view_kwargs):
+        if not settings.STUDENT_LOGIN_ONLY:
+            return None
+        match = request.resolver_match
+        if not (match.view_name in self.marketing_pages
+                or match.view_name.startswith("landing:knowledge_")
+                or (match.namespace == "landing" and match.route in {"travelbootcamp/", "kurumsal"})):
+            return None
+        if match.view_name == "landing:home" and request.GET.get("bootcamp_session"):
+            from .views import reconcile_bootcamp_return
+            reconcile_bootcamp_return(request)
+
+        if request.user.is_authenticated:
+            response = redirect("dashboard_student")
+        else:
+            target = reverse("login")
+            if "lang" in request.GET:
+                from .jurisdictions import preference
+                language, country = preference(request)
+                target += "?" + urlencode({"lang": language, "country": country})
+            response = redirect(target)
+        add_never_cache_headers(response)
+        return response
 
 
 class LandingTrafficMiddleware:

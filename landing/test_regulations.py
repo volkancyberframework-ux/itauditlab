@@ -10,6 +10,7 @@ from .legal_registry import DATA, get_regulations
 from .models import LegalRegulation, LegalRevision
 from .legal_sources import validate_source_url
 
+@override_settings(STUDENT_LOGIN_ONLY=False)
 class LegalRegistryTests(TestCase):
     def test_every_supported_country_has_only_native_reviewed_records(self):
         for language,countries in LANGUAGE_COUNTRIES.items():
@@ -113,6 +114,7 @@ class LegalRegistryTests(TestCase):
         self.assertEqual(row.source_hash,'oldhash')
 
 
+@override_settings(STUDENT_LOGIN_ONLY=False)
 class PublicCopyTranslationTests(TestCase):
     def test_server_copy_preserves_scripts_brands_and_form_values(self):
         from .public_translation import translate_public_html

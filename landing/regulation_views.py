@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.http import JsonResponse, HttpResponse
 from django.shortcuts import render
 from django.template.loader import render_to_string
@@ -23,6 +24,8 @@ def page(request):
 
 @require_GET
 def sitemap(request):
+    if settings.STUDENT_LOGIN_ONLY:
+        return HttpResponse('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>', content_type='application/xml')
     public_routes = ('bootcamps', 'for_individuals', 'landing:travel_bootcamp')
     paths = [*(reverse(name) for name in public_routes), *sitemap_paths()]
     urls = [f'<url><loc>{escape(canonical(path))}</loc></url>' for path in paths]

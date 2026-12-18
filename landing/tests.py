@@ -10,6 +10,7 @@ from .models import (
 )
 
 @override_settings(STATICFILES_STORAGE='django.contrib.staticfiles.storage.StaticFilesStorage')
+@override_settings(STUDENT_LOGIN_ONLY=False)
 class LandingTests(TestCase):
     def lead_data(self):
         return {'name':'Ada','email':'ada@example.com','whatsapp':'+90 555 000 00 00','profile_type':'student','english_awareness':'true','weekly_time':'true','age_over_45':'false','existing_it_experience':'false','eligibility_awareness':'true','career_clarity':'true','opportunity_awareness':'true','effort_awareness':'true','ethics_commitment':'true'}
@@ -367,6 +368,7 @@ class LandingTests(TestCase):
 
 
 @override_settings(STATICFILES_STORAGE='django.contrib.staticfiles.storage.StaticFilesStorage')
+@override_settings(STUDENT_LOGIN_ONLY=False)
 class TrafficTrackingTests(TestCase):
     def setUp(self):
         self.client.post('/api/cerez-tercihi/', {'analytics': 'true'})
@@ -427,6 +429,7 @@ class TrafficTrackingTests(TestCase):
 
 
 @override_settings(STATICFILES_STORAGE='django.contrib.staticfiles.storage.StaticFilesStorage')
+@override_settings(STUDENT_LOGIN_ONLY=False)
 class CorporateLandingTests(TestCase):
     def test_corporate_route_is_unpublished(self):
         for path in ('/kurumsal', '/kurumsal/', '/kurumsal/?lang=en&country=US'):
@@ -469,6 +472,7 @@ class CorporateLandingTests(TestCase):
         self.assertNotContains(response, 'GRC Ustası Partneri Ol')
         self.assertNotContains(response, reverse("landing:corporate"))
 
+@override_settings(STUDENT_LOGIN_ONLY=False)
 class OTTranslationTests(TestCase):
     def test_new_copy_has_catalog_entries_in_every_language(self):
         import json

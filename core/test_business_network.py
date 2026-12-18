@@ -3,7 +3,7 @@ from unittest.mock import patch
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Permission
 from django.db import OperationalError
-from django.test import TestCase, Client
+from django.test import TestCase, Client, override_settings
 from django.urls import reverse
 from .business_network import PROVINCES, INITIAL_ACTIVE, public_snapshot
 from .models import BusinessNetworkCity
@@ -78,6 +78,7 @@ class BusinessNetworkTests(TestCase):
         self.assertFalse(BusinessNetworkCity.objects.get(pk='43').is_active)
         self.assertTrue(BusinessNetworkCity.objects.get(pk='16').is_active)
         self.assertEqual(BusinessNetworkCity.objects.count(),81)
+    @override_settings(STUDENT_LOGIN_ONLY=False)
     def test_unavailable_api_degrades_without_failing_home(self):
         with patch('landing.business_network.public_snapshot',side_effect=OperationalError('offline')):
             self.assertEqual(self.client.get('/api/business-network/cities/').status_code,503)

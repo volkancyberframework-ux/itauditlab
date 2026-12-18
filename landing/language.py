@@ -57,8 +57,8 @@ class PublicLanguageMiddleware:
             copy=metadata_catalog(lang)
             config['seo'][lang]={key:copy.get(value,value) for key,value in seo_sources.items()}
         config['otPage'] = match.url_name == 'ot_bootcamp'
-        prices = public_program_prices(getattr(request, 'program_prices_at', None))
-        config['prices'] = prices['ot_security']
+        prices = {} if match.view_name == 'login' else public_program_prices(getattr(request, 'program_prices_at', None))
+        config['prices'] = prices.get('ot_security', {})
         config['legalPage'] = match.url_name == 'regulations'
         config['headings'] = {lang: row[1] for lang,row in UI.items()}
         config['eyebrows'] = {lang: row[0] for lang,row in UI.items()}
