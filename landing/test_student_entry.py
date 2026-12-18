@@ -11,14 +11,30 @@ from core.models import ContactChangeNotice, Course, Enrollment
 
 @override_settings(STUDENT_LOGIN_ONLY=True, TELEGRAM_BOT_TOKEN="", TELEGRAM_CHAT_ID="")
 class StudentEntryTests(TestCase):
-    def test_visitors_see_only_the_login_and_notice(self):
-        for url in ("/", "/?utm_source=old", "/cisa-egitimi/", "/grc-egitimi/", "/cism-egitimi/",
+    def test_home_shows_public_announcement_without_login_or_promotions(self):
+        for url in ("/", "/?utm_source=old", "/?lang=en", "/?next=/login/"):
+            with self.subTest(url=url):
+                page = self.client.get(url)
+                self.assertEqual(page.status_code, 200)
+                self.assertIn("no-store", page["Cache-Control"])
+                for copy in ("Tüm program kontenjanlarım dolmuştur.", "Gösterdiğiniz ilgi için teşekkür ederim.",
+                             "Platformu ve iş birliklerimizi geliştirmek için çalışıyoruz.",
+                             "Yeni projelerimi YouTube kanalım üzerinden takip edebilirsiniz.",
+                             "kendilerine sağlanan kanaldan erişime devam edebilirler.",
+                             "https://www.youtube.com/channel/UCki5h5npPunCWXENktDcNBA"):
+                    self.assertContains(page, copy, count=1)
+                for text in ("<form", "/login/", "dashboard-student", "data-program-checkout",
+                             "grc-cookie-banner", "site-language.js", "bootcamp-capacity", "Nisan 2027"):
+                    self.assertNotContains(page, text)
+
+    def test_marketing_links_return_to_announcement_and_student_login_stays_available(self):
+        for url in ("/cisa-egitimi/", "/grc-egitimi/", "/cism-egitimi/",
                     "/bt-denetimi-egitimi/", "/ot-guvenligi-bootcamp/", "/kamplar/", "/bireysel/",
                     "/kariyer-pusulasi/", "/travelbootcamp", "/travelbootcamp/", "/about/",
                     "/bilgi-merkezi/", "/ucretsiz-araclar/", "/mevzuat/", "/kurumsal", "/kurumsal/"):
             with self.subTest(url=url):
                 response = self.client.get(url)
-                self.assertRedirects(response, reverse("login"), fetch_redirect_response=False)
+                self.assertRedirects(response, reverse("landing:home"), fetch_redirect_response=False)
                 self.assertIn("no-store", response["Cache-Control"])
         page = self.client.get("/login/")
         for copy in ("Tüm programlar dolmuştur.", "İlginiz için teşekkür ederim.",
@@ -27,7 +43,7 @@ class StudentEntryTests(TestCase):
         for copy in ("bootcamp-capacity", "Nisan 2027", "satın alma", "data-program-checkout", "ot_security"):
             self.assertNotContains(page, copy)
         self.assertNotContains(self.client.get("/sitemap.xml"), "bootcamp")
-        self.assertContains(self.client.get("/?lang=en", follow=True), "All programs are full.")
+        self.assertContains(self.client.get("/login/?lang=en"), "All programs are full.")
         self.assertEqual(self.client.get("/yasal/gizlilik/").status_code, 200)
         self.assertEqual(self.client.get("/healthz/").status_code, 200)
 
@@ -43,20 +59,21 @@ class StudentEntryTests(TestCase):
         )
         enrollment = Enrollment.objects.create(user=user, course=course, orientation_seen=True)
         client = Client(enforce_csrf_checks=True)
-        client.get("/", follow=True)
+        client.get(reverse("login"))
         response = client.post(reverse("login"), {
             "email": user.email, "password": "local-test-only",
             "csrfmiddlewaretoken": client.cookies["csrftoken"].value,
         }, follow=True)
         self.assertEqual(response.request["PATH_INFO"], reverse("dashboard_student"))
         self.assertContains(response, course.turkish_name)
-        for path in ["/", "/login/", "/kamplar/", "/travelbootcamp/"]:
-            self.assertRedirects(client.get(path), reverse("dashboard_student"), fetch_redirect_response=False)
+        self.assertContains(client.get("/"), "Tüm program kontenjanlarım dolmuştur.")
+        self.assertRedirects(client.get("/login/"), reverse("dashboard_student"), fetch_redirect_response=False)
+        self.assertContains(client.get(reverse("dashboard_student")), course.turkish_name)
         enrollment.refresh_from_db()
         self.assertTrue(enrollment.orientation_seen)
         self.assertFalse(enrollment.is_archived)
         self.assertRedirects(client.get("/logout/"), reverse("login"))
-        self.assertRedirects(client.get("/"), reverse("login"))
+        self.assertContains(client.get("/"), "Tüm program kontenjanlarım dolmuştur.")
 
     @override_settings(BOOTCAMP_ENROLLMENT_OPEN=True)
     @patch("stripe.checkout.Session.create")

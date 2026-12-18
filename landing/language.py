@@ -35,7 +35,7 @@ class PublicLanguageMiddleware:
              and not (match.url_name or '').startswith('chip_'))
             or match.view_name == 'login'
         )
-        if (not public or response.streaming or response.status_code >= 400
+        if (getattr(request, 'program_notice', False) or not public or response.streaming or response.status_code >= 400
                 or not response.get('Content-Type', '').startswith('text/html')):
             return response
         content = response.content.decode(response.charset)

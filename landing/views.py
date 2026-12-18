@@ -6,6 +6,7 @@ from django.shortcuts import redirect, render
 from django.contrib.admin.views.decorators import staff_member_required
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.cache import add_never_cache_headers
 from django.views.decorators.http import require_POST
 import logging
 import json
@@ -55,6 +56,12 @@ def reconcile_bootcamp_return(request):
 
 def home(request):
     reconcile_bootcamp_return(request)
+    if django_settings.STUDENT_LOGIN_ONLY:
+        # Standalone announcement: omit the marketing scripts and consent overlay.
+        request.program_notice = True
+        response = render(request, 'landing/program_notice.html')
+        add_never_cache_headers(response)
+        return response
     site = SiteSetting.load()
     payment_url = site.payment_url or getattr(django_settings, 'PAYMENT_URL', '')
     language, _ = preference(request)

@@ -1,10 +1,8 @@
 import logging
 import secrets
-from urllib.parse import urlencode
 
 from django.conf import settings
 from django.shortcuts import redirect
-from django.urls import reverse
 from django.utils.cache import add_never_cache_headers
 from django.db import IntegrityError, transaction
 from django.db.models import F
@@ -38,7 +36,7 @@ class StudentEntryMiddleware:
     """Pause promotion without intercepting lessons, account checks or payment callbacks."""
 
     marketing_pages = {
-        "landing:home", "landing:career_compass", "landing:ot_bootcamp",
+        "landing:career_compass", "landing:ot_bootcamp",
         "landing:travel_bootcamp", "landing:regulations", "landing:corporate",
         "landing:mobile_waitlist", "bootcamps", "for_individuals", "about", "coming-soon",
     }
@@ -57,19 +55,7 @@ class StudentEntryMiddleware:
                 or match.view_name.startswith("landing:knowledge_")
                 or (match.namespace == "landing" and match.route in {"travelbootcamp/", "kurumsal"})):
             return None
-        if match.view_name == "landing:home" and request.GET.get("bootcamp_session"):
-            from .views import reconcile_bootcamp_return
-            reconcile_bootcamp_return(request)
-
-        if request.user.is_authenticated:
-            response = redirect("dashboard_student")
-        else:
-            target = reverse("login")
-            if "lang" in request.GET:
-                from .jurisdictions import preference
-                language, country = preference(request)
-                target += "?" + urlencode({"lang": language, "country": country})
-            response = redirect(target)
+        response = redirect("landing:home")
         add_never_cache_headers(response)
         return response
 
@@ -84,7 +70,8 @@ class LandingTrafficMiddleware:
         response = self.get_response(request)
         match = getattr(request, 'resolver_match', None)
         if (
-            request.method != 'GET'
+            getattr(request, 'program_notice', False)
+            or request.method != 'GET'
             or response.status_code >= 400
             or not match
             or match.view_name not in TRACKED_URL_NAMES
@@ -163,7 +150,8 @@ class LandingLegalMiddleware:
     def __call__(self, request):
         response = self.get_response(request)
         match = getattr(request, 'resolver_match', None)
-        if (match and match.namespace == 'landing' and match.url_name != 'traffic_dashboard'
+        if (not getattr(request, 'program_notice', False) and match
+                and match.namespace == 'landing' and match.url_name != 'traffic_dashboard'
                 and not response.streaming and response.status_code < 400
                 and response.get('Content-Type', '').startswith('text/html')):
             from django.template.loader import render_to_string
