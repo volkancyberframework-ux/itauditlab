@@ -1,0 +1,18 @@
+{% load static %}
+{% if bootcamp_closed and not open_assessment and not request.GET.bootcamp_session %}
+<link rel="stylesheet" href="{% static 'css/bootcamp-capacity.css' %}">
+<dialog class="capacity-dialog" id="bootcamp-capacity" aria-labelledby="capacity-title" aria-describedby="capacity-date capacity-thanks">
+  <form method="dialog">
+    <div class="capacity-head">
+      <img src="{% static 'img/grc-ustasi-logo-160.webp' %}" alt="" width="50" height="50">
+      <span translate="no">GRC Ustası</span>
+      <button class="capacity-close" aria-label="Pencereyi kapat" type="submit">×</button>
+    </div>
+    <h2 id="capacity-title">Tüm Bootcamp programlarının kontenjanı dolmuştur.</h2>
+    <p id="capacity-date">Kayıtlar Nisan 2027’de tekrar açılacaktır.</p>
+    <p id="capacity-thanks">Teşekkür ederim.</p>
+    <button type="submit" class="capacity-ok" autofocus>Anladım</button>
+  </form>
+</dialog>
+<script src="{% static 'js/bootcamp-capacity.js' %}" defer></script>
+{% endif %}

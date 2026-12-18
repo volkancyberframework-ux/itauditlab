@@ -38,6 +38,7 @@ class TravelTests(TestCase):
         return self.client.post(reverse('landing:travel_webhook'), body, content_type='application/json',
                                 HTTP_STRIPE_SIGNATURE=signature or f't={timestamp},v1={digest}')
 
+    @override_settings(BOOTCAMP_ENROLLMENT_OPEN=True)
     def test_page_has_six_sections_and_consistent_ctas(self):
         response = self.client.get(reverse('landing:travel_bootcamp'))
         self.assertEqual(response.status_code, 200)
@@ -47,6 +48,7 @@ class TravelTests(TestCase):
         self.assertNotContains(response, 'sk_test_placeholder')
         self.assertNotContains(response, 'whsec_test')
 
+    @override_settings(BOOTCAMP_ENROLLMENT_OPEN=True)
     def test_checkout_price_cannot_be_changed_by_client(self):
         with patch('landing.travel.stripe.checkout.Session.create', return_value=SimpleNamespace(url='https://checkout.stripe.com/c/pay/cs_test')) as create:
             response = self.client.post(reverse('landing:travel_checkout'), {'amount': 1, 'currency': 'try'})
@@ -59,6 +61,7 @@ class TravelTests(TestCase):
         self.assertIn('{CHECKOUT_SESSION_ID}', args['success_url'])
         self.assertEqual(TravelRegistration.objects.count(), 0)
 
+    @override_settings(BOOTCAMP_ENROLLMENT_OPEN=True)
     def test_checkout_json_and_csrf(self):
         self.assertEqual(Client(enforce_csrf_checks=True).post(reverse('landing:travel_checkout')).status_code, 403)
         with patch('landing.travel.stripe.checkout.Session.create', return_value=SimpleNamespace(url='https://checkout.stripe.com/test')):
@@ -66,12 +69,14 @@ class TravelTests(TestCase):
         self.assertEqual(response.json()['url'], 'https://checkout.stripe.com/test')
 
     @override_settings(STRIPE_SECRET_KEY='')
+    @override_settings(BOOTCAMP_ENROLLMENT_OPEN=True)
     def test_checkout_closed_without_stripe_key(self):
         with patch('landing.travel.stripe.checkout.Session.create') as create:
             self.assertEqual(self.client.post(reverse('landing:travel_checkout')).status_code, 503)
             create.assert_not_called()
 
     @override_settings(TRAVEL_BOOTCAMP_WEBHOOK_SECRET='')
+    @override_settings(BOOTCAMP_ENROLLMENT_OPEN=True)
     def test_direct_checkout_without_webhook_does_not_mark_paid(self):
         with patch('landing.travel.stripe.checkout.Session.create', return_value=SimpleNamespace(url='https://checkout.stripe.com/c/pay/cs_test')):
             response = self.client.get(reverse('landing:travel_checkout'))

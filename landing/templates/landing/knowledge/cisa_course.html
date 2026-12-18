@@ -1,7 +1,8 @@
 {% extends 'landing/knowledge/base.html' %}
 {% block body %}
+{% include 'landing/_capacity_dialog.html' %}
 <div class="actions">
-  <a class="btn" href="#kayit">Ücret ve kayıt</a>
+  <a class="btn" href="#kayit">{% if bootcamp_closed %}Kayıt durumu{% else %}Ücret ve kayıt{% endif %}</a>
   <a href="{% url 'landing:knowledge_tool' 'cisa-testi' %}">Ücretsiz CISA testini çöz →</a>
 </div>
 
@@ -17,7 +18,7 @@
   </section>
 
   <section class="knowledge-card" id="kayit" aria-labelledby="cisa-enrollment">
-    <h2 id="cisa-enrollment">Ücret ve kayıt</h2>
+    <h2 id="cisa-enrollment">{% if bootcamp_closed %}Kayıt durumu{% else %}Ücret ve kayıt{% endif %}</h2>
     {% include 'landing/knowledge/_course_checkout.html' %}
   </section>
 </div>

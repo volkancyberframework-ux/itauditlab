@@ -1,0 +1,39 @@
+html:has(#bootcamp-capacity[open]) { overflow: hidden; }
+dialog.capacity-dialog {
+  --accent: #efc46a;
+  --text: #f3f7fc;
+  --sub: #bbcadb;
+  box-sizing: border-box;
+  width: min(488px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 36px);
+  padding: 0;
+  margin: auto;
+  background: #0d1d30;
+  color: var(--text);
+  border: 1px solid #ffffff26;
+  border-radius: 22px;
+  box-shadow: 0 24px 90px #0005;
+  font: 16px/1.55 Inter, system-ui, sans-serif;
+  text-align: start;
+}
+[data-theme="light"] .capacity-dialog, [data-bs-theme="light"] .capacity-dialog {
+  background: #fff;
+  --accent: #906010;
+  --text: #102039;
+  --sub: #475a70;
+}
+.capacity-dialog::backdrop { background: rgb(3 11 22 / 72%); backdrop-filter: blur(5px); }
+.capacity-dialog form { margin: 0; padding: clamp(22px, 5vw, 34px); }
+.capacity-dialog .capacity-head { display: flex; align-items: center; gap: 10px; color: var(--accent); font-weight: 750; font-size: 18px; }
+.capacity-dialog h2 { color: var(--text); font-size: clamp(23px, 5.8vw, 28px); line-height: 1.22; letter-spacing: -.025em; margin: 24px 0 16px; text-wrap: balance; }
+.capacity-dialog p { margin: 6px 0; color: var(--sub); font-size: 16px; }
+.capacity-dialog #capacity-date { color: var(--text); }
+.capacity-dialog button { border: none; cursor: pointer; border-radius: 12px; }
+.capacity-dialog .capacity-close { margin-inline-start: auto; font-size: 27px; background: transparent; color: var(--sub); width: 44px; height: 44px; line-height: 1; }
+.capacity-dialog .capacity-ok { margin-top: 22px; width: 100%; padding: 13px; color: #081525; font: inherit; font-weight: 700; background: #efc46a; }
+.capacity-dialog button:hover { filter: brightness(1.08); }
+.capacity-dialog button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.capacity-status { border-inline-start: 3px solid #daa941; padding: 6px 0 6px 14px; margin-block: 14px; text-align: start; line-height: 1.5; }
+.capacity-status b, .capacity-status span { display: block; color: inherit; font-size: 15px; }
+.capacity-status span { font-size: 14px; margin-top: 4px; }

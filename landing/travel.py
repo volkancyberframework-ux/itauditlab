@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone as dt_timezone
 from zoneinfo import ZoneInfo
 
 import stripe
+from landing.enrollment import enrollment_required
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
@@ -57,6 +58,7 @@ def page(request):
 
 @never_cache
 @require_http_methods(['GET', 'POST'])
+@enrollment_required
 def checkout(request):
     # The same local endpoint is used by every CTA. No hand-made Payment Link needed.
     if settings.TRAVEL_BOOTCAMP_PAYMENT_LINK:

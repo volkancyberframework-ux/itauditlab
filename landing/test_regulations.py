@@ -1,3 +1,4 @@
+from django.test import override_settings
 from copy import deepcopy
 from unittest.mock import patch
 from datetime import date
@@ -81,6 +82,7 @@ class LegalRegistryTests(TestCase):
         self.assertContains(sitemap,'country=CL')
         self.assertGreaterEqual(sitemap.content.count(b'<url>'), 53)
 
+    @override_settings(BOOTCAMP_ENROLLMENT_OPEN=True)
     def test_home_uses_jurisdiction_and_keeps_forms(self):
         for path in ['/']:
             response=self.client.get(path,{'lang':'es','country':'MX'})

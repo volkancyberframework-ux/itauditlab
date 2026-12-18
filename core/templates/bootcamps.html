@@ -7,6 +7,7 @@
     <link rel="canonical" href="https://www.grcustasi.com/kamplar/">
 {% endblock %}
 {% block content %}
+{% include 'landing/_capacity_dialog.html' %}
 <style>
 :root {
   --bc-page-bg:#f8fafc;
@@ -450,7 +451,7 @@ html[data-bs-theme="dark"] .btn-close {
 
                         <div class="small opacity-75">
 
-                          Fiyat, ödeme planı ve program hakkında
+                          {% if bootcamp_closed %}Program hakkında{% else %}Fiyat, ödeme planı ve program hakkında{% endif %}
                           e-posta üzerinden destek ekibimizle
                           görüşebilirsiniz.
 
@@ -481,7 +482,7 @@ html[data-bs-theme="dark"] .btn-close {
 
                 </button>
 
-                <form
+                {% if bootcamp_closed %}{% include 'landing/_capacity_status.html' %}{% else %}<form
                   method="post"
                   action="{% url 'bootcamp_checkout' b.slug %}">
 
@@ -495,7 +496,7 @@ html[data-bs-theme="dark"] .btn-close {
 
                   </button>
 
-                </form>
+                </form>{% endif %}
 
               </div>
 

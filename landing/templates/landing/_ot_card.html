@@ -11,13 +11,13 @@
     {% include "landing/_program_price.html" with product=ot_bootcamp %}
     <p>12 Ay | 150 Saat Çalışma | 150 Saat Aktivite | Birebir Eğitim</p>
     <p>Ücretsiz ömür boyu GRC Ustası mobil uygulaması üyeliği tüm katılımcılara dahildir.</p>
-    <form data-program-checkout="ot_security" method="post" action="{% url 'landing:checkout' %}">
+    {% if bootcamp_closed %}{% include 'landing/_capacity_status.html' %}{% else %}<form data-program-checkout="ot_security" method="post" action="{% url 'landing:checkout' %}">
       {% csrf_token %}
       <input type="hidden" name="product" value="ot_security">
       <input type="hidden" name="language" value="{{ pricing_language }}">
       <input type="hidden" name="displayed_amount" value="{{ ot_bootcamp.current_amount }}">
       {% include "landing/_payment_readiness.html" %}
       <button class="btn payment-action" type="submit">OT Güvenliği Bootcamp'e Katıl</button>
-    </form>
+    </form>{% endif %}
   </div>
 </article>

@@ -71,6 +71,7 @@ class KnowledgeTests(TestCase):
         self.client.post(reverse('landing:cookie_consent'), {'analytics': 'false'})
         self.assertContains(self.client.get('/'), 'data-analytics-consent="false"')
 
+    @override_settings(BOOTCAMP_ENROLLMENT_OPEN=True)
     def test_cisa_course_is_discoverable_and_uses_existing_checkout(self):
         url = reverse('landing:knowledge_cisa_course')
         canonical = 'https://www.grcustasi.com' + url
@@ -89,6 +90,7 @@ class KnowledgeTests(TestCase):
             self.assertContains(self.client.get(source), f'href="{url}"')
         self.assertContains(self.client.get('/sitemap.xml'), f'<loc>{canonical}</loc>', count=1)
 
+    @override_settings(BOOTCAMP_ENROLLMENT_OPEN=True)
     def test_education_pages_are_indexable_and_linked_from_resources(self):
         courses = (
             ('knowledge_it_audit_course', 'cisa', 'it-audit', 'denetim-plani', 'denetci-degerlendirmesi'),

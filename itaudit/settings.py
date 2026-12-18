@@ -37,6 +37,8 @@ SKOOL_AUDIO_URL = config("SKOOL_AUDIO_URL", default="")
 
 import os
 
+# Reopen registrations explicitly once the next cohort is ready.
+BOOTCAMP_ENROLLMENT_OPEN = config("BOOTCAMP_ENROLLMENT_OPEN", default=False, cast=bool)
 STRIPE_SECRET_KEY = config("STRIPE_SECRET_KEY", default="")
 MOBILE_STRIPE_WEBHOOK_SECRET = config("MOBILE_STRIPE_WEBHOOK_SECRET", default="")
 TRAVEL_BOOTCAMP_WEBHOOK_SECRET = config("TRAVEL_BOOTCAMP_WEBHOOK_SECRET", default="")
@@ -136,6 +138,7 @@ TEMPLATES = [
             'context_processors': [
                 'django.template.context_processors.debug',
                 'django.template.context_processors.request',
+                'landing.enrollment.availability',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'core.progress_guard.entry_context',

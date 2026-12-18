@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="{% static 'css/ot-bootcamp.css' %}">
 </head>
 <body class="ot-detail">
+  {% include 'landing/_capacity_dialog.html' %}
   <a class="skip" href="#main">İçeriğe geç</a>
   <header class="ot-header">
     <div class="wrap container ot-header-inner">
@@ -37,7 +38,7 @@
         {% if pricing_language == "tr" %}<p>{{ product.title }}</p>{% endif %}
         <p class="ot-lead">Endüstriyel kontrol sistemlerini, üretim ortamlarını, OT ağlarını ve kritik altyapıları güvenlik ve risk yönetimi bakış açısıyla inceleyin.</p>
         <div class="ot-hero-actions">
-          <a class="btn" href="#kayit">OT Güvenliği Bootcamp'e Katıl</a>
+          {% if bootcamp_closed %}<a class="btn" href="#kayit">Kayıt durumu</a>{% else %}<a class="btn" href="#kayit">OT Güvenliği Bootcamp'e Katıl</a>{% endif %}
           <a class="ot-secondary" href="#program">Program kapsamı <span aria-hidden="true">↓</span></a>
         </div>
       </div>
@@ -60,7 +61,7 @@
         <strong class="ot-price" data-program-price="ot_security" translate="no">{{ product.current_price_display }}</strong>
         <p>Toplam 300 saatlik çalışma ve uygulama</p>
         <p class="ot-membership">Ücretsiz ömür boyu GRC Ustası mobil uygulaması üyeliği tüm katılımcılara dahildir.</p>
-        <form data-program-checkout="ot_security" method="post" action="{% url 'landing:checkout' %}">
+        {% if bootcamp_closed %}{% include 'landing/_capacity_status.html' %}{% else %}<form data-program-checkout="ot_security" method="post" action="{% url 'landing:checkout' %}">
           {% csrf_token %}
           <input type="hidden" name="product" value="ot_security">
           <input type="hidden" name="language" value="{{ pricing_language }}">
@@ -68,7 +69,7 @@
           {% include "landing/_payment_readiness.html" %}
           <button class="btn payment-action" type="submit">OT Güvenliği Bootcamp'e Katıl</button>
         </form>
-        <small>Güvenli ödeme · Stripe</small>
+        <small>Güvenli ödeme · Stripe</small>{% endif %}
       </section>
     </div>
     {% if pricing_language == "tr" %}

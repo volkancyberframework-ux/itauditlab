@@ -1,11 +1,11 @@
     <div class="bootcamp-purchase">
       <div>{% include 'landing/_program_price.html' %}<small>{{ product.price_note|default:"Tek seferlik program ücreti" }}</small></div>
-      <form method="post" action="{% url 'landing:checkout' %}" data-program-checkout="{{ product.key }}">
+      {% if bootcamp_closed %}{% include 'landing/_capacity_status.html' %}{% else %}<form method="post" action="{% url 'landing:checkout' %}" data-program-checkout="{{ product.key }}">
         {% csrf_token %}
         <input type="hidden" name="product" value="{{ product.key }}">
         <input type="hidden" name="language" value="tr">
         <input type="hidden" name="displayed_amount" value="{{ product.current_amount }}">
         {% include 'landing/_payment_readiness.html' %}
         <button class="btn payment-action" type="submit">{{ product.cta|default:"Stripe ile Peşin Öde" }} <span aria-hidden="true">→</span></button>
-      </form>
+      </form>{% endif %}
     </div>

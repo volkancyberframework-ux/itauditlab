@@ -2,6 +2,7 @@ from __future__ import annotations
 import json
 from datetime import timedelta
 
+from landing.enrollment import enrollment_required
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout, get_user_model
@@ -644,6 +645,7 @@ def get_client_ip(request):
 
 
 @require_POST
+@enrollment_required
 def bootcamp_checkout(request, slug):
     bootcamp = get_object_or_404(Bootcamp, slug=slug, is_active=True)
 

@@ -558,7 +558,7 @@
       })();
     </script>
 
-      <div class="modal fade" id="bootcampDiscountModal" tabindex="-1" aria-labelledby="bootcampDiscountModalLabel" aria-hidden="true">
+      {% if not bootcamp_closed %}<div class="modal fade" id="bootcampDiscountModal" tabindex="-1" aria-labelledby="bootcampDiscountModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
         <div class="modal-header border-0 pb-0">
@@ -662,7 +662,7 @@
         }
       });
     })();
-  </script>
+  </script>{% endif %}
 
   <script>
   function getCookie(name) {

@@ -4,7 +4,7 @@ from django.urls import reverse
 from .bootcamp_catalog import PUBLIC_LANGUAGES, public_program_prices
 
 
-@override_settings(STATICFILES_STORAGE='django.contrib.staticfiles.storage.StaticFilesStorage')
+@override_settings(BOOTCAMP_ENROLLMENT_OPEN=True, STATICFILES_STORAGE='django.contrib.staticfiles.storage.StaticFilesStorage')
 class ProgramPricingTests(TestCase):
     @override_settings(STRIPE_SECRET_KEY='sk_test_placeholder')
     def test_every_program_language_uses_fixed_currency_and_server_amount(self):

@@ -13,6 +13,7 @@ from .models import (
 class LandingTests(TestCase):
     def lead_data(self):
         return {'name':'Ada','email':'ada@example.com','whatsapp':'+90 555 000 00 00','profile_type':'student','english_awareness':'true','weekly_time':'true','age_over_45':'false','existing_it_experience':'false','eligibility_awareness':'true','career_clarity':'true','opportunity_awareness':'true','effort_awareness':'true','ethics_commitment':'true'}
+    @override_settings(BOOTCAMP_ENROLLMENT_OPEN=True)
     def test_home(self):
         response = self.client.get('/')
         self.assertContains(response, 'Bu alan sana ne kadar uygun?', status_code=200)
@@ -105,6 +106,7 @@ class LandingTests(TestCase):
         self.assertContains(response, f'href="{reverse("login")}">Giriş →</a>')
 
     @override_settings(STRIPE_SECRET_KEY='sk_test_placeholder')
+    @override_settings(BOOTCAMP_ENROLLMENT_OPEN=True)
     def test_checkout_creates_grc_ustasi_stripe_session(self):
         from unittest.mock import patch
         with patch('stripe.checkout.Session.create') as create_session:
@@ -120,6 +122,7 @@ class LandingTests(TestCase):
         self.assertEqual(payload['line_items'][0]['price_data']['currency'], 'try')
 
     @override_settings(STRIPE_SECRET_KEY='sk_test_placeholder')
+    @override_settings(BOOTCAMP_ENROLLMENT_OPEN=True)
     def test_cisa_checkout_uses_catalog_product(self):
         with patch('stripe.checkout.Session.create') as create_session:
             create_session.return_value.id = 'cs_catalog_test'
@@ -133,6 +136,7 @@ class LandingTests(TestCase):
         self.assertEqual(payload['line_items'][0]['price_data']['unit_amount'], 6_999_900)
 
     @override_settings(STRIPE_SECRET_KEY='sk_test_placeholder')
+    @override_settings(BOOTCAMP_ENROLLMENT_OPEN=True)
     def test_retired_student_package_cannot_start_checkout(self):
         with patch('stripe.checkout.Session.create') as create_session:
             response = self.client.post(reverse('landing:checkout'), {'product': 'grc_student'})
@@ -140,6 +144,7 @@ class LandingTests(TestCase):
         create_session.assert_not_called()
 
     @override_settings(STRIPE_SECRET_KEY='sk_test_placeholder')
+    @override_settings(BOOTCAMP_ENROLLMENT_OPEN=True)
     def test_ot_checkout_uses_server_price_and_product(self):
         with patch('stripe.checkout.Session.create') as create_session:
             create_session.return_value.id = 'cs_catalog_test'
@@ -163,6 +168,7 @@ class LandingTests(TestCase):
         self.assertContains(home, 'IEC 62443, NIST SP 800-82')
         self.assertNotContains(home, 'Risk senaryolarını keşfet')
 
+    @override_settings(BOOTCAMP_ENROLLMENT_OPEN=True)
     def test_checkout_rejects_unknown_bootcamp(self):
         response = self.client.post(reverse('landing:checkout'), {'product': 'unknown'})
         self.assertEqual(response.status_code, 400)
@@ -481,6 +487,7 @@ class OTTranslationTests(TestCase):
             self.assertIn('TRY', catalog['₺119.999'])
 
     @override_settings(STRIPE_SECRET_KEY='sk_test_placeholder')
+    @override_settings(BOOTCAMP_ENROLLMENT_OPEN=True)
     def test_payment_product_is_localized_with_language_price(self):
         import json
         from pathlib import Path

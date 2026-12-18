@@ -1,3 +1,4 @@
+from landing.enrollment import enrollment_required
 from django.conf import settings as django_settings
 from django.db import IntegrityError
 from django.http import HttpResponseGone, JsonResponse
@@ -137,6 +138,7 @@ def ot_bootcamp(request):
 
 
 @require_POST
+@enrollment_required
 def create_checkout(request):
     product_key = request.POST.get('product', '').strip().lower()
     product = BOOTCAMPS_BY_KEY.get(product_key)

@@ -1,7 +1,8 @@
 {% extends 'landing/knowledge/base.html' %}
 {% block body %}
+{% include 'landing/_capacity_dialog.html' %}
 <div class="actions">
-  <a class="btn" href="#kayit">Ücret ve kayıt</a>
+  <a class="btn" href="#kayit">{% if bootcamp_closed %}Kayıt durumu{% else %}Ücret ve kayıt{% endif %}</a>
   <a href="{% url 'landing:knowledge_tool' course.tool.0 %}">{{ course.tool.1 }} →</a>
 </div>
 
@@ -16,7 +17,7 @@
   </section>
 
   <section class="knowledge-card" id="kayit" aria-labelledby="course-enrollment">
-    <h2 id="course-enrollment">Ücret ve kayıt</h2>
+    <h2 id="course-enrollment">{% if bootcamp_closed %}Kayıt durumu{% else %}Ücret ve kayıt{% endif %}</h2>
     <p><strong>{{ product.title }}</strong></p>
     {% include 'landing/knowledge/_course_checkout.html' %}
   </section>
