@@ -25,7 +25,7 @@ class StudentEntryTests(TestCase):
                              "https://www.youtube.com/channel/UCki5h5npPunCWXENktDcNBA"):
                     self.assertContains(page, copy, count=1)
                 for text in ("<form", "dashboard-student", "data-program-checkout",
-                             "grc-cookie-banner", "site-language.js", "bootcamp-capacity", "Nisan 2027"):
+                             "grc-cookie-banner", "site-language.js", "bootcamp-capacity", "Ekim 2027"):
                     self.assertNotContains(page, text)
 
     def test_marketing_links_return_to_announcement_and_student_login_stays_available(self):
@@ -41,7 +41,7 @@ class StudentEntryTests(TestCase):
         for copy in ("Tüm programlar dolmuştur.", "İlginiz için teşekkür ederim.",
                      'name="email"', 'name="password"', 'name="csrfmiddlewaretoken"'):
             self.assertContains(page, copy, count=1)
-        for copy in ("bootcamp-capacity", "Nisan 2027", "satın alma", "data-program-checkout", "ot_security"):
+        for copy in ("bootcamp-capacity", "Ekim 2027", "satın alma", "data-program-checkout", "ot_security"):
             self.assertNotContains(page, copy)
         self.assertNotContains(self.client.get("/sitemap.xml"), "bootcamp")
         self.assertContains(self.client.get("/login/?lang=en"), "All programs are full.")

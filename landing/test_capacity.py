@@ -20,12 +20,12 @@ class CapacityTests(TestCase):
             with self.subTest(url=url):
                 page = self.client.get(url)
                 self.assertContains(page, 'id="bootcamp-capacity"', count=1)
-                self.assertContains(page, "Kayıtlar Nisan 2027’de tekrar açılacaktır.")
+                self.assertContains(page, "Kayıtlar Ekim 2027’de tekrar açılacaktır.")
                 for text in ('data-program-checkout', 'action="/odeme/', 'class="tb-button tb-direct-checkout"',
                              'old-payment', 'Taksit için e-posta', 'career-program-modal', 'bootcampDiscountModal'):
                     self.assertNotContains(page, text)
         self.assertContains(self.client.get("/"), 'class="capacity-status"', count=4)
-        self.assertContains(self.client.get("/?lang=en"), 'Registration will reopen in April 2027.')
+        self.assertContains(self.client.get("/?lang=en"), 'Registration will reopen in October 2027.')
         self.assertNotContains(self.client.get("/kariyer-pusulasi/"), 'id="bootcamp-capacity"')
 
     @patch("stripe.checkout.Session.create")

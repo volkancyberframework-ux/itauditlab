@@ -20,7 +20,7 @@ def enrollment_required(view):
                 "ok": False,
                 "code": "bootcamp_full",
                 "message": "Tüm programlar dolmuştur. İlginiz için teşekkür ederim." if settings.STUDENT_LOGIN_ONLY
-                           else "Tüm Bootcamp programlarının kontenjanı dolmuştur. Kayıtlar Nisan 2027’de tekrar açılacaktır. Teşekkür ederim.",
+                           else "Tüm Bootcamp programlarının kontenjanı dolmuştur. Kayıtlar Ekim 2027’de tekrar açılacaktır. Teşekkür ederim.",
             }, status=409, json_dumps_params={"ensure_ascii": False})
             response["Cache-Control"] = "no-store"
             return response
