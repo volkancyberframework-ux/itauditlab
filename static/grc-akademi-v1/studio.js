@@ -243,7 +243,7 @@ function setupKilit(){
   let y=clamp(pos?.y??h-bh-20,h-bh)
   // Keep the default position clear of answers and video controls. A manual drop always wins.
   if(!pos){
-   const selectors='header button,.academy-end a,.academy-end button,.academy-end h2,main button,main input,main textarea,main video,main a:not(.cards a),.details,.out,.name h1,.trial-strip,#body p,#body b,.pass-details,.banner .selection,.banner .hero-points,.banner h1,.hero-intro'
+   const selectors='header button,.academy-end a,.academy-end button,.academy-end h2,main button,main input,main textarea,main video,main a:not(.cards a),.details,.out,.name h1,.trial-strip,#body p,#body b,.banner .hero-points,.banner h1,.hero-intro'
    const boxes=[...document.querySelectorAll(selectors)].flatMap(el=>{
     if(el.matches('#body p,#body b,.name h1')){
      const range=document.createRange();range.selectNodeContents(el)

@@ -342,12 +342,7 @@ function home(page){
  const first=saved.last!=null&&locate(saved.last)>=0&&!all[locate(saved.last)].lessons.find(l=>l.id===saved.last)?.locked?saved.last:4
  const banner='<section class="banner illustrated">'+scene('bootcamp','endüstriyel güvenlik laboratuvarında')+'<div class="scene-copy"><div class="eyeline"><i></i> VOLKAN GÜLER &nbsp; / &nbsp; CISA, CISM</div><h1>Sen öğrenmeye odaklan,<br><em>gerisini bana bırak.</em></h1><p class="hero-intro">Bootcamp’leri, sahada karşılaşacağın vakaları çözerek tecrübe kazanman için tasarladım.</p>'+heroPoints()+'<div class="buttons"><button class="btn" id="all">'+(data.access?'Derse devam et'+ic('arrow'):passLabel())+'</button><button class="ghost" id="start">'+ic('book')+(data.access?'Eğitimlerim':'İçeriği gör')+'</button></div></div></section>'
  const library=`<section class="illustrated panel member-art">${scene('egitimlerim','kütüphanede ders çalışıyor')}<div class="scene-copy"><div class="eyeline"><i></i> GRC USTASI</div><h1>Eğitimlerim</h1><button class="btn" id="resume-class">${saved.last!=null?'Kaldığım yerden devam et':'İlk derse başla'} ${ic('arrow')}</button></div></section>`
- const benefits=`<div class="pass-details">
- <div>${ic('user')}<div><b>Sınırsız birebir Zoom görüşmesi</b><p>Bir yıl boyunca takvimden sana uygun gün ve saati seç.</p></div></div>
- <div>${ic('book')}<div><b>Sürekli güncellenen içerikler</b><p>Yeni vakalarla riskleri değerlendir, kanıtları incele ve bulgu yaz.</p></div></div>
- <div>${ic('done')}<div><b>Yenilemede %70 indirim</b><p>İkinci yıldan itibaren yılda <span style="white-space:nowrap">${price(data.renewal)}</span>. Otomatik yenileme yok.</p></div></div>
- </div>`
- const intro=mine?library:catalog?'':banner+(data.access?'':benefits)
+ const intro=mine?library:catalog?'':banner
  const title=mine?'Programlarım':filter==='Tümü'?'Bootcamp’ler':'Eğitimler'
  const heading=catalog?'<h1>'+title+'</h1>':'<h2>'+title+'</h2>'
  app.innerHTML=intro+'<div class="heading">'+heading+'<div id="filters"></div></div><div class="cards"></div><p class="foot">Ders sayıları müfredatın hedef kapsamını gösterir. CISA ve CISM sınavlarına yönelik bağımsız hazırlık eğitimleridir. Tamamlama belgesi ISACA sertifikası yerine geçmez.</p>'

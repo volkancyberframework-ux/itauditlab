@@ -209,12 +209,6 @@ dialog .ai-offer p{font:400 13px/1.45 -apple-system,BlinkMacSystemFont,Arial,san
 @media print{.academy-end{display:none}}
 
 /* Annual pass */
-.pass-details{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 30px;gap:20px;padding:0 5px 24px;border-bottom:1px solid #273140}
-.pass-details>div{display:flex;gap:12px;align-items:flex-start}
-.pass-details>div+div{border-left:1px solid #283343;padding-left:clamp(16px,2vw,34px)}
-.pass-details svg{color:#f8c462;margin-top:1px}
-.pass-details b{font-size:15px;letter-spacing:-.02em;font-weight:650}
-.pass-details p{font-size:13.5px;line-height:1.45;color:#acb9c8;margin-top:5px;max-width:41ch}
 dialog .renew-note{font-size:13px;margin:0 0 14px;line-height:1.45;color:#c5d1e1}
 .renew-note b{color:#ffd37a;font-weight:600}
 .course-ref{display:inline-flex;color:#a1c5dc;font-size:13px;line-height:1.5;padding:9px}
@@ -225,25 +219,9 @@ dialog .renew-note{font-size:13px;margin:0 0 14px;line-height:1.45;color:#c5d1e1
 #kilit-verify p{font-size:13px;color:#a5e2ce}
 #kilit-verify p:empty{display:none}
 #verify-account{overflow-wrap:anywhere}
-@media(max-width:960px){
- .pass-details{gap:12px}
- .pass-details>div{gap:7px}
- .pass-details b{font-size:14px}
- .pass-details p{font-size:13px}
-}
-@media(max-width:760px){
- .pass-details{grid-template-columns:1fr;margin-bottom:20px;padding-bottom:17px;gap:14px}
- .pass-details>div+div{border:0;padding:0}
- .pass-details>div{gap:12px}
- .pass-details p{max-width:none;margin-top:2px}
- .pass-details svg{width:18px;height:18px}
-}
 @media(max-width:700px){
  body:has(.workspace) #kilit-buddy{width:51px;height:54px}
  body:has(.workspace) #kilit-buddy b{font-size:9px}
- .pass-details{margin-right:76px}
- .pass-details>div{gap:9px}
- .pass-details b{line-height:1.3}
  #filters{row-gap:6px}
 }
 
