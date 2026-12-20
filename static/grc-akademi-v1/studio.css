@@ -351,3 +351,5 @@ dialog:has(.room) #dialog-title{margin:0 40px 8px 0;font-size:clamp(21px,2vw,26p
 .kilit-gift s{opacity:.72;margin-right:3px}
 .kilit-gift small{color:#bbd6d4;line-height:1.45}
 .kilit-gift a{margin-top:4px;background:#9feed3;padding:10px;color:#08291e;text-align:center;border-radius:9px;font-weight:700}
+#k-check .k-policy{color:#b6c4d0;font-size:12px}
+#k-check .k-policy a{color:#a5eddb;text-decoration:underline;white-space:nowrap}

@@ -44,6 +44,17 @@ class AcademyTests(TestCase):
         self.assertEqual(sum(p['bootcamp'] for p in data['programs']), 8)
         self.assertTrue(all(l['locked'] for p in data['programs'] for l in p['lessons']))
 
+    def test_home_with_existing_student_session(self):
+        from core.models import ContactChangeNotice
+        from django.urls import reverse
+        user = get_user_model().objects.create_user(
+            'existing', email='existing@example.test', is_first_login=False, is_turkish=True)
+        ContactChangeNotice.objects.create(user=user, whatsapp_acknowledged_at=timezone.now())
+        self.client.force_login(user)
+        self.assertContains(self.client.get('/', **self.host), 'grc-akademi-v1')
+        self.assertRedirects(self.client.get('/login/', **self.host),
+                             reverse('dashboard_student'), fetch_redirect_response=False)
+
     def test_guest_verification(self):
         count = get_user_model().objects.count()
         self.assertIsNone(self.catalog()['kilit'])

@@ -122,6 +122,7 @@ function setupKilit(){
  <form id="k-check">
   <label>E-posta adresin<input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="ad@ornek.com"></label>
   <label hidden>Doğrulama kodu<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6 haneli kod" disabled></label>
+  <small class="k-policy">Adresin doğrulama ve teklif için kullanılır. <a href="https://www.grcustasi.com/yasal/kvkk/" target="_blank" rel="noopener noreferrer">KVKK Aydınlatma</a></small>
   <small role="status" aria-live="polite"></small>
   <button class="k-confirm">Doğrulama kodu gönder</button>
   <div hidden><button type="button" class="k-resend">Tekrar gönder</button><button type="button" class="k-change">E-postayı değiştir</button></div>
@@ -252,7 +253,7 @@ function setupKilit(){
   messages.replaceChildren();input.value=''
   requestAnimationFrame(place);later(welcomed||context?12500:700)
  }
- const check=$('#k-check'),mail=check.elements.email,pin=check.elements.code,notice=check.querySelector('small'),submit=$('.k-confirm')
+ const check=$('#k-check'),mail=check.elements.email,pin=check.elements.code,notice=check.querySelector('[role=status]'),submit=$('.k-confirm')
  const change=$('.k-change'),resend=$('.k-resend')
  let sending=false
  function step(sent){

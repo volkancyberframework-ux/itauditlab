@@ -35,7 +35,7 @@ def public_home(request):
     return (request.path == '/' and request.method in ('GET', 'HEAD')
             and (host in ('grcustasi.com', 'www.grcustasi.com')
                  or (settings.DEBUG and host in ('localhost', '127.0.0.1')))
-            and not request.user.is_authenticated and 'bootcamp_session' not in request.GET)
+            and 'bootcamp_session' not in request.GET)
 
 
 @never_cache
