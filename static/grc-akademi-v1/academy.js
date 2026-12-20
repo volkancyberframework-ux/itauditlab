@@ -336,16 +336,15 @@ function introduce(i){
  openWaitlist(i)
 }
 function home(page){
- const mine=page==='egitimlerim',catalog=page==='bootcampler',all=data.programs
+ const mine=page==='egitimlerim',all=data.programs
  const groups=['Denetim','Denetim','Teknoloji','Sınav hazırlığı','Sınav hazırlığı','Denetim','Teknoloji','Kariyer','Kariyer','Teknoloji','Teknoloji','Denetim','Denetim','Teknoloji','Denetim','Denetim','Teknoloji','Teknoloji','Denetim','Teknoloji','Standartlar','Standartlar','Standartlar','Standartlar']
  const order=[1,3,4,2,12,13,14,15,20,21,22,23,5,0,6,7,8,9,10,11,16,17,18,19]
  const first=saved.last!=null&&locate(saved.last)>=0&&!all[locate(saved.last)].lessons.find(l=>l.id===saved.last)?.locked?saved.last:4
  const banner='<section class="banner illustrated">'+scene('bootcamp','endüstriyel güvenlik laboratuvarında')+'<div class="scene-copy"><div class="eyeline"><i></i> VOLKAN GÜLER &nbsp; / &nbsp; CISA, CISM</div><h1>Sen öğrenmeye odaklan,<br><em>gerisini bana bırak.</em></h1><p class="hero-intro">Bootcamp’leri, sahada karşılaşacağın vakaları çözerek tecrübe kazanman için tasarladım.</p>'+heroPoints()+'<div class="buttons"><button class="btn" id="all">'+(data.access?'Derse devam et'+ic('arrow'):passLabel())+'</button><button class="ghost" id="start">'+ic('book')+(data.access?'Eğitimlerim':'İçeriği gör')+'</button></div></div></section>'
  const library=`<section class="illustrated panel member-art">${scene('egitimlerim','kütüphanede ders çalışıyor')}<div class="scene-copy"><div class="eyeline"><i></i> GRC USTASI</div><h1>Eğitimlerim</h1><button class="btn" id="resume-class">${saved.last!=null?'Kaldığım yerden devam et':'İlk derse başla'} ${ic('arrow')}</button></div></section>`
- const intro=mine?library:catalog?'':banner
+ const intro=mine?library:banner
  const title=mine?'Programlarım':filter==='Tümü'?'Bootcamp’ler':'Eğitimler'
- const heading=catalog?'<h1>'+title+'</h1>':'<h2>'+title+'</h2>'
- app.innerHTML=intro+'<div class="heading">'+heading+'<div id="filters"></div></div><div class="cards"></div><p class="foot">Ders sayıları müfredatın hedef kapsamını gösterir. CISA ve CISM sınavlarına yönelik bağımsız hazırlık eğitimleridir. Tamamlama belgesi ISACA sertifikası yerine geçmez.</p>'
+ app.innerHTML=intro+'<div class="heading"><h2>'+title+'</h2><div id="filters"></div></div><div class="cards"></div><p class="foot">Ders sayıları müfredatın hedef kapsamını gösterir. CISA ve CISM sınavlarına yönelik bağımsız hazırlık eğitimleridir. Tamamlama belgesi ISACA sertifikası yerine geçmez.</p>'
  if(!mine&&data.mode==='demo'){
   const note=document.createElement('small')
   note.className='local-note';note.textContent='Yerel önizleme'
@@ -591,7 +590,7 @@ async function load(){
  $('#end-kilit').onclick=()=>openKilit()
  $('#end-wait').onclick=()=>openWaitlist()
  $('nav a[href="#bootcampler"]').onclick=e=>{
-  if(location.hash!=='#bootcampler'||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return
+  if(!['#programlar','#bootcampler'].includes(location.hash)||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return
   e.preventDefault()
   if(filter!=='Tümü')route()
   $('#end-top').click()
