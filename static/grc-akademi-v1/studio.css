@@ -261,7 +261,6 @@ dialog .renew-note{font-size:13px;margin:0 0 14px;line-height:1.45;color:#c5d1e1
  .hero-points>div:hover img{animation:k-cheer .65s ease 2;--k-up:-5px}
 }
 @keyframes mini-pop{0%,23%,100%{transform:none}6%{transform:translateY(-3px) rotate(-9deg)}12%{transform:translateY(-5px) rotate(7deg)}18%{transform:translateY(-1px) rotate(-4deg)}}
-.banner.illustrated p.selection{margin-top:16px;font-size:13px}
 .banner.illustrated .buttons{margin-top:17px}
 #app>.local-note{margin-bottom:10px}
 #account{font-weight:600}
@@ -469,13 +468,14 @@ body:has(#kilit[data-mode=sakin]) .kk-motion :is(img,i){animation:none!important
 .k-top button svg{display:block}
 
 /* Waiting list, curriculum and one-to-one sessions */
-.wait-link{color:var(--y);text-decoration:underline;text-underline-offset:3px;line-height:1.6;padding:0 0 0 3px;font:inherit;font-weight:650;white-space:nowrap}
 #app .heading,.path-choices{scroll-margin-top:145px}
 dialog:has(.wait-panel){width:min(94vw,490px);padding:25px 26px 20px;max-height:94dvh;overscroll-behavior:contain;background:#111e2c;border-color:#334c61}
 dialog:has(.wait-panel)::backdrop{background:#050c16e8;backdrop-filter:blur(12px)}
 dialog:has(.wait-panel) .dialog-brand{margin:0 0 13px}
 dialog:has(.wait-panel) #dialog-title{font-size:clamp(22px,2vw,28px);margin:0 20px 4px 0;line-height:1.17;letter-spacing:-.03em}
 dialog:has(.wait-panel) .close{top:16px;right:16px;background:#243448;border-radius:50%;width:32px;height:32px;line-height:30px}
+#dialog-title .launch-date{display:block;color:var(--y);margin-top:4px}
+.wait-program{font-size:14px;font-weight:650;line-height:1.35;color:#95e6ca;border-top:1px solid #304254;padding-top:14px;margin-bottom:12px}
 .wait-welcome{display:flex;align-items:center;gap:12px;margin:13px 0 18px}
 .wait-panel .wait-welcome p,.wait-panel .wait-info p{font:400 14px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#c1cfdd;margin:0}
 .wait-welcome .kk-motion{--size:49px}
@@ -496,11 +496,10 @@ dialog #wait-form .wait-consent input{margin:2px 0 0;padding:0;width:17px;height
 .wait-info .scope-topics li{margin:0;gap:6px;font-size:13px;line-height:1.35}
 .wait-info .scope-topics svg{width:16px;height:16px;flex:none}
 .wait-info .channel-link{display:inline-flex;align-items:center;gap:8px;color:#f6f9fe;font-size:13px}
-dialog .wait-panel .plan-call,.viewer .plan-call{width:100%;display:flex;align-items:center;justify-content:flex-start;gap:11px;padding:13px 14px;min-height:66px;border-radius:14px;text-align:left;margin:13px 0 0;background:#112f34;border:1px solid #295457;color:#defff6;transition:background .2s,border-color .2s}
-.wait-panel .wait-info+.plan-call{margin-top:1px}
+.viewer .plan-call{width:100%;display:flex;align-items:center;justify-content:flex-start;gap:11px;padding:13px 14px;min-height:66px;border-radius:14px;text-align:left;margin:13px 0 0;background:#112f34;border:1px solid #295457;color:#defff6;transition:background .2s,border-color .2s}
 .viewer .plan-call{margin:0 0 12px}
-.wait-panel .plan-call:hover,.viewer .plan-call:hover{background:#153b40;border-color:#5ad4b0}
-.wait-panel .plan-call img,.viewer .plan-call img{width:40px;height:40px;object-fit:cover;flex:none;margin:0;border-radius:50%;border:1px solid #84d5bc}
+.viewer .plan-call:hover{background:#153b40;border-color:#5ad4b0}
+.viewer .plan-call img{width:40px;height:40px;object-fit:cover;flex:none;margin:0;border-radius:50%;border:1px solid #84d5bc}
 .plan-call strong,.plan-call small{display:block;line-height:1.4}
 .plan-call strong{font-size:14px;letter-spacing:-.01em;color:#ddfff5}
 .plan-call small{font-size:12px;font-weight:400;color:#9cd1cc;margin:2px 0 0}
@@ -508,11 +507,6 @@ dialog .wait-panel .plan-call,.viewer .plan-call{width:100%;display:flex;align-i
 .wait-panel+#status:empty,dialog:has(.wait-panel) #status:empty{display:none}
 @media(max-width:500px){
  dialog:has(.wait-panel){padding:19px 17px}
- .wait-link{padding:0;display:block;margin-top:4px}
- .wait-panel .plan-call .calendar{display:none}
- .wait-panel .plan-call strong{font-size:13px}
- .wait-panel .plan-call small{font-size:11px}
- .wait-panel .plan-call img{width:35px;height:35px}
  .wait-info .scope-topics{grid-template-columns:1fr}
 }
 

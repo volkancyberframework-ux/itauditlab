@@ -88,8 +88,9 @@ function rememberWaitlist(joined=false){
 function openWaitlist(index){
  const program=Number.isInteger(index)?data.programs[index]:null
  rememberWaitlist()
- show(program?program.name:'Bootcamp bekleme listesi',`<section class="wait-panel">
-  <div class="wait-welcome">${mascot('mail')}<p>${program?'Bekleme listesine katıl. ':''}Yeni kontenjan açıldığında sana e-posta ile haber vereyim.</p></div>
+ show('GRC Ustası yenilenen yüzüyle <span class="launch-date">1 Ocak 2027’de!</span>',`<section class="wait-panel">
+  <div class="wait-welcome">${mascot('mail')}<p>Bekleme listesine katıl, indirim ve imkânlardan faydalan.</p></div>
+  ${program?'<div class="wait-program"></div>':''}
   <form id="wait-form">
    <label>E-posta adresin<input required type="email" name="email" maxlength="254" autocomplete="email" placeholder="ad@ornek.com"></label>
    <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
@@ -99,6 +100,7 @@ function openWaitlist(index){
   </form></section>`)
  const form=$('#wait-form'),btn=form.querySelector('button')
  if(program){
+  $('.wait-program').textContent=program.name
   const info=document.createElement('details')
   info.className='wait-info'
   info.innerHTML=`<summary>Programda neler var?</summary>
@@ -116,10 +118,6 @@ function openWaitlist(index){
   info.querySelector('a').prepend(channel.querySelector('svg').cloneNode(true))
   form.after(info)
  }
- const meet=document.createElement('button')
- meet.type='button';meet.className='plan-call';meet.innerHTML=meetingButton()
- meet.onclick=()=>meeting(program?.lessons[0].id??4)
- $('.wait-panel').append(meet)
  form.onsubmit=async e=>{
   e.preventDefault()
   if(btn.disabled)return
@@ -334,7 +332,7 @@ function home(page){
  const groups=['Denetim','Denetim','Teknoloji','Sınav hazırlığı','Sınav hazırlığı','Denetim','Teknoloji','Kariyer','Kariyer','Teknoloji','Teknoloji','Denetim','Denetim','Teknoloji','Denetim','Denetim','Teknoloji','Teknoloji','Denetim','Teknoloji','Standartlar','Standartlar','Standartlar','Standartlar']
  const order=[1,3,4,2,12,13,14,15,20,21,22,23,5,0,6,7,8,9,10,11,16,17,18,19]
  const first=saved.last!=null&&locate(saved.last)>=0&&!all[locate(saved.last)].lessons.find(l=>l.id===saved.last)?.locked?saved.last:4
- const banner='<section class="banner illustrated">'+scene('bootcamp','endüstriyel güvenlik laboratuvarında')+'<div class="scene-copy"><div class="eyeline"><i></i> VOLKAN GÜLER &nbsp; / &nbsp; CISA, CISM</div><h1>Sen öğrenmeye odaklan,<br><em>gerisini bana bırak.</em></h1><p class="hero-intro">Bootcamp’leri, sahada karşılaşacağın vakaları çözerek tecrübe kazanman için tasarladım.</p>'+heroPoints()+'<p class="selection">Öğrenciler uygunluk değerlendirmesiyle seçilir. <button class="wait-link">Bekleme listesine katıl</button></p><div class="buttons"><button class="btn" id="all">'+(data.access?'Derse devam et'+ic('arrow'):passLabel())+'</button><button class="ghost" id="start">'+ic('book')+(data.access?'Eğitimlerim':'İçeriği gör')+'</button></div></div></section>'
+ const banner='<section class="banner illustrated">'+scene('bootcamp','endüstriyel güvenlik laboratuvarında')+'<div class="scene-copy"><div class="eyeline"><i></i> VOLKAN GÜLER &nbsp; / &nbsp; CISA, CISM</div><h1>Sen öğrenmeye odaklan,<br><em>gerisini bana bırak.</em></h1><p class="hero-intro">Bootcamp’leri, sahada karşılaşacağın vakaları çözerek tecrübe kazanman için tasarladım.</p>'+heroPoints()+'<div class="buttons"><button class="btn" id="all">'+(data.access?'Derse devam et'+ic('arrow'):passLabel())+'</button><button class="ghost" id="start">'+ic('book')+(data.access?'Eğitimlerim':'İçeriği gör')+'</button></div></div></section>'
  const library=`<section class="illustrated panel member-art">${scene('egitimlerim','kütüphanede ders çalışıyor')}<div class="scene-copy"><div class="eyeline"><i></i> GRC USTASI</div><h1>Eğitimlerim</h1><button class="btn" id="resume-class">${saved.last!=null?'Kaldığım yerden devam et':'İlk derse başla'} ${ic('arrow')}</button></div></section>`
  const benefits=`<div class="pass-details">
  <div>${ic('user')}<div><b>Birebir Zoom görüşmeleri</b><p>Bir yıl boyunca görüşebiliriz. Takvimden gün ve saat seç.</p></div></div>
@@ -351,8 +349,6 @@ function home(page){
  if(mine)$('#resume-class').onclick=()=>go(first)
  if($('#start')){
   $('.banner .scene-copy').append($('.academy-end .grc-social').cloneNode(true))
-  $('.wait-link').hidden=data.access
-  $('.wait-link').onclick=()=>openWaitlist()
   $('#start').onclick=()=>{
    if(data.access){location.hash='egitimlerim';return}
    const section=$('#app .heading')
