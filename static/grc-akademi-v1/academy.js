@@ -332,7 +332,7 @@ function introduce(i){
  openWaitlist(i)
 }
 function home(page){
- const mine=page==='egitimlerim',all=data.programs
+ const mine=page==='egitimlerim',catalog=page==='bootcampler',all=data.programs
  const groups=['Denetim','Denetim','Teknoloji','Sınav hazırlığı','Sınav hazırlığı','Denetim','Teknoloji','Kariyer','Kariyer','Teknoloji','Teknoloji','Denetim','Denetim','Teknoloji','Denetim','Denetim','Teknoloji','Teknoloji','Denetim','Teknoloji','Standartlar','Standartlar','Standartlar','Standartlar']
  const order=[1,3,4,2,12,13,14,15,20,21,22,23,5,0,6,7,8,9,10,11,16,17,18,19]
  const first=saved.last!=null&&locate(saved.last)>=0&&!all[locate(saved.last)].lessons.find(l=>l.id===saved.last)?.locked?saved.last:4
@@ -343,7 +343,10 @@ function home(page){
  <div>${ic('book')}<div><b>Sürekli güncellenen içerikler</b><p>Yeni vakalarla riskleri değerlendir, kanıtları incele ve bulgu yaz.</p></div></div>
  <div>${ic('done')}<div><b>Yenilemede %70 indirim</b><p>İkinci yıldan itibaren yılda <span style="white-space:nowrap">${price(data.renewal)}</span>. Otomatik yenileme yok.</p></div></div>
  </div>`
- app.innerHTML=(mine?library:banner+(data.access?'':benefits))+'<div class="heading"><h2>'+(mine?'Programlarım':filter==='Tümü'?'Bootcamp’ler':'Eğitimler')+'</h2><div id="filters"></div></div><div class="cards"></div><p class="foot">Ders sayıları müfredatın hedef kapsamını gösterir. CISA ve CISM sınavlarına yönelik bağımsız hazırlık eğitimleridir. Tamamlama belgesi ISACA sertifikası yerine geçmez.</p>'
+ const intro=mine?library:catalog?'':banner+(data.access?'':benefits)
+ const title=mine?'Programlarım':filter==='Tümü'?'Bootcamp’ler':'Eğitimler'
+ const heading=catalog?'<h1>'+title+'</h1>':'<h2>'+title+'</h2>'
+ app.innerHTML=intro+'<div class="heading">'+heading+'<div id="filters"></div></div><div class="cards"></div><p class="foot">Ders sayıları müfredatın hedef kapsamını gösterir. CISA ve CISM sınavlarına yönelik bağımsız hazırlık eğitimleridir. Tamamlama belgesi ISACA sertifikası yerine geçmez.</p>'
  if(!mine&&data.mode==='demo'){
   const note=document.createElement('small')
   note.className='local-note';note.textContent='Yerel önizleme'
@@ -520,12 +523,12 @@ function route(){
  if(m&&locate(+m[1])<0){path='programlar';m=null;history.replaceState(null,'','/#programlar')}
  const waitPath=path.match(/^bekleme\/(\d{1,3})$/)
  if(waitPath&&data.programs[+waitPath[1]]){
-  history.replaceState(null,'','/#programlar')
+  history.replaceState(null,'','/#bootcampler')
   route();introduce(+waitPath[1]);return
  }
  if(m&&!data.access){
   const program=locate(+m[1])
-  history.replaceState(null,'','/#programlar')
+  history.replaceState(null,'','/#bootcampler')
   route();introduce(program);return
  }
  if(path.startsWith('dogrula/')){document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('here',a.hash==='#sertifika'));verifyAward(path.slice(8));return}
@@ -535,15 +538,15 @@ function route(){
   history.replaceState(null,'','/#programlar')
   route(); pay(id);return
  }
- let tab=m?(data.access?'egitimlerim':'programlar'):['programlar','yollar','egitimlerim','sinav','sertifika','kurumsal','ben-kimim'].includes(path)?path:'programlar'
+ let tab=m?(data.access?'egitimlerim':'programlar'):['programlar','bootcampler','yollar','egitimlerim','sinav','sertifika','kurumsal','ben-kimim'].includes(path)?path:'programlar'
  if(!m&&path!==tab&&!['erisim','basvuru'].includes(path))history.replaceState(null,'',location.pathname+location.search+'#programlar')
  document.querySelectorAll('nav a').forEach(a=>{
-  const active=a.hash==='#'+tab
+  const active=a.hash==='#'+(tab==='programlar'?'bootcampler':tab)
   a.classList.toggle('here',active)
   if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
  })
  document.title='GRC Ustası | '+$('nav .here').textContent
- const join=tab==='programlar'||tab==='kurumsal'
+ const join=['programlar','bootcampler','kurumsal'].includes(tab)
  const headerAction=$('#access')
  headerAction.hidden=!!data.access
  headerAction.innerHTML=join?'Bekleme listesi '+ic('arrow'):'Tümüne eriş <span>'+price()+'</span>'
@@ -573,11 +576,11 @@ async function load(){
  $('#end-year').textContent=new Date().getFullYear()
  $('#end-kilit').onclick=()=>openKilit()
  $('#end-wait').onclick=()=>openWaitlist()
- $('nav a[href="#programlar"]').onclick=e=>{
-  if(data.access||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return
+ $('nav a[href="#bootcampler"]').onclick=e=>{
+  if(location.hash!=='#bootcampler'||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return
   e.preventDefault()
-  if($('nav.open'))$('#menu').click()
-  openWaitlist()
+  if(filter!=='Tümü')route()
+  $('#end-top').click()
  }
  $('#end-wait').hidden=data.access
  $('#end-top').onclick=()=>{
@@ -585,7 +588,10 @@ async function load(){
   window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
  }
  document.querySelectorAll('.academy-end a[href^="#"]').forEach(a=>a.onclick=()=>{
-  if(a.hash===location.hash)$('#end-top').click()
+  if(a.hash===location.hash){
+   if(a.hash==='#bootcampler'&&filter!=='Tümü')route()
+   $('#end-top').click()
+  }
  })
  document.querySelectorAll('[data-member]').forEach(a=>a.hidden=!data.access)
  document.body.classList.toggle('member',data.access)
@@ -871,7 +877,7 @@ function instructor(){
     <div><img src="/static/grc-akademi-v1/cism.png" width="60" height="60" alt=""><span><b>CISM</b><small>Certified Information<br> Security Manager</small></span></div>
    </div>
    <p>Bir denetimde “Erişimler kontrol ediliyor mu?” diye sorduğumda, cevabı sistem kayıtlarında ararım. Bootcamp’lerde de birlikte bir vakayı ele alır, kanıtı inceler ve bulgunun iş için ne anlama geldiğini yazarız.</p>
-   <div class="buttons"><a class="btn" href="#programlar">Bootcamp’leri incele ${ic('arrow')}</a><a class="ghost" target="_blank" rel="noopener noreferrer" href="${$('.academy-end .grc-social a').href}">${ic('play')} YouTube’da izle</a></div>
+   <div class="buttons"><a class="btn" href="#bootcampler">Bootcamp’leri incele ${ic('arrow')}</a><a class="ghost" target="_blank" rel="noopener noreferrer" href="${$('.academy-end .grc-social a').href}">${ic('play')} YouTube’da izle</a></div>
   </div>
  </section>
  <div class="career-stats">

@@ -644,3 +644,5 @@ header+#app>.banner.illustrated,header+#app>.path-art{margin-top:19px}
  header .top #account{font-size:11px;padding-inline:6px}
  header .top #menu{width:26px}
 }
+
+#app>.heading h1{font-size:clamp(25px,2.2vw,32px);line-height:1.2;letter-spacing:-.03em;margin:0}
