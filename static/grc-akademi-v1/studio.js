@@ -7,44 +7,57 @@ function mascot(action){
  }[action]
  return `<span aria-hidden="true" class="kk-motion" data-action="${action}"><img src="${src}" alt="" draggable="false"><i></i></span>`
 }
+// Keep the indicator outside the content replaced by each navigation.
+const loader=document.getElementById('kk-loader')
+let loaderTimer,loaderCycle=0
+function hideLoader(){
+ clearTimeout(loaderTimer)
+ loader.hidden=true
+ loaderCycle++
+}
+function startLoader(label){
+ clearTimeout(loaderTimer)
+ const cycle=++loaderCycle
+ loader.querySelector('.kk-label').textContent=label
+ loader.hidden=false
+ loaderTimer=setTimeout(hideLoader,12000)
+ return cycle
+}
+function revealRoute(){
+ const main=document.getElementById('app')
+ main.removeAttribute('aria-busy')
+ if(document.querySelector('dialog[open]')||location.hash.startsWith('#dogrula/'))return hideLoader()
+ const cycle=startLoader('Yükleniyor…')
+ const started=performance.now()
+ const artwork=main.querySelector('img[fetchpriority="high"],.scene-frame img')
+ const ready=()=>{
+  if(cycle!==loaderCycle)return
+  clearTimeout(loaderTimer)
+  loaderTimer=setTimeout(hideLoader,Math.max(0,850-(performance.now()-started)))
+ }
+ if(artwork&&!artwork.complete){
+  artwork.addEventListener('load',ready,{once:true})
+  artwork.addEventListener('error',ready,{once:true})
+  clearTimeout(loaderTimer)
+  loaderTimer=setTimeout(hideLoader,4000)
+ }else ready()
+}
 function setupEntryMotion(){
- const entries=document.querySelectorAll('#account,#end-account')
- for(const link of entries){
+ window.addEventListener('pagehide',hideLoader)
+ for(const link of document.querySelectorAll('#account,#end-account')){
   const reset=()=>{link.removeAttribute('aria-busy');link.innerHTML=mascot('wave')+'Öğrenci girişi'}
   let timer
   reset()
   link.addEventListener('click',e=>{
    if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return
    clearTimeout(timer)
+   startLoader('Öğrenci girişi açılıyor…')
    link.setAttribute('aria-busy','true')
    link.innerHTML=mascot('orbit')+'Açılıyor…'
    timer=setTimeout(reset,12000)
   })
   window.addEventListener('pageshow',()=>{clearTimeout(timer);reset()})
  }
-}
-function revealRoute(){
- const main=document.getElementById('app')
- const heading=document.querySelector('nav [aria-current=page]')
- const path=location.hash.slice(1).split('/')[0]
- document.querySelector('.kk-route')?.remove()
- if(!main||!heading||document.querySelector('dialog[open]')||path==='dogrula')return
- const artwork=main.querySelector('img[fetchpriority="high"],.scene-frame img')
- const action=({yollar:'travel',sertifika:'cheer',kurumsal:'inspect','ben-kimim':'wave',ders:'watch',programlar:'study'})[path]||'travel'
- const chip=document.createElement('div')
- chip.className='kk-route'
- chip.setAttribute('aria-hidden','true')
- chip.innerHTML=mascot(action)
- chip.append(document.createTextNode(path==='ders'?'Ders ortamı':heading.textContent))
- document.body.append(chip)
- const done=()=>chip.classList.add('kk-arrived')
- if(artwork&&!artwork.complete){
-  artwork.addEventListener('load',done,{once:true})
-  artwork.addEventListener('error',done,{once:true})
-  setTimeout(done,4500)
- }else done()
- chip.addEventListener('animationend',e=>{if(e.animationName==='kk-exit')chip.remove()})
- setTimeout(()=>chip.remove(),6000)
 }
 function watchMedia(video){
  if(!video||video.parentElement.classList.contains('kk-player'))return
@@ -374,7 +387,7 @@ function setupKilit(){
   mail.readOnly=true
   notice.textContent=''
   const label=submit.textContent
-  submit.innerHTML=mascot(send?'mail':'inspect')+(send?'Kod gönderiliyor…':'Kontrol ediliyor…')
+  submit.innerHTML=mascot('orbit')+(send?'Kod gönderiliyor…':'Kontrol ediliyor…')
   submit.setAttribute('aria-busy','true')
   place()
   try{

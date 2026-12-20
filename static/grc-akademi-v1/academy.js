@@ -24,6 +24,7 @@ const catalogSize=()=>data.programs.filter(p=>p.bootcamp).length+' bootcamp ve '
 const expiry=()=>new Date(data.profile.until).toLocaleDateString('tr-TR',{dateStyle:'long'})
 const trialNote=()=>data.mode==='demo'?'<p class="demoNote">Yerel önizleme · Gerçek ödeme alınmaz.</p>':data.mode==='test'?'<p class="demoNote">Stripe test ortamı · Gerçek ödeme alınmaz.</p>':''
 function show(title,html){
+ hideLoader()
  $('.viewer video')?.pause()
  dialog.classList.remove('award-dialog')
  $('#status').textContent=''
@@ -39,9 +40,12 @@ async function request(url,fields){
 }
 async function busy(el,fn){
  if(el.disabled)return
+ const icon=document.createElement('span')
+ icon.innerHTML=mascot('orbit')
+ el.prepend(icon)
  el.disabled=true;el.setAttribute('aria-busy','true');$('#status').textContent=''
  try{await fn()}catch(err){$('#status').textContent=err.message}
- finally{el.disabled=false;el.removeAttribute('aria-busy')}
+ finally{icon.remove();el.disabled=false;el.removeAttribute('aria-busy')}
 }
 function auth(register,after){
  if(data.mode==='showcase')return pay(target)
@@ -124,7 +128,7 @@ function openWaitlist(index){
   const values=Object.fromEntries(new FormData(form))
   const old=btn.innerHTML
   btn.disabled=true;btn.setAttribute('aria-busy','true')
-  btn.innerHTML=mascot('mail')+'Kaydediliyor…'
+  btn.innerHTML=mascot('orbit')+'Kaydediliyor…'
   $('#status').textContent=''
   try{
    if(data.mode==='showcase'){
@@ -592,6 +596,7 @@ load().then(()=>{
  offerWaitlist()
  window.onhashchange=()=>{dialog.close();route();revealRoute()}
  route()
+ revealRoute()
  if(location.search){
   const q=new URLSearchParams(location.search)
   if(q.has('iptal')||q.has('bekle')){
@@ -599,7 +604,7 @@ load().then(()=>{
    history.replaceState(null,'','/')
   }
  }
-}).catch(()=>{app.innerHTML='<p class="loading">Eğitimler yüklenemedi. <a href="/">Yeniden dene</a></p>'})
+}).catch(()=>{hideLoader();app.removeAttribute('aria-busy');app.innerHTML='<p class="loading">Eğitimler yüklenemedi. <a href="/">Yeniden dene</a></p>'})
 const pathsList=[
  ['BT denetçiliğine giriş','Denetim',0,[0,1,3,7],'İlk denetim dosyanı hazırla. Yetki kayıtlarını incele, bulgunu yaz ve mülakatta anlat.'],
  ['Bilgi güvenliği yönetimi','Yönetim',4,[1,5,4],'Bir yönetim toplantısına hazırlan. Hangi güvenlik yatırımına öncelik verirdin?'],
@@ -794,7 +799,7 @@ function awardButton(i,where){
 }
 async function verifyAward(ref){
  document.title='GRC Ustası | Belge doğrulama'
- app.innerHTML='<p class="loading">'+mascot('inspect')+'Belge numarası kontrol ediliyor…</p>'
+ app.innerHTML='<p class="loading">'+mascot('orbit')+'Belge numarası kontrol ediliyor…</p>'
  try{
   const r=await fetch('/verify?ref='+encodeURIComponent(ref))
   if(!r.ok)throw Error()

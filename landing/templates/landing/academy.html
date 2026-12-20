@@ -3,12 +3,17 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Volkan Güler ile GRC, siber güvenlik ve denetim bootcamp’leri. 9.700’den fazla vaka, uygulamalı dersler ve bir yıl birebir destek.">
 <title>GRC Ustası | Bootcamp’ler</title>
+<link rel="preload" href="{% static 'grc-akademi-v1/ai-kilit.png' %}" as="image" fetchpriority="high">
 <link rel="icon" href="{% static 'grc-akademi-v1/volkan-kilit-sabit.svg' %}"><link rel="stylesheet" href="{% static 'grc-akademi-v1/academy.css' %}">
 <link rel="stylesheet" href="{% static 'grc-akademi-v1/style.css' %}">
 
 <link rel="stylesheet" href="{% static 'grc-akademi-v1/studio.css' %}">
 </head>
 <body>
+<div id="kk-loader" role="status" aria-live="polite" aria-atomic="true">
+ <span class="kk-motion" data-action="orbit" aria-hidden="true"><img src="{% static 'grc-akademi-v1/ai-kilit.png' %}" fetchpriority="high" alt=""><i></i></span>
+ <span class="kk-label">Yükleniyor…</span>
+</div>
 <header><div class="shell top">
 <a class="logo" href="#programlar" aria-label="GRC Ustası ana sayfa"><picture style="display:flex;flex:none"><source media="(prefers-reduced-motion: reduce)" srcset="{% static 'grc-akademi-v1/volkan-kilit-sabit.svg' %}"><img src="{% static 'grc-akademi-v1/volkan-kilit.svg' %}" alt="" width="62" height="62"></picture><span>GRC <em>Ustası</em><small>DENETİM · RİSK · KONTROL</small></span></a>
 <nav id="navigation" aria-label="Akademi"><a href="#programlar">Bootcamp’ler</a><a href="#yollar">Öğrenme yolları</a><a href="#sertifika">Sertifika</a><a href="#kurumsal">Kurumsal</a><a href="#ben-kimim">Ben kimim?</a><a data-member hidden href="#egitimlerim">Eğitimlerim</a><a data-member hidden href="#sinav">Soru bankası</a></nav>
@@ -16,7 +21,7 @@
 <button class="access-pass" id="access" hidden></button>
 <button aria-label="Menü" id="menu" aria-controls="navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18 M3 12h18 M3 18h18"/></svg></button>
 </div></header>
-<main class="shell" id="app"><p role="status" class="loading kk-initial"><span class="kk-motion" data-action="orbit" aria-hidden="true"><img src="{% static 'grc-akademi-v1/ai-kilit.png' %}" alt=""><i></i></span>Bootcamp’ler yükleniyor…</p></main>
+<main class="shell" id="app" aria-busy="true"></main>
 <footer class="academy-end">
  <div class="shell">
   <div class="end-grid">

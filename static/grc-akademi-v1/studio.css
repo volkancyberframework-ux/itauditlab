@@ -396,12 +396,21 @@ dialog:has(.room) #dialog-title{margin:0 40px 8px 0;font-size:clamp(21px,2vw,26p
 .kk-motion[data-action=watch] i{right:-5%;bottom:4%;width:36%;height:36%;border:2px solid var(--y);border-right-color:transparent;border-radius:50%}
 .kk-motion[data-action=watch]:after{content:"";width:13%;height:15%;right:5%;bottom:15%;background:white;clip-path:polygon(0 0,100% 50%,0 100%)}
 .kk-motion[data-action=travel] i{width:62%;height:8%;border-radius:100%;background:#9cffe744;bottom:-1%;z-index:-1}
-.kk-initial{display:grid;justify-items:center;gap:12px;font-size:14px;color:#cedde8}
-.kk-initial .kk-motion{--size:72px}
-.kk-route,.kk-buffer{display:flex;align-items:center;gap:9px;pointer-events:none;z-index:40;border:1px solid #3b4f62;border-radius:30px;background:#0d1c2df5;color:#eff7ff;font-size:13px;font-weight:650;white-space:nowrap;padding:4px 16px 4px 8px}
-.kk-route{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
-.kk-route .kk-motion,.kk-buffer .kk-motion{--size:36px}
-.kk-route.kk-arrived{animation:kk-exit .23s .6s ease-in forwards}
+#app[aria-busy=true]{min-height:85vh}
+#kk-loader:not([hidden]){position:fixed;inset:0;z-index:5000;display:grid;place-content:center;justify-items:center;gap:12px;background:#07121d66;pointer-events:none}
+#kk-loader .kk-motion{--size:104px;background:#0c2032;border-radius:50%;box-shadow:0 6px 36px #020b17a0}
+#kk-loader .kk-motion i{border-width:4px;animation-duration:.78s}
+#kk-loader .kk-motion i:before{content:"";position:absolute;top:-6px;left:50%;width:8px;height:8px;border-radius:50%;background:#ffc44e;box-shadow:0 0 10px #ffc44e}
+#kk-loader .kk-motion img{animation-duration:.84s}
+#kk-loader .kk-label{padding:7px 14px;border-radius:20px;font:600 14px/1.35 system-ui,sans-serif;color:#edf8ff;background:#0c2032}
+button[aria-busy] .kk-motion{--size:28px}
+.wait-welcome .kk-motion:before{content:"";position:absolute;inset:-2px;border:2px solid transparent;border-top-color:var(--y);border-left-color:#96efd0;border-radius:50%;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .wait-welcome .kk-motion:before{animation:kk-greet-ring .9s ease-out both}
+}
+@keyframes kk-greet-ring{0%{opacity:1;transform:rotate(0)}75%{opacity:1}100%{opacity:0;transform:rotate(360deg)}}
+.kk-buffer{display:flex;align-items:center;gap:9px;pointer-events:none;z-index:40;border:1px solid #3b4f62;border-radius:30px;background:#0d1c2df5;color:#eff7ff;font-size:13px;font-weight:650;white-space:nowrap;padding:4px 16px 4px 8px}
+.kk-buffer .kk-motion{--size:36px}
 .kk-player{position:relative;width:100%;min-width:0}
 .kk-player video{display:block}
 .kk-buffer{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
@@ -413,7 +422,7 @@ dialog:has(.room) #dialog-title{margin:0 40px 8px 0;font-size:clamp(21px,2vw,26p
 #account[aria-busy]::after,#end-account[aria-busy]::after,button[aria-busy]:has(.kk-motion)::after{display:none}
 #account[aria-busy],#end-account[aria-busy]{color:#9debd3;cursor:progress}
 .ai-offer .kk-motion{--size:70px}
-@keyframes kk-exit{to{opacity:0;transform:translate(-50%,8px)}}
+
 @keyframes kk-revolve{to{transform:rotate(360deg)}}
 @keyframes kk-wave{0%,9%,35%,100%{transform:none}15%,28%{transform:rotate(10deg)}22%{transform:translateY(-6%) rotate(-10deg)}}
 @keyframes kk-shine{0%,38%,100%{opacity:0;transform:scale(0) rotate(0)}18%{opacity:1;transform:scale(1.1) rotate(95deg)}}
@@ -439,11 +448,11 @@ dialog:has(.room) #dialog-title{margin:0 40px 8px 0;font-size:clamp(21px,2vw,26p
  .hero-points>div:nth-child(3) .kk-motion :is(img,i){animation-delay:3.3s}
  :is(#account,#end-account):hover .kk-motion img{animation:kk-trip .75s ease-out}
 }
-@media(prefers-reduced-motion:reduce){.kk-route{display:none}}
+
 body:has(#kilit[data-mode=sakin]) .kk-motion :is(img,i){animation:none!important}
 @media(max-width:880px){.workspace .kk-player{order:-3}}
 @media(max-width:1100px){.hero-points .kk-motion{--size:38px}}
-@media(max-width:700px){#account .kk-motion{--size:23px}#account{gap:4px;padding:4px 8px}#end-account .kk-motion{--size:20px}.kk-route{bottom:12px}}
+@media(max-width:700px){#account .kk-motion{--size:23px}#account{gap:4px;padding:4px 8px}#end-account .kk-motion{--size:20px}}
 @media(max-width:370px){#account{padding-inline:5px;font-size:11px}.top{gap:5px}.top .logo small{display:none}.top .logo img{width:34px}}
 /* Compact chat */
 #kilit-chat{gap:13px;padding:18px;border-radius:19px}
