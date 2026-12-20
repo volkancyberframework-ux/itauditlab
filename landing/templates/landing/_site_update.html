@@ -1,0 +1,14 @@
+{% load static %}
+<div class="site-update-overlay">
+  <section class="site-update-card" role="dialog" aria-modal="true" aria-labelledby="site-update-title" aria-describedby="site-update-message">
+    <img class="site-update-logo" src="{% static 'img/grc-ustasi-logo-160.webp' %}" alt="GRC Ustası" width="76" height="76">
+    <h1 id="site-update-title">Güncelleme yapılmaktadır.</h1>
+    <p id="site-update-message">Web sitemiz <strong>1 Ocak 2027</strong> tarihinde tekrar açılacaktır.</p>
+    <div class="site-update-note"><strong>Önemli Not</strong><p>Ekim 2027'ye kadar tüm kontenjanlar dolmuştur.</p></div>
+    <p class="site-update-thanks">İlginiz için teşekkür ederim.</p>
+    <div class="site-update-student">
+      <p>Mevcut öğrencilerimiz eğitimlerine devam edebilirler.</p>
+      <a href="{% url 'login' %}" class="site-update-login">Öğrenci Girişi <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</div>

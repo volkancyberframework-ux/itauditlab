@@ -1,0 +1,24 @@
+.site-updating { overflow: hidden; }
+.site-update-background { filter: blur(9px); pointer-events: none; user-select: none; }
+.site-update-overlay {
+  position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center;
+  overflow: auto; padding: 24px; background: rgba(5, 14, 24, .66);
+  backdrop-filter: blur(3px);
+}
+.site-update-card {
+  width: min(100%, 550px); box-sizing: border-box; margin: auto; padding: 40px;
+  border: 1px solid #36546b; border-radius: 24px; background: #0c1b2a;
+  color: #eff6fb; text-align: center; box-shadow: 0 28px 90px rgba(0,0,0,.52);
+}
+.site-update-logo { display: block; margin: 0 auto 20px; object-fit: contain; }
+.site-update-card h1 { font-size: clamp(25px, 4vw, 34px); line-height: 1.16; margin: 0 0 15px; color: #eff6fb; }
+.site-update-card p { font-size: 16px; line-height: 1.6; margin: 0; color: #b8c7d6; }
+.site-update-card #site-update-message strong { color: #eff6fb; }
+.site-update-note { margin: 25px 0 20px; padding: 18px 14px; border-radius: 12px; border: 1px solid #75633f; background: #28271f; }
+.site-update-note strong { display: block; margin-bottom: 5px; color: #f3ce86; font-size: 15px; }
+.site-update-note p { color: #f7ecd6; }
+.site-update-student { margin-top: 26px; padding-top: 22px; border-top: 1px solid #2a4155; }
+.site-update-student p { font-size: 14px; margin-bottom: 14px; }
+.site-update-login { display: inline-flex; gap: 18px; justify-content: center; align-items: center; border-radius: 10px; padding: 13px 24px; background: #43a9ee; color: #071421; font-weight: 700; text-decoration: none; }
+.site-update-login:hover, .site-update-login:focus-visible { background: #83c9f4; outline-offset: 4px; outline: 2px solid #fff; }
+@media (max-width: 480px) { .site-update-overlay { padding: 16px; } .site-update-card { padding: 28px 20px; } }

@@ -12,7 +12,7 @@ from mobile_api.models import BootcampMobileGrant
     TRAVEL_BOOTCAMP_PAYMENT_LINK="https://example.test/old-payment",
     STATICFILES_STORAGE="django.contrib.staticfiles.storage.StaticFilesStorage",
 )
-@override_settings(STUDENT_LOGIN_ONLY=False)
+@override_settings(STUDENT_LOGIN_ONLY=False, SITE_UPDATE_UNTIL=None)
 class CapacityTests(TestCase):
     def test_public_program_pages(self):
         for url in ("/", "/ot-guvenligi-bootcamp/", "/grc-egitimi/", "/cisa-egitimi/",

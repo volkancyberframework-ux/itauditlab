@@ -1,21 +1,27 @@
 """Share Bootcamp availability across public pages and payment entry points."""
+from datetime import date
 from functools import wraps
 
 from django.conf import settings
 from django.http import JsonResponse
+from django.utils import timezone
+
+
+def site_update_active():
+    return settings.SITE_UPDATE_UNTIL is not None and timezone.localdate() < settings.SITE_UPDATE_UNTIL
 
 
 def availability(request):
     return {
-        "student_login_only": settings.STUDENT_LOGIN_ONLY,
-        "bootcamp_closed": settings.STUDENT_LOGIN_ONLY or not settings.BOOTCAMP_ENROLLMENT_OPEN,
+        "student_login_only": settings.STUDENT_LOGIN_ONLY or site_update_active(),
+        "bootcamp_closed": settings.STUDENT_LOGIN_ONLY or site_update_active() or not settings.BOOTCAMP_ENROLLMENT_OPEN,
     }
 
 
 def enrollment_required(view):
     @wraps(view)
     def guarded(request, *args, **kwargs):
-        if settings.STUDENT_LOGIN_ONLY or not settings.BOOTCAMP_ENROLLMENT_OPEN:
+        if settings.STUDENT_LOGIN_ONLY or site_update_active() or not settings.BOOTCAMP_ENROLLMENT_OPEN:
             response = JsonResponse({
                 "ok": False,
                 "code": "bootcamp_full",

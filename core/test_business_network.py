@@ -78,7 +78,7 @@ class BusinessNetworkTests(TestCase):
         self.assertFalse(BusinessNetworkCity.objects.get(pk='43').is_active)
         self.assertTrue(BusinessNetworkCity.objects.get(pk='16').is_active)
         self.assertEqual(BusinessNetworkCity.objects.count(),81)
-    @override_settings(STUDENT_LOGIN_ONLY=False)
+    @override_settings(STUDENT_LOGIN_ONLY=False, SITE_UPDATE_UNTIL=None)
     def test_unavailable_api_degrades_without_failing_home(self):
         with patch('landing.business_network.public_snapshot',side_effect=OperationalError('offline')):
             self.assertEqual(self.client.get('/api/business-network/cities/').status_code,503)

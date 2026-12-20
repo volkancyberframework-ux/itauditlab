@@ -1,4 +1,4 @@
-from landing.enrollment import enrollment_required
+from landing.enrollment import enrollment_required, site_update_active
 from django.conf import settings as django_settings
 from django.db import IntegrityError
 from django.http import HttpResponseGone, JsonResponse
@@ -56,7 +56,8 @@ def reconcile_bootcamp_return(request):
 
 def home(request):
     reconcile_bootcamp_return(request)
-    if django_settings.STUDENT_LOGIN_ONLY:
+    updating = site_update_active()
+    if django_settings.STUDENT_LOGIN_ONLY and not updating:
         # Standalone announcement: omit the marketing scripts and consent overlay.
         request.program_notice = True
         response = render(request, 'landing/program_notice.html')
@@ -66,7 +67,10 @@ def home(request):
     payment_url = site.payment_url or getattr(django_settings, 'PAYMENT_URL', '')
     language, _ = preference(request)
     request.program_prices_at = timezone.now()
-    return render(request, 'landing/index.html', {
+    if updating:
+        request.program_notice = True
+    response = render(request, 'landing/index.html', {
+        'site_updating': updating,
         'website_schema': {
             '@context': 'https://schema.org', '@type': 'WebSite', 'name': 'GRC Ustası',
             'url': django_settings.PUBLIC_BASE_URL.rstrip('/') + '/',
@@ -82,6 +86,9 @@ def home(request):
         **legal_registry.context(request), **business_network.context(),
         'open_assessment': request.path.rstrip('/').endswith('kariyer-pusulasi'),
     })
+    if updating:
+        add_never_cache_headers(response)
+    return response
 
 
 def corporate_home(request):

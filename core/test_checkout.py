@@ -31,7 +31,7 @@ class CheckoutCompatibilityTests(SimpleTestCase):
         self.assertEqual(response.status_code, 302)
         self.assertNotIn('payment_method_types', create.call_args.kwargs)
 
-    @override_settings(BOOTCAMP_ENROLLMENT_OPEN=True, STUDENT_LOGIN_ONLY=False)
+    @override_settings(BOOTCAMP_ENROLLMENT_OPEN=True, STUDENT_LOGIN_ONLY=False, SITE_UPDATE_UNTIL=None)
     def test_legacy_bootcamp_uses_dashboard_payment_methods(self):
         product = SimpleNamespace(pk=7, title='Bootcamp', description='Training',
                                   currency='try', price=Decimal('100'))

@@ -3,7 +3,7 @@ from .legal import DOCUMENTS
 from .language import metadata_catalog
 
 @override_settings(STATICFILES_STORAGE='django.contrib.staticfiles.storage.StaticFilesStorage')
-@override_settings(STUDENT_LOGIN_ONLY=False)
+@override_settings(STUDENT_LOGIN_ONLY=False, SITE_UPDATE_UNTIL=None)
 class RefundPolicyTests(TestCase):
     def test_home_and_policy_do_not_offer_refunds(self):
         home = self.client.get('/')

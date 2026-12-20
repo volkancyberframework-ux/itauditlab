@@ -9,6 +9,7 @@ from django.db.models import F
 from django.utils import timezone
 from django.utils.crypto import salted_hmac
 
+from .enrollment import site_update_active
 from .legal import analytics_allowed, analytics_consent_version, google_analytics_id
 from .models import DailyTrafficMetric, LandingVisit
 
@@ -48,7 +49,7 @@ class StudentEntryMiddleware:
         return self.get_response(request)
 
     def process_view(self, request, view_func, view_args, view_kwargs):
-        if not settings.STUDENT_LOGIN_ONLY:
+        if not (settings.STUDENT_LOGIN_ONLY or site_update_active()):
             return None
         match = request.resolver_match
         if not (match.view_name in self.marketing_pages

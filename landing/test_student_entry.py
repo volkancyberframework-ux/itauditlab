@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import date, timedelta
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
@@ -9,7 +9,7 @@ from django.utils import timezone
 from core.models import ContactChangeNotice, Course, Enrollment
 
 
-@override_settings(STUDENT_LOGIN_ONLY=True, TELEGRAM_BOT_TOKEN="", TELEGRAM_CHAT_ID="")
+@override_settings(STUDENT_LOGIN_ONLY=True, SITE_UPDATE_UNTIL=None, TELEGRAM_BOT_TOKEN="", TELEGRAM_CHAT_ID="")
 class StudentEntryTests(TestCase):
     def test_home_shows_transition_and_student_link_without_auto_redirect(self):
         for url in ("/", "/?utm_source=old", "/?lang=en", "/?next=/login/"):
@@ -82,3 +82,25 @@ class StudentEntryTests(TestCase):
         for path in ["/odeme/", "/kamplar/cisa/checkout/", "/travelbootcamp/checkout"]:
             self.assertEqual(self.client.post(path).status_code, 409)
         create.assert_not_called()
+
+
+@override_settings(STUDENT_LOGIN_ONLY=False, BOOTCAMP_ENROLLMENT_OPEN=False,
+                   SITE_UPDATE_UNTIL=date(2027, 1, 1))
+class SiteUpdateTests(TestCase):
+    @patch("landing.enrollment.timezone.localdate", return_value=date(2026, 12, 20))
+    def test_maintenance_keeps_student_entry_accessible(self, localdate):
+        page = self.client.get("/")
+        self.assertContains(page, "Güncelleme yapılmaktadır.")
+        self.assertContains(page, "1 Ocak 2027")
+        self.assertContains(page, "Ekim 2027'ye kadar")
+        self.assertContains(page, 'class="site-update-background" inert')
+        self.assertContains(page, 'class="site-update-login"')
+        self.assertNotContains(page, 'id="bootcamp-capacity"')
+        self.assertRedirects(self.client.get("/grc-egitimi/"), "/", fetch_redirect_response=False)
+        self.assertContains(self.client.get("/login/"), 'name="password"')
+
+    @patch("landing.enrollment.timezone.localdate", return_value=date(2027, 1, 1))
+    def test_maintenance_ends_on_january_first_without_opening_sales(self, localdate):
+        page = self.client.get("/")
+        self.assertNotContains(page, "Güncelleme yapılmaktadır.")
+        self.assertContains(page, "Kayıtlar Ekim 2027’de tekrar açılacaktır.")

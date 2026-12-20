@@ -11,7 +11,7 @@ from landing.knowledge.views import CATEGORIES, TOOLS, article_path, load
 from mobile_api.models import BootcampMobileGrant
 
 
-@override_settings(STUDENT_LOGIN_ONLY=False)
+@override_settings(STUDENT_LOGIN_ONLY=False, SITE_UPDATE_UNTIL=None)
 class KnowledgeTests(TestCase):
     def test_drafts_never_appear_in_public_pages_or_sitemap(self):
         drafts = load('articles')

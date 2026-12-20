@@ -2,7 +2,7 @@ from django.test import TestCase, Client, override_settings
 from .models import LandingVisit
 
 @override_settings(STORAGES={'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'}, 'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'}})
-@override_settings(STUDENT_LOGIN_ONLY=False)
+@override_settings(STUDENT_LOGIN_ONLY=False, SITE_UPDATE_UNTIL=None)
 class LegalConsentTests(TestCase):
     headers = {'HTTP_USER_AGENT': 'Mozilla/5.0 Safari/605.1.15'}
 

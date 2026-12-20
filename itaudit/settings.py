@@ -38,6 +38,9 @@ SKOOL_AUDIO_URL = config("SKOOL_AUDIO_URL", default="")
 import os
 
 # Hide the marketing pages independently of opening a cohort for payment.
+from datetime import date
+
+SITE_UPDATE_UNTIL = date(2027, 1, 1)
 STUDENT_LOGIN_ONLY = config("STUDENT_LOGIN_ONLY", default=False, cast=bool)
 # Reopen registrations explicitly once the next cohort is ready.
 BOOTCAMP_ENROLLMENT_OPEN = config("BOOTCAMP_ENROLLMENT_OPEN", default=False, cast=bool)
