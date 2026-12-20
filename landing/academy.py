@@ -14,12 +14,13 @@ from django.core.validators import validate_email
 from django.db import transaction
 from django.http import JsonResponse
 from django.middleware.csrf import get_token
-from django.shortcuts import render
+from django.shortcuts import redirect, render
+from django.templatetags.static import static
 from django.utils import timezone
 from django.utils.crypto import constant_time_compare, salted_hmac
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_protect
-from django.views.decorators.http import require_GET, require_POST
+from django.views.decorators.http import require_GET, require_POST, require_safe
 
 from .models import AcademyOffer, KilitChallenge
 
@@ -215,3 +216,8 @@ def waitlist(request):
     if not sent:
         log.warning('Academy waitlist entry %s saved, owner notification pending', row.pk)
     return JsonResponse({'ok': True, 'pending': not sent}, status=200 if sent else 202)
+
+
+@require_safe
+def favicon(request):
+    return redirect(static('img/favicon.ico'))

@@ -32,6 +32,15 @@ class AcademyTests(TestCase):
         self.assertEqual(self.post().json(), {'sent': True})
         return re.search(r'\d{6}', mail.outbox[-1].body)[0]
 
+    def test_academy_and_login_share_the_browser_icon(self):
+        login = self.client.get('/login/', **self.host)
+        for path in ('/static/img/favicon.ico', '/static/img/apple-touch-icon.png'):
+            self.assertContains(self.index, path)
+            self.assertContains(login, path)
+        self.assertContains(self.index, '/static/img/favicon-32x32.png')
+        self.assertRedirects(self.client.get('/favicon.ico', **self.host),
+                             '/static/img/favicon.ico', fetch_redirect_response=False)
+
     def test_landing(self):
         self.assertContains(self.index, 'https://www.grcustasi.com/login/', count=2)
         self.assertContains(self.index, 'skool.com/volkan-guler-9286/about')

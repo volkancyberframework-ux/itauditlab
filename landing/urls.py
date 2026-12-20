@@ -13,6 +13,7 @@ from mobile_api import web_billing, store_pages
 
 app_name = 'landing'
 urlpatterns = [
+    path('favicon.ico', academy.favicon, name='favicon'),
     path('akademi-vitrin/bekleme/', academy.waitlist, name='academy_waitlist'),
     path('akademi-vitrin/katalog/', academy.catalog, name='academy_catalog'),
     path('akademi-vitrin/dogrula/', academy.verify, name='academy_verify'),
