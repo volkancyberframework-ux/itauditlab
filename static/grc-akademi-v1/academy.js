@@ -20,6 +20,8 @@ function lengthText(s){
 const modal=$('#window')
 const price=(cents=data.amount)=>(cents/100).toLocaleString('tr-TR',{minimumFractionDigits:cents%100?2:0})+' USD'
 const offerTitle=()=> (data.profile?.renew?'Erişimi yenile':'Tümüne eriş')+' · '+price()
+const bootcampEdition='2027'
+const programTitle=p=>p.bootcamp?p.name+' ('+bootcampEdition+')':p.name
 const packageScope='9.700+ vaka ve 200+ saat eğitim içeriği'
 const zoomSupport='1 yıl boyunca sınırsız birebir Zoom görüşmesi'
 const catalogSize=()=>data.programs.filter(p=>p.bootcamp).length+' bootcamp ve '+data.programs.filter(p=>!p.bootcamp).length+' tamamlayıcı eğitim'
@@ -106,7 +108,7 @@ function openWaitlist(index){
   </form></section>`)
  const form=$('#wait-form'),btn=form.querySelector('button')
  if(program){
-  $('.wait-program').textContent=program.name
+  $('.wait-program').textContent=programTitle(program)
   const info=document.createElement('details')
   info.className='wait-info'
   info.innerHTML=`<summary>Programda neler var?</summary>
@@ -388,6 +390,18 @@ function home(page){
    const sub=({1:'Yönetişim, risk ve uyum',3:'BT denetimi',4:'Bilgi güvenliği yönetimi',2:'Endüstriyel sistemler',12:'Model riski',13:'Olay yönetimi',14:'Operasyonel dayanıklılık',15:'Veri koruma'})[i]||groups[i]
    a.innerHTML='<a href="#ders/'+(saved.recent[i]??p.lessons[0].id)+'"><div class="poster"><img src="/static/grc-akademi-v1/b'+i+'.jpg" width="800" height="450" alt="" decoding="async" loading="'+([1,3,4,2].includes(i)?'eager':'lazy')+'"></div><div class="details"><span class="course-topic">'+sub+'</span><h3>'+p.name+'</h3><p>'+p.desc+'</p><div class="bottom">'+ic('book')+(data.access?p.lessons.length+' ders · '+count+' tamamlandı':lessonSummary(p))+ic('arrow')+'</div></div></a>'
   }
+  if(p.bootcamp){
+   const heading=a.querySelector('h3')
+   heading.textContent=p.name
+   const year=document.createElement('span')
+   year.className='bootcamp-year'
+   year.textContent='('+bootcampEdition+')'
+   heading.append(' ',year)
+   const current=document.createElement('span')
+   current.className='bootcamp-current'
+   current.innerHTML=ic('done')+'Güncel'
+   a.querySelector('.bottom').before(current)
+  }
   if(!data.access){
    const launch=a.querySelector('a')
    launch.href='#bekleme/'+i
@@ -658,7 +672,7 @@ function paths(){
     const link=document.createElement('a')
     link.href=data.access?'#ders/'+(saved.recent[i]??prog.lessons[0].id):'#bekleme/'+i
     const sub=data.access?progress(prog)+'/'+prog.lessons.length+' · '+lengthText(prog.duration):lessonSummary(prog)
-    link.innerHTML=`<span class="waypoint">${num(n+1)}</span><div><b>${prog.name}</b><small>${sub}</small></div>${ic('arrow')}`
+    link.innerHTML=`<span class="waypoint">${num(n+1)}</span><div><b>${programTitle(prog)}</b><small>${sub}</small></div>${ic('arrow')}`
     if(!data.access){
      link.setAttribute('aria-haspopup','dialog')
      link.onclick=e=>{

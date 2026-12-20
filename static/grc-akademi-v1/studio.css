@@ -673,3 +673,9 @@ header+#app>.banner.illustrated,header+#app>.path-art{margin-top:19px}
 }
 
 #app>.heading h1{font-size:clamp(25px,2.2vw,32px);line-height:1.2;letter-spacing:-.03em;margin:0}
+
+.cards .details h3:has(.bootcamp-year){text-wrap:balance}
+.bootcamp-year{white-space:nowrap;font-size:.83em;font-weight:600;letter-spacing:-.018em;color:#ffcc70}
+.cards .details:has(.bootcamp-current) p{padding-bottom:10px}
+.bootcamp-current{display:inline-flex;align-self:flex-start;align-items:center;gap:4px;margin-bottom:13px;padding:3px 9px 3px 6px;border-radius:20px;border:1px solid #295246;background:#112f2c;color:#93e9c6;font-size:12px;font-weight:650;line-height:1.25}
+.bootcamp-current svg{width:14px;height:14px;stroke-width:2.5}
