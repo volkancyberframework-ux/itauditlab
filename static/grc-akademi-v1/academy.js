@@ -543,7 +543,12 @@ function route(){
   if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
  })
  document.title='GRC Ustası | '+$('nav .here').textContent
- $('#access').hidden=data.access||tab==='programlar'||tab==='kurumsal'
+ const join=tab==='programlar'||tab==='kurumsal'
+ const headerAction=$('#access')
+ headerAction.hidden=!!data.access
+ headerAction.innerHTML=join?'Bekleme listesi '+ic('arrow'):'Tümüne eriş <span>'+price()+'</span>'
+ headerAction.setAttribute('aria-haspopup','dialog')
+ headerAction.onclick=()=>{navOpen(false);if(join)openWaitlist();else pay(target)}
  if(path==='kurumsal')corporate()
  else if(path==='ben-kimim')instructor()
  else if(path==='sertifika')certificatePage()
@@ -582,8 +587,6 @@ async function load(){
  document.querySelectorAll('.academy-end a[href^="#"]').forEach(a=>a.onclick=()=>{
   if(a.hash===location.hash)$('#end-top').click()
  })
- $('#access').innerHTML=passLabel()
- $('#access').onclick=()=>pay(target)
  document.querySelectorAll('[data-member]').forEach(a=>a.hidden=!data.access)
  document.body.classList.toggle('member',data.access)
 }
@@ -751,6 +754,7 @@ function navOpen(flag){
  $('nav').classList.toggle('open',flag)
 }
 menu.onclick=()=>navOpen(menu.getAttribute('aria-expanded')!=='true')
+matchMedia('(max-width:899px)').addEventListener('change',()=>navOpen(false))
 document.addEventListener('click',e=>{if(!menu.contains(e.target))navOpen(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')navOpen(false)})
 
