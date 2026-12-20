@@ -353,3 +353,7 @@ dialog:has(.room) #dialog-title{margin:0 40px 8px 0;font-size:clamp(21px,2vw,26p
 .kilit-gift a{margin-top:4px;background:#9feed3;padding:10px;color:#08291e;text-align:center;border-radius:9px;font-weight:700}
 #k-check .k-policy{color:#b6c4d0;font-size:12px}
 #k-check .k-policy a{color:#a5eddb;text-decoration:underline;white-space:nowrap}
+.program-scope{color:#bfcfe0;font-size:13px;line-height:1.5;text-wrap:balance}
+.cards article .bottom{font-variant-numeric:tabular-nums;text-wrap:balance}
+.cards article .bottom svg{flex:none}
+#tracks .track small{white-space:normal;text-wrap:balance;line-height:1.4}

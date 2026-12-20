@@ -164,15 +164,33 @@ function scene(key,alt){
  return `<div class="scene-frame"><img src="/static/grc-akademi-v1/sekmeler/${key}.jpg" width="1536" height="1024" alt="Volkan Güler ve Kilit Kafa ${alt}" fetchpriority="high"></div>`
 }
 
-// Curriculum targets are separate from published media and certificate progress.
-const lessonPlans={
- 'GRC Bootcamp':172,'OT Güvenliği Bootcamp':186,'CISA Bootcamp':40,'CISM Bootcamp':40,
- 'NIST CSF 2.0':12,'COBIT 2019':12,'CIS Controls v8.1':12,'ISO 27001':12,'ISO/IEC 27002':12
+// Program scope is editorial. Never use the public preview count for the curriculum,
+// or curriculum figures to compute a student's progress or award eligibility.
+const curriculum={
+ 'CISA Bootcamp':'40 ders (33+ saat)',
+ 'CISM Bootcamp':'40 ders (33+ saat)',
+ 'GRC Bootcamp':'172 ders (80 saat)',
+ 'OT Güvenliği Bootcamp':'186 ders (150 saat)',
+ 'NIST CSF 2.0':'12 ders','COBIT 2019':'12 ders','CIS Controls v8.1':'12 ders',
+ 'ISO 27001':'12 ders','ISO/IEC 27002':'12 ders',
+ 'Yapay Zekâ Yönetişimi Bootcamp':'Model riski vakaları',
+ 'Olay Müdahalesi Bootcamp':'Olay simülasyonları',
+ 'İş Sürekliliği Bootcamp':'Tatbikat senaryoları',
+ 'Veri Mahremiyeti Bootcamp':'Veri akışı analizi',
+ 'BT Denetimi':'Kontrol testleri',
+ 'Denetimde Yapay Zekâ':'Veri uygulamaları',
+ 'Siber Güvenlik Kariyeri':'Mülakat hazırlığı',
+ 'Teknik İngilizce':'İngilizce vaka çalışmaları',
+ 'Bulut Denetimi':'Bulut kontrolleri',
+ 'Veri Analitiği':'Veri analizi vakaları',
+ 'Tedarikçi Riski':'Tedarikçi değerlendirmesi',
+ 'Kimlik ve Erişim':'Yetki incelemeleri',
+ 'Log Analizi':'Olay incelemeleri',
+ 'Bulgu Yazımı':'Raporlama çalışmaları',
+ 'Yama Yönetimi':'Yama kontrolleri'
 }
 function lessonSummary(p){
- const plan=lessonPlans[p.name],n=p.lessons.length
- const samples=data.mode==='demo'?n+' örnek ders':n+' ders yayında'
- return plan>n?plan+' ders planlandı · '+samples:samples
+ return (curriculum[p.name]||'Uygulamalı eğitim')+' · Birebir destek'
 }
 function heroPoints(){
  const rows=[
@@ -248,7 +266,7 @@ function home(page){
  app.innerHTML=(mine?library:banner+(data.access?'':benefits))+'<div class="heading"><h2>'+(mine?'Programlarım':filter==='Tümü'?'Bootcamp’ler':'Eğitimler')+'</h2><div id="filters"></div></div><div class="cards"></div><p class="foot">CISA ve CISM sınavlarına yönelik bağımsız hazırlık eğitimleridir. Tamamlama belgesi ISACA sertifikası yerine geçmez.</p>'
  if(!mine&&data.mode==='demo'){
   const note=document.createElement('small')
-  note.className='local-note';note.textContent='Yerel önizleme · '+all.reduce((n,p)=>n+p.lessons.length,0)+' örnek ders'
+  note.className='local-note';note.textContent='Yerel önizleme'
   $('#app .foot').before(note)
  }
  if(mine&&data.profile.until) $('.member-art .scene-copy').insertAdjacentHTML('beforeend','<p>Erişim bitişi · '+expiry()+'</p>')
@@ -299,11 +317,11 @@ function lesson(id){
  document.title=l.title+' · '+p.name+' | GRC Ustası'
  setKilitContext(p.name+' · '+l.title)
  if(!preview){saved.last=id;saved.recent[i]=id;store()}
- app.innerHTML='<div class="crumb"><a href="#programlar">'+(p.bootcamp?'Bootcamp’ler':'Tamamlayıcı eğitimler')+'</a> <span>›</span> '+p.name+' <span>›</span> Ders '+num(j+1)+'</div><div class="workspace"><aside><section class="panel syllabus"><div class="inner"><div class="kicker">DERS AKIŞI</div><h2>'+p.name+'</h2><div class="sumtime">Toplam video süresi <b>'+lengthText(p.duration)+'</b></div><div class="meter"><i style="width:'+Math.round(count*100/total)+'%"></i></div><div class="stats"><span>'+count+' / '+total+' ders tamamlandı</span><b>%'+Math.round(count*100/total)+'</b></div></div>'+
- p.lessons.map((a,k)=>'<button class="row '+(j===k?'current':'')+'" data-id="'+a.id+'"><span>'+num(k+1)+'</span><b>'+a.title+'</b><time>'+clock(a.duration)+'</time>'+ic(a.locked?'play':saved.done.includes(a.id)?'done':'play')+'</button>').join('')+'</section>'+
+ app.innerHTML='<div class="crumb"><a href="#programlar">'+(p.bootcamp?'Bootcamp’ler':'Tamamlayıcı eğitimler')+'</a> <span>›</span> '+p.name+' <span>›</span> Ders '+num(j+1)+'</div><div class="workspace"><aside><section class="panel syllabus"><div class="inner"><div class="kicker">'+(preview?'DERS ÖNİZLEMELERİ':'DERS AKIŞI')+'</div><h2>'+p.name+'</h2>'+(preview?'<div class="program-scope">'+lessonSummary(p)+'</div>':'<div class="sumtime">Toplam video süresi <b>'+lengthText(p.duration)+'</b></div><div class="meter"><i style="width:'+Math.round(count*100/total)+'%"></i></div><div class="stats"><span>'+count+' / '+total+' ders tamamlandı</span><b>%'+Math.round(count*100/total)+'</b></div>')+'</div>'+
+ p.lessons.map((a,k)=>'<button class="row '+(j===k?'current':'')+'" data-id="'+a.id+'"><span>'+num(k+1)+'</span><b>'+a.title+'</b><time>'+(preview?'15 sn':clock(a.duration))+'</time>'+ic(a.locked?'play':saved.done.includes(a.id)?'done':'play')+'</button>').join('')+'</section>'+
  '<section class="panel terminal"><div class="terminalTitle">'+ic('code')+' Komut alanı <small>Simülasyon</small><button id="expand" title="Komut alanını büyüt" aria-label="Komut alanını büyüt">⤢</button></div><div class="out" role="log">Kanıtı incelemek için “kanıt” yaz.</div><form><span>›</span><input id="command" autocomplete="off" placeholder="Komut gir..." aria-label="Komut gir" maxlength="300"><button aria-label="Gönder">'+ic('arrow')+'</button></form><div class="quick"><button>yardım</button><button>kanıt</button><button>ipucu</button><button>temizle</button></div></section>'+
  '<a class="panel download" '+(preview?'target="_blank" rel="noopener"':'download')+' href="'+media+'.pdf">'+ic('pdf')+'<span>'+(preview?'Örnek PDF’yi aç<small>Çalışma föyü · 1 sayfa</small>':'Ders PDF’ini indir<small>Çalışma föyü ve örnek çözüm</small>')+'</span>'+ic('dl')+'</a></aside>'+
- '<article class="viewer"><video controls playsinline preload="metadata" poster="/static/grc-akademi-v1/b'+i+'.jpg" src="'+media+'.mp4" aria-label="'+l.title+'"></video><div class="name"><div><div class="kicker">DERS '+num(j+1)+'  /  '+num(total)+' &nbsp; · &nbsp; '+(preview?'ÖNİZLEME · 15 SN':(l.custom?'VİDEO DERS':'SESSİZ VAKA')+' · '+clock(l.duration))+'</div><h1>'+l.title+'</h1></div><button class="btn" id="next">'+(j===total-1?'Programlara dön':'Sonraki ders')+ic('arrow')+'</button></div>'+
+ '<article class="viewer"><video controls playsinline preload="metadata" poster="/static/grc-akademi-v1/b'+i+'.jpg" src="'+media+'.mp4" aria-label="'+l.title+'"></video><div class="name"><div><div class="kicker">'+(preview?'DERS ÖNİZLEMESİ · 15 SN':'DERS '+num(j+1)+'  /  '+num(total)+' &nbsp; · &nbsp; '+(l.custom?'VİDEO DERS':'SESSİZ VAKA')+' · '+clock(l.duration))+'</div><h1>'+l.title+'</h1></div><button class="btn" id="next">'+(j===total-1?'Programlara dön':preview?'Sonraki önizleme':'Sonraki ders')+ic('arrow')+'</button></div>'+
  '<div class="tabs"><button>Vaka</button><button>Soru çöz</button><button>Notlarım</button>'+((data.access)?'<button class="review">Birebir geri bildirim</button>':'')+'</div><div id="body"></div><div id="finish"></div></article></div>'
  if(p.source){
   const link=document.createElement('a')
@@ -484,7 +502,7 @@ function paths(){
   </div></section><div id="tracks"></div>`
  for(const [name,order] of [['BT denetçiliğine giriş',[0,1,3,7]],['Bilgi güvenliği yönetimi',[1,5,4]],['Endüstriyel sistemler',[0,2,5]],['Denetimde otomasyon',[0,10,6]],['Uluslararası kariyer',[8,7,3]],['Bulut ve tedarikçi riski',[1,9,11]],['Yapay zekâ ve mahremiyet',[15,12,6]],['Olaydan kurtarmaya',[17,13,14]],['Teknik kontrol ve raporlama',[16,19,18]],['Standartlar ve çerçeveler',[20,21,22,5,23]]]){
  let block=document.createElement('section');block.className='panel track'
- block.innerHTML='<h3>'+name+'</h3><div>'+order.map((i,n)=>'<a href="#ders/'+(saved.recent[i]??4*i)+'"><span>'+num(n+1)+'</span>'+data.programs[i].name+' <small>'+progress(data.programs[i])+'/'+data.programs[i].lessons.length+' · '+lengthText(data.programs[i].duration)+'</small>'+ic(data.access?'arrow':'lock')+'</a>').join('')+'</div>'
+ block.innerHTML='<h3>'+name+'</h3><div>'+order.map((i,n)=>'<a href="#ders/'+(saved.recent[i]??data.programs[i].lessons[0].id)+'"><span>'+num(n+1)+'</span>'+data.programs[i].name+' <small>'+(data.access?progress(data.programs[i])+'/'+data.programs[i].lessons.length+' · '+lengthText(data.programs[i].duration):lessonSummary(data.programs[i]))+'</small>'+ic(data.access?'arrow':'lock')+'</a>').join('')+'</div>'
  $('#tracks').append(block)}
 }
 function exam(i){
