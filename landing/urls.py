@@ -1,3 +1,4 @@
+from . import academy
 from django.urls import path
 from .knowledge import views as knowledge
 from . import business_network
@@ -12,6 +13,8 @@ from mobile_api import web_billing, store_pages
 
 app_name = 'landing'
 urlpatterns = [
+    path('akademi-vitrin/katalog/', academy.catalog, name='academy_catalog'),
+    path('akademi-vitrin/dogrula/', academy.verify, name='academy_verify'),
     path('siberkobi-cip/', chip_requests.page, name='chip_page'),
     path('siberkobi-cip/test/', chip_requests.page, {'mode': 'test'}, name='chip_test'),
     path('siberkobi-cip/csrf/', chip_requests.csrf_token, name='chip_csrf'),

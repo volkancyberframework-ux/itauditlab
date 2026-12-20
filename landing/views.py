@@ -55,6 +55,9 @@ def reconcile_bootcamp_return(request):
 
 
 def home(request):
+    from . import academy
+    if academy.public_home(request):
+        return academy.homepage(request)
     reconcile_bootcamp_return(request)
     updating = site_update_active()
     if django_settings.STUDENT_LOGIN_ONLY and not updating:

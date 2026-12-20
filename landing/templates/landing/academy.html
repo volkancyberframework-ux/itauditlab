@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr"><head>{% load static %}<meta name="csrf-token" content="{{ academy_csrf }}">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Volkan Güler ile GRC, siber güvenlik ve denetim bootcamp’leri. 9.700’den fazla vaka, uygulamalı dersler ve bir yıl birebir destek.">
+<title>GRC Ustası | Bootcamp’ler</title>
+<link rel="icon" href="{% static 'grc-akademi-v1/volkan-kilit-sabit.svg' %}"><link rel="stylesheet" href="{% static 'grc-akademi-v1/academy.css' %}">
+<link rel="stylesheet" href="{% static 'grc-akademi-v1/style.css' %}">
+
+<link rel="stylesheet" href="{% static 'grc-akademi-v1/studio.css' %}">
+</head>
+<body>
+<header><div class="shell top">
+<a class="logo" href="#programlar" aria-label="GRC Ustası ana sayfa"><picture style="display:flex;flex:none"><source media="(prefers-reduced-motion: reduce)" srcset="{% static 'grc-akademi-v1/volkan-kilit-sabit.svg' %}"><img src="{% static 'grc-akademi-v1/volkan-kilit.svg' %}" alt="" width="62" height="62"></picture><span>GRC <em>Ustası</em><small>DENETİM · RİSK · KONTROL</small></span></a>
+<nav id="navigation" aria-label="Akademi"><a href="#programlar">Bootcamp’ler</a><a href="#yollar">Öğrenme yolları</a><a href="#sertifika">Sertifika</a><a href="#kurumsal">Kurumsal</a><a href="#ben-kimim">Ben kimim?</a><a data-member hidden href="#egitimlerim">Eğitimlerim</a><a data-member hidden href="#sinav">Soru bankası</a></nav>
+<a id="account" href="https://www.grcustasi.com/login/">Öğrenci girişi</a>
+<button class="access-pass" id="access" hidden></button>
+<button aria-label="Menü" id="menu" aria-controls="navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18 M3 12h18 M3 18h18"/></svg></button>
+</div></header>
+<main class="shell" id="app"><p role="status" class="loading">Bootcamp’ler yükleniyor…</p></main>
+<footer class="academy-end">
+ <div class="shell">
+  <div class="end-grid">
+   <div class="end-brand">
+    <a class="logo" href="#programlar" aria-label="GRC Ustası ana sayfa"><img src="{% static 'grc-akademi-v1/volkan-kilit-sabit.svg' %}" width="54" height="54" alt=""><span>GRC <em>Ustası</em><small>DENETİM · RİSK · KONTROL</small></span></a>
+    <p>Volkan Güler ile sahadan vakalar, uygulamalı dersler ve birebir destek.</p>
+    <div class="grc-social" aria-label="Topluluklar">
+     <a href="https://www.youtube.com/channel/UCki5h5npPunCWXENktDcNBA" target="_blank" rel="noopener noreferrer" aria-label="YouTube kanalı"><svg width="24" height="17" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="m11 5 8 5-8 5Z" fill="#fff"/></svg>YouTube</a>
+     <a href="https://www.skool.com/volkan-guler-9286/about" target="_blank" rel="noopener noreferrer" aria-label="Skool topluluğu"><span translate="no" aria-hidden="true"><b>s</b><b>k</b><b>o</b><b>o</b><b>l</b></span></a>
+    </div>
+   </div>
+   <section><h2>Eğitimler</h2>
+    <a href="#programlar">Bootcamp’ler</a><a href="#yollar">Öğrenme yolları</a><a href="#sertifika">Bitirme sertifikası</a>
+   </section>
+   <section><h2>Akademi</h2>
+    <a href="#ben-kimim">Volkan Güler</a><a href="#kurumsal">Kurumsal eğitimler</a>
+    <button id="end-kilit" aria-haspopup="dialog" aria-controls="kilit-chat">Kilit Kafa AI <span>Önizleme</span></button>
+   </section>
+   <section class="end-contact"><h2>İletişim</h2>
+    <a href="mailto:volkan@grcustasi.com">volkan@grcustasi.com <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+    <a id="end-account" href="https://www.grcustasi.com/login/">Öğrenci girişi</a><button id="application-account" hidden>Hesabım</button>
+   </section>
+  </div>
+  <div class="end-strip">
+   <small>© <span id="end-year"></span> GRC Ustası</small>
+   <svg class="end-city" viewBox="0 0 440 86" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1 69h35v-4h9v-6h9v-5h4V39l-3-4h3l6-16 6 16h3l-3 4v15h4v5h11v-6h9v8h6v3h11v5h32m-79-50v-6m-6 22h12m-12 4h12m-9 4v3m6-3v3m-13 8h16M279 69h45l9-4h12v-8h8v-6h9v10h8V45h8v9h6v-7h6v13h8v4l14 5h27"/>
+    <path d="M97 55h227M98 58h225M146 69V20h4v49m119 0V20h4v49M100 55q28-9 46-34m4 0q59 61 119 0m4 0q21 28 48 34"/>
+    <path opacity=".55" d="M110 51v4m9-9v9m9-15v15m9-23v23m23-24v24m10-17v17m10-11v11m10-7v7m10-4v4m10-3v3m10-4v4m10-7v7m10-11v11m10-17v17m10-25v25m23-23v23m9-14v14m9-9v9m9-4v4M25 74h42m7 0h47m20 0h16m37-5h27m39 5h17m5-5h19m20 5h58M54 79h48m74-5h29m6 0h21m-42 5h24m149 0h36"/>
+    <path stroke="var(--y)" d="M191 64h24l-3 4h-18zM195 64v-4h14v4m-7-4v-3M170 14h6m-3-3v6m130 9h6m-3-3v6m-84-13a9 9 0 1 0 11 11q-13 1-11-11Z"/>
+    <path d="M91 29q5 0 7 4 1-5 6-6m213 15q3-1 6 2 1-4 5-5M246 9q4-1 6 3 2-4 6-4"/>
+   </svg>
+   <button id="end-top">Başa dön <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3m-6 6 6-6 6 6"/></svg></button>
+  </div>
+ </div>
+</footer>
+<dialog aria-labelledby="dialog-title"><button class="close" aria-label="Kapat">×</button><div id="window"></div><p role="status" id="status"></p></dialog>
+<script src="{% static 'grc-akademi-v1/studio.js' %}"></script>
+<script src="{% static 'grc-akademi-v1/academy.js' %}"></script></body></html>

@@ -1,0 +1,870 @@
+[
+  {
+    "name": "BT Denetimi",
+    "sub": "BT Denetimi",
+    "desc": "Denetim kapsamını belirle, kontrolleri test et ve bulguları raporla.",
+    "color": "#168a86",
+    "dark": "#123740",
+    "role": "BT denetçisi",
+    "lessons": [
+      {
+        "id": 0,
+        "title": "Denetim kapsamı",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 1,
+        "title": "Erişim yetkisi testi",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 2,
+        "title": "Değişiklik yönetimi",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 3,
+        "title": "Bulgu ve takip",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "bootcamp": false,
+    "duration": 120
+  },
+  {
+    "name": "GRC Bootcamp",
+    "sub": "Yönetişim, Risk ve Uyum",
+    "desc": "Varlıklardan risk kayıtlarına, iş etkisinden kontrol tasarımına ilerle.",
+    "color": "#446ba6",
+    "dark": "#182d59",
+    "role": "Risk uzmanı",
+    "lessons": [
+      {
+        "id": 4,
+        "title": "Varlık envanteri",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 5,
+        "title": "Risk puanlama",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 6,
+        "title": "Kontrol tasarımı",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 7,
+        "title": "Risk yanıtı",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "bootcamp": true,
+    "duration": 120
+  },
+  {
+    "name": "OT Güvenliği Bootcamp",
+    "sub": "Endüstriyel Sistem Denetimi",
+    "desc": "Üretim hatlarında varlık, sorumluluk, bakım ve süreklilik kanıtlarını değerlendir.",
+    "color": "#c16b36",
+    "dark": "#492835",
+    "role": "OT denetçisi",
+    "lessons": [
+      {
+        "id": 8,
+        "title": "Üretim sürecini tanıma",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 9,
+        "title": "Varlık sahipliği",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 10,
+        "title": "Tedarikçi denetimi",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 11,
+        "title": "Süreklilik tatbikatı",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "bootcamp": true,
+    "duration": 120
+  },
+  {
+    "name": "CISA Bootcamp",
+    "sub": "Sınav Hazırlığı",
+    "desc": "Bağımsız denetçi bakışıyla özgün örnek soruları ve kanıtları çöz.",
+    "color": "#7865b7",
+    "dark": "#302657",
+    "role": "CISA adayı",
+    "lessons": [
+      {
+        "id": 12,
+        "title": "Denetim planlama",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 13,
+        "title": "Kanıtın güvenilirliği",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 14,
+        "title": "Proje kabulü",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 15,
+        "title": "Örneklem yorumu",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "bootcamp": true,
+    "duration": 120
+  },
+  {
+    "name": "CISM Bootcamp",
+    "sub": "Sınav Hazırlığı",
+    "desc": "Yönetim kararları, iş hedefleri ve güvenlik programı için vakalar çöz.",
+    "color": "#357ba1",
+    "dark": "#1c3554",
+    "role": "CISM adayı",
+    "lessons": [
+      {
+        "id": 16,
+        "title": "Yönetim hedefleri",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 17,
+        "title": "Risk yetkisi",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 18,
+        "title": "Program öncelikleri",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 19,
+        "title": "Olay sonrası değerlendirme",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "bootcamp": true,
+    "duration": 120
+  },
+  {
+    "name": "ISO 27001",
+    "sub": "Bilgi Güvenliği Yönetimi",
+    "desc": "BGYS kapsamı, uygulanabilirlik, iç denetim ve düzeltici faaliyetleri incele.",
+    "color": "#26967a",
+    "dark": "#123b3f",
+    "role": "İç denetçi",
+    "lessons": [
+      {
+        "id": 20,
+        "title": "BGYS kapsamı",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 21,
+        "title": "Uygulanabilirlik",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 22,
+        "title": "İç denetim",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 23,
+        "title": "Düzeltici faaliyet",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "bootcamp": false,
+    "duration": 120
+  },
+  {
+    "name": "Denetimde Yapay Zekâ",
+    "sub": "Denetimde Yapay Zekâ",
+    "desc": "Örnek veriyi temizle, kuralları uygula ve yapay zekâ çıktısını doğrula.",
+    "color": "#895ab0",
+    "dark": "#302344",
+    "role": "Denetim analisti",
+    "lessons": [
+      {
+        "id": 24,
+        "title": "Veri hazırlığı",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 25,
+        "title": "Yinelenen kayıtlar",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 26,
+        "title": "Yanlış pozitifler",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 27,
+        "title": "İnsan onayı",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "bootcamp": false,
+    "duration": 120
+  },
+  {
+    "name": "Siber Güvenlik Kariyeri",
+    "sub": "Kariyer Atölyesi",
+    "desc": "Denetim portföyü oluştur, CV’ni düzenle ve mülakat senaryosu hazırla.",
+    "color": "#bd7950",
+    "dark": "#542e3e",
+    "role": "Kariyer adayı",
+    "lessons": [
+      {
+        "id": 28,
+        "title": "Hedef rol seçimi",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 29,
+        "title": "CV’de iş etkisi",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 30,
+        "title": "Mülakat provası",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 31,
+        "title": "İlk ay planı",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "bootcamp": false,
+    "duration": 120
+  },
+  {
+    "name": "Teknik İngilizce",
+    "sub": "Technical English",
+    "desc": "Denetim görüşmelerinde soru sor, kanıt talep et ve İngilizce bulgu yaz.",
+    "color": "#247c99",
+    "dark": "#1e3459",
+    "role": "Denetçi",
+    "lessons": [
+      {
+        "id": 32,
+        "title": "Requesting evidence",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 33,
+        "title": "Audit interview",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 34,
+        "title": "Writing a finding",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 35,
+        "title": "Follow-up meeting",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "bootcamp": false,
+    "duration": 120
+  },
+  {
+    "name": "Bulut Denetimi",
+    "sub": "Cloud Audit",
+    "desc": "Bulut hizmetlerinde sorumluluk paylaşımını, erişim kayıtlarını ve maliyetleri incele.",
+    "color": "#3764bf",
+    "dark": "#152954",
+    "role": "Bulut denetçisi",
+    "lessons": [
+      {
+        "id": 36,
+        "title": "Sorumluluk matrisi",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 37,
+        "title": "Hizmet envanteri",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 38,
+        "title": "Erişim incelemesi",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 39,
+        "title": "Maliyet görünürlüğü",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "bootcamp": false,
+    "duration": 120
+  },
+  {
+    "name": "Veri Analitiği",
+    "sub": "Audit Analytics",
+    "desc": "Denetim verisini mutabık kıl, aykırı kayıtları değerlendir ve sonuçları yorumla.",
+    "color": "#9565bd",
+    "dark": "#362452",
+    "role": "Analist",
+    "lessons": [
+      {
+        "id": 40,
+        "title": "Veri bütünlüğü",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 41,
+        "title": "Eşleştirme anahtarı",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 42,
+        "title": "Aykırı değerler",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 43,
+        "title": "Sonuçların sunumu",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "bootcamp": false,
+    "duration": 120
+  },
+  {
+    "name": "Tedarikçi Riski",
+    "sub": "Third-Party Risk",
+    "desc": "Kritik tedarikçileri sınıflandır, hizmet taahhütlerini ve çıkış planlarını değerlendir.",
+    "color": "#ae6943",
+    "dark": "#4c2333",
+    "role": "Risk uzmanı",
+    "lessons": [
+      {
+        "id": 44,
+        "title": "Kritiklik analizi",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 45,
+        "title": "Hizmet taahhütleri",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 46,
+        "title": "Tedarikçi kanıtları",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 47,
+        "title": "Çıkış planı",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "bootcamp": false,
+    "duration": 120
+  },
+  {
+    "name": "Yapay Zekâ Yönetişimi Bootcamp",
+    "sub": "Yapay Zekâ Yönetişimi Bootcamp",
+    "desc": "Modelin kullanım amacını belirle, sonuçları izle ve insan onayını tasarla.",
+    "role": "AI yönetişim uzmanı",
+    "color": "#117876",
+    "dark": "#123740",
+    "lessons": [
+      {
+        "id": 48,
+        "title": "Model envanteri",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 49,
+        "title": "Performans farkları",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 50,
+        "title": "İnsan denetimi",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 51,
+        "title": "Sürüm değişikliği",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "bootcamp": true,
+    "duration": 120
+  },
+  {
+    "name": "Olay Müdahalesi Bootcamp",
+    "sub": "Olay Müdahalesi Bootcamp",
+    "desc": "Bildirimleri değerlendir, olay akışını çıkar ve iyileştirmeyi doğrula.",
+    "role": "Olay koordinatörü",
+    "color": "#117876",
+    "dark": "#123740",
+    "lessons": [
+      {
+        "id": 52,
+        "title": "İlk değerlendirme",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 53,
+        "title": "Olay zaman çizgisi",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 54,
+        "title": "İletişim planı",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 55,
+        "title": "Kapanış kararı",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "bootcamp": true,
+    "duration": 120
+  },
+  {
+    "name": "İş Sürekliliği Bootcamp",
+    "sub": "İş Sürekliliği Bootcamp",
+    "desc": "İş etkisini ölç, kurtarma hedeflerini karşılaştır ve tatbikat planla.",
+    "role": "Süreklilik uzmanı",
+    "color": "#117876",
+    "dark": "#123740",
+    "lessons": [
+      {
+        "id": 56,
+        "title": "Kritik bağımlılıklar",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 57,
+        "title": "Kurtarma süresi",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 58,
+        "title": "Veri kaybı toleransı",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 59,
+        "title": "Tatbikat kanıtı",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "bootcamp": true,
+    "duration": 120
+  },
+  {
+    "name": "Veri Mahremiyeti Bootcamp",
+    "sub": "Veri Mahremiyeti Bootcamp",
+    "desc": "Veri akışını izle, gereksiz alanları ayıkla ve saklama kararlarını incele.",
+    "role": "Mahremiyet uzmanı",
+    "color": "#117876",
+    "dark": "#123740",
+    "lessons": [
+      {
+        "id": 60,
+        "title": "Veri akış haritası",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 61,
+        "title": "Veri azaltma",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 62,
+        "title": "Saklama kontrolü",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 63,
+        "title": "Paylaşım öncesi kontrol",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "bootcamp": true,
+    "duration": 120
+  },
+  {
+    "name": "Kimlik ve Erişim",
+    "sub": "Kimlik ve Erişim",
+    "desc": "Yetki taleplerini, görev değişikliklerini ve erişim gözden geçirmelerini incele.",
+    "role": "Erişim analisti",
+    "color": "#117876",
+    "dark": "#123740",
+    "lessons": [
+      {
+        "id": 64,
+        "title": "Rol tanımı",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 65,
+        "title": "Görev değişikliği",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 66,
+        "title": "Hesap kapanışı",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 67,
+        "title": "Yetki teyidi",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "bootcamp": false,
+    "duration": 120
+  },
+  {
+    "name": "Log Analizi",
+    "sub": "Log Analizi",
+    "desc": "Zaman sırasını kur, ilişkili kayıtları birleştir ve eksik olayları bul.",
+    "role": "Kayıt analisti",
+    "color": "#117876",
+    "dark": "#123740",
+    "lessons": [
+      {
+        "id": 68,
+        "title": "Kaynak envanteri",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 69,
+        "title": "Saat uyumu",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 70,
+        "title": "İşlem eşleştirme",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 71,
+        "title": "Boş kayıt aralığı",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "bootcamp": false,
+    "duration": 120
+  },
+  {
+    "name": "Bulgu Yazımı",
+    "sub": "Bulgu Yazımı",
+    "desc": "Gözlemi kanıta bağla, etkiyi açıkla ve izlenebilir aksiyon yaz.",
+    "role": "Denetçi",
+    "color": "#117876",
+    "dark": "#123740",
+    "lessons": [
+      {
+        "id": 72,
+        "title": "Kriter belirleme",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 73,
+        "title": "Örneklem sınırı",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 74,
+        "title": "Etkiyi yazma",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 75,
+        "title": "Kapanış ölçütü",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "bootcamp": false,
+    "duration": 120
+  },
+  {
+    "name": "Yama Yönetimi",
+    "sub": "Yama Yönetimi",
+    "desc": "Güncelleme kapsamını, istisnaları ve kurulum sonuçlarını değerlendir.",
+    "role": "BT kontrol uzmanı",
+    "color": "#117876",
+    "dark": "#123740",
+    "lessons": [
+      {
+        "id": 76,
+        "title": "Kapsam kontrolü",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 77,
+        "title": "Pilot çalışma",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 78,
+        "title": "İstisna süresi",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 79,
+        "title": "Kurulum doğrulama",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "bootcamp": false,
+    "duration": 120
+  },
+  {
+    "name": "NIST CSF 2.0",
+    "sub": "NIST CSF 2.0",
+    "desc": "Mevcut profili hedefle karşılaştır, eksikleri iş riskine göre sırala.",
+    "source": "https://www.nist.gov/cyberframework",
+    "role": "BT denetçisi",
+    "color": "#117876",
+    "dark": "#123740",
+    "bootcamp": false,
+    "lessons": [
+      {
+        "id": 80,
+        "title": "Yönetişim ve sorumluluk",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 81,
+        "title": "Mevcut profil",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 82,
+        "title": "Hedef profil",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 83,
+        "title": "İyileştirme planı",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "duration": 120
+  },
+  {
+    "name": "CIS Controls v8.1",
+    "sub": "CIS Controls v8.1",
+    "desc": "Varlık, erişim, kayıt ve kurtarma kontrollerini saha kanıtlarıyla incele.",
+    "source": "https://www.cisecurity.org/controls/cis-controls-list",
+    "role": "BT denetçisi",
+    "color": "#117876",
+    "dark": "#123740",
+    "bootcamp": false,
+    "lessons": [
+      {
+        "id": 84,
+        "title": "CIS 1 · Varlık envanteri",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 85,
+        "title": "CIS 6 · Erişim yönetimi",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 86,
+        "title": "CIS 8 · Denetim kayıtları",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 87,
+        "title": "CIS 11 · Veri kurtarma",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "duration": 120
+  },
+  {
+    "name": "COBIT 2019",
+    "sub": "COBIT 2019",
+    "desc": "İş hedeflerini BT kararlarına bağla, sorumluluğu ve performansı ölç.",
+    "source": "https://www.isaca.org/resources/cobit",
+    "role": "BT denetçisi",
+    "color": "#117876",
+    "dark": "#123740",
+    "bootcamp": false,
+    "lessons": [
+      {
+        "id": 88,
+        "title": "Yönetişim ve yönetim",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 89,
+        "title": "Hedeflerin eşleştirilmesi",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 90,
+        "title": "Karar sorumluluğu",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 91,
+        "title": "Sonuçların izlenmesi",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "duration": 120
+  },
+  {
+    "name": "ISO/IEC 27002",
+    "sub": "ISO/IEC 27002",
+    "desc": "Bilgi güvenliği kontrollerini seç, uygulama kayıtlarıyla test et.",
+    "source": "https://www.iso.org/standard/27002",
+    "role": "BT denetçisi",
+    "color": "#117876",
+    "dark": "#123740",
+    "bootcamp": false,
+    "lessons": [
+      {
+        "id": 92,
+        "title": "Bilgi sınıflandırma",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 93,
+        "title": "Personel değişikliği",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 94,
+        "title": "Fiziksel giriş",
+        "locked": true,
+        "duration": 30
+      },
+      {
+        "id": 95,
+        "title": "Teknik kontroller",
+        "locked": true,
+        "duration": 30
+      }
+    ],
+    "duration": 120
+  }
+]

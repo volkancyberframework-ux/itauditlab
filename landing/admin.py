@@ -2,7 +2,7 @@ from django.contrib import admin
 from .models import (
     AssessmentSession, Certificate, CorporateInquiry, DailyTrafficMetric, DailyTrafficReport,
     JobMarketCount, LandingVisit, Lead, NewsletterSubscriber, PartnerApplication,
-    SiteSetting, WaitingList, TravelRegistration, TravelPayment,
+    AcademyOffer, SiteSetting, WaitingList, TravelRegistration, TravelPayment,
 )
 
 
@@ -158,3 +158,15 @@ class LegalRegulationAdmin(admin.ModelAdmin):
         return False
 
 from . import chip_admin
+
+
+@admin.register(AcademyOffer)
+class AcademyOfferAdmin(admin.ModelAdmin):
+    def has_add_permission(self, request):
+        return not AcademyOffer.objects.exists() and super().has_add_permission(request)
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def get_changeform_initial_data(self, request):
+        return {'first_year_usd': 1799}

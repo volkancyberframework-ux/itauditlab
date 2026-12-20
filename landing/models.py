@@ -1,3 +1,4 @@
+from django.core.validators import MaxValueValidator, MinValueValidator, URLValidator
 from django.db import models
 
 
@@ -394,3 +395,33 @@ class LegalRevision(models.Model):
 
 from .chip_models import ChipCampaign, ChipPurchase
 from .chip_models import ChipRequestRound, ChipParticipationRequest
+
+
+class AcademyOffer(models.Model):
+    """Independent of historical bootcamp prices and student entitlements."""
+    first_year_usd = models.PositiveIntegerField(
+        'Yıllık paket fiyatı (USD)', default=1799,
+        validators=[MinValueValidator(2), MaxValueValidator(999999)],
+    )
+    discount_url = models.URLField(
+        'Kilit Kafa %10 indirimli ödeme bağlantısı', max_length=1000, blank=True,
+        validators=[URLValidator(schemes=['https'])],
+        help_text='İlk yıl için %10 indirimli, fiyatla uyumlu özel bağlantı. Boşsa ödeme düğmesi gösterilmez.',
+    )
+
+    class Meta:
+        verbose_name = 'Akademi teklifi'
+        verbose_name_plural = 'Akademi teklifi'
+
+    def __str__(self):
+        return f'GRC Ustası · {self.first_year_usd} USD'
+
+
+class KilitChallenge(models.Model):
+    address_key = models.CharField(max_length=64, primary_key=True)
+    email = models.EmailField()
+    client_key = models.CharField(max_length=64, db_index=True)
+    sent_at = models.DateTimeField(db_index=True)
+    attempts = models.PositiveSmallIntegerField(default=0)
+    token = models.CharField(max_length=64)
+    verified_at = models.DateTimeField(null=True, blank=True, db_index=True)
