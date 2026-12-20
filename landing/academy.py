@@ -3,6 +3,7 @@ import json
 import logging
 import re
 import secrets
+from email.utils import formataddr, parseaddr
 from datetime import timedelta
 from pathlib import Path
 
@@ -62,7 +63,7 @@ def visitor(request):
 def catalog(request):
     offer = AcademyOffer.objects.first() or AcademyOffer()
     return JsonResponse({
-        'mode': 'showcase', 'access': False, 'paid': False, 'phone': '', 'profile': None,
+        'mode': 'showcase', 'signedIn': request.user.is_authenticated, 'access': False, 'paid': False, 'phone': '', 'profile': None,
         'programs': PROGRAMS, 'amount': offer.first_year_usd * 100, 'renewal': offer.first_year_usd * 30,
         'kilit': benefit(offer) if visitor(request) else None,
     })
@@ -99,11 +100,13 @@ def issue(request, address, key, now):
             row.attempts, row.client_key, row.sent_at, row.token = 0, client, now, token
             row.save(update_fields=['attempts', 'client_key', 'sent_at', 'token'])
     try:
+        mailbox = parseaddr(settings.DEFAULT_FROM_EMAIL)[1] or settings.EMAIL_HOST_USER
+        sender = formataddr(('GRC Ustası Volkan Güler', mailbox))
         sent = send_mail(
             'GRC Ustası · Kilit Kafa doğrulama kodun',
             f'Kilit Kafa doğrulama kodun {code}\n\nBu kodu 10 dakika içinde kodu istediğin tarayıcıda gir. '
             'Kodunu kimseyle paylaşma. Bu isteği sen yapmadıysan mesajı dikkate alma.\n\nGRC Ustası',
-            settings.DEFAULT_FROM_EMAIL, [address], connection=get_connection(timeout=10))
+            sender, [address], connection=get_connection(timeout=10))
         if sent != 1:
             raise RuntimeError('Mail not accepted')
     except Exception as exc:
@@ -147,7 +150,68 @@ def verify(request):
             return error('Kod geçersiz. Altı haneyi kontrol et.')
         row.verified_at, row.token = now, ''
         row.save(update_fields=['verified_at', 'token'])
+    transaction.on_commit(lambda: notify_owner('kilit', address))
     offer = AcademyOffer.objects.first() or AcademyOffer()
     response = JsonResponse({'verified': True, 'kilit': benefit(offer)})
     response.delete_cookie(PENDING, path='/akademi-vitrin/', samesite='Lax')
     return set_cookie(response, GUEST, secrets.token_urlsafe(24), LIFETIME)
+
+
+def notify_owner(source, email, program=None):
+    """Reuse the GRC Ustası admin route. Never include codes, cookies, or a chat transcript."""
+    from skool.models import NotificationLog
+    from skool.services import send_telegram
+    key = f'academy:{source}:{digest("lead", email)}'
+    labels = {'waitlist': 'Yeni bekleme listesi kaydı', 'kilit': 'Kilit Kafa e-postası doğrulandı'}
+    message = f'🔐 GRC Ustası · {labels[source]}\n📧 {email}'
+    if program is not None:
+        message += '\n📚 ' + PROGRAMS[program]['name']
+        key += f':{program}'
+    try:
+        if send_telegram(message, idempotency_key=key):
+            return True
+        return NotificationLog.objects.filter(key=key, detail__status='sent').exists()
+    except Exception as exc:
+        log.warning('Academy owner notification failed (%s)', type(exc).__name__)
+        return False
+
+
+@never_cache
+@require_POST
+@csrf_protect
+def waitlist(request):
+    from django.core.cache import cache
+    from .models import WaitingList
+    if request.content_type != 'application/json' or len(request.body) > 1500:
+        return error('Geçersiz istek.')
+    try:
+        fields = json.loads(request.body)
+        if not isinstance(fields, dict) or not isinstance(fields.get('email'), str) or fields.get('website'):
+            raise ValueError
+        email = fields['email'].strip().lower()
+        if len(email) > 254:
+            raise ValueError
+        validate_email(email)
+    except (ValueError, ValidationError):
+        return error('Geçerli bir e-posta adresi gir.')
+    program = fields.get('program')
+    if program is not None and (type(program) is not int or not 0 <= program < len(PROGRAMS)):
+        return error('Geçersiz program.')
+    if fields.get('consent') is not True:
+        return error('Bekleme listesi için iletişim iznini onayla.')
+    client = request.META.get('HTTP_CF_CONNECTING_IP') or request.META.get('REMOTE_ADDR', '')
+    limit = 'academy-wait:' + digest('client', client)
+    cache.add(limit, 0, 120)
+    if cache.incr(limit) > 8:
+        return error('Lütfen biraz sonra tekrar dene.', 429)
+    # The visitor has only supplied an email. Preserve any existing name and phone.
+    with transaction.atomic():
+        row, _ = WaitingList.objects.select_for_update().get_or_create(
+            email=email, defaults={'name': '', 'consent': True})
+        if not row.consent:
+            row.consent = True
+            row.save(update_fields=['consent'])
+    sent = notify_owner('waitlist', email, program)
+    if not sent:
+        log.warning('Academy waitlist entry %s saved, owner notification pending', row.pk)
+    return JsonResponse({'ok': True, 'pending': not sent}, status=200 if sent else 202)

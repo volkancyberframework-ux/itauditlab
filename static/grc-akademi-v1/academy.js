@@ -82,10 +82,83 @@ function resume(){
  history.replaceState(null,'','/#ders/'+target)
  route()
 }
+function rememberWaitlist(joined=false){
+ try{localStorage.grcWaitAfter=String(Date.now()+(joined?180:7)*86400000)}catch{}
+}
+function openWaitlist(index){
+ const program=Number.isInteger(index)?data.programs[index]:null
+ rememberWaitlist()
+ show(program?program.name:'Bootcamp bekleme listesi',`<section class="wait-panel">
+  <div class="wait-welcome">${mascot('mail')}<p>${program?'Bekleme listesine katıl. ':''}Yeni kontenjan açıldığında sana e-posta ile haber vereyim.</p></div>
+  <form id="wait-form">
+   <label>E-posta adresin<input required type="email" name="email" maxlength="254" autocomplete="email" placeholder="ad@ornek.com"></label>
+   <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
+   <label class="wait-consent"><input required type="checkbox" name="consent"><span>GRC Ustası’nın yeni bootcamp kontenjanları için bana e-posta göndermesini kabul ediyorum.</span></label>
+   <button class="btn">Bekleme listesine katıl ${ic('arrow')}</button>
+   <small><a href="https://www.grcustasi.com/yasal/kvkk/" target="_blank" rel="noopener noreferrer">KVKK Aydınlatma</a> · <a href="https://www.grcustasi.com/yasal/gizlilik/" target="_blank" rel="noopener noreferrer">Gizlilik</a></small>
+  </form></section>`)
+ const form=$('#wait-form'),btn=form.querySelector('button')
+ if(program){
+  const info=document.createElement('details')
+  info.className='wait-info'
+  info.innerHTML=`<summary>Programda neler var?</summary>
+   <div class="wait-meta">${lessonSummary(program)}</div>${!program.bootcamp?'<small class="scope-hint">Ders sayısı müfredatın hedef kapsamını gösterir.</small>':''}<p></p>
+   <ul class="scope-topics"></ul><a class="channel-link" target="_blank" rel="noopener noreferrer">YouTube’da izle ↗</a>`
+  info.querySelector('p').textContent=outcomes[index]||program.desc
+  for(const lesson of program.lessons){
+   const li=document.createElement('li')
+   li.innerHTML=ic('done')
+   li.append(document.createTextNode(lesson.title))
+   info.querySelector('ul').append(li)
+  }
+  const channel=$('.academy-end .grc-social a')
+  info.querySelector('a').href=channel.href
+  info.querySelector('a').prepend(channel.querySelector('svg').cloneNode(true))
+  form.after(info)
+ }
+ const meet=document.createElement('button')
+ meet.type='button';meet.className='plan-call';meet.innerHTML=meetingButton()
+ meet.onclick=()=>meeting(program?.lessons[0].id??4)
+ $('.wait-panel').append(meet)
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  if(btn.disabled)return
+  const values=Object.fromEntries(new FormData(form))
+  const old=btn.innerHTML
+  btn.disabled=true;btn.setAttribute('aria-busy','true')
+  btn.innerHTML=mascot('mail')+'Kaydediliyor…'
+  $('#status').textContent=''
+  try{
+   if(data.mode==='showcase'){
+    const result=await request('/akademi-vitrin/bekleme/',{...values,consent:form.elements.consent.checked,program:program?index:null})
+    form.dataset.status=result.pending?'queued':'saved'
+    rememberWaitlist(true)
+   }
+   if(!form.isConnected||!dialog.open)return
+   const copy=data.mode==='showcase'?'Yeni grup açıldığında e-posta adresine haber vereceğim.':'Yerel önizleme. Gerçek kayıt ve bildirim yalnızca grcustasi.com üzerinde çalışır.'
+   show(data.mode==='showcase'?(form.dataset.status==='queued'?'Kaydını aldım.':'Bekleme listesindesin!'):'Önizleme tamamlandı',`<section class="wait-panel wait-success" role="status">${mascot('cheer')}<p>${copy}</p><button class="btn">Tamam</button></section>`)
+   $('.wait-success button').onclick=()=>dialog.close()
+   $('.wait-success button').focus()
+  }catch(err){
+   if(form.isConnected)$('#status').textContent=err.message
+  }finally{btn.disabled=false;btn.removeAttribute('aria-busy');btn.innerHTML=old}
+ }
+}
+function offerWaitlist(){
+ if(data.access||data.profile||data.signedIn||dialog.open||!['','#programlar'].includes(location.hash))return
+ try{if(Number(localStorage.grcWaitAfter)>Date.now())return}catch{}
+ const timer=setTimeout(()=>{
+  if(document.hidden||dialog.open||kilitOpened()||$('nav.open')||scrollY>140||!['','#programlar'].includes(location.hash))return
+  openWaitlist()
+ },4500)
+ window.addEventListener('pointerdown',()=>clearTimeout(timer),{once:true})
+ window.addEventListener('keydown',()=>clearTimeout(timer),{once:true})
+}
+
 function kilitOffer(){
  const box=document.createElement('div')
  box.className='kilit-gift'
- box.innerHTML='<strong>Sana özel %10 indirim açıldı!</strong><span>İlk yıl <s>'+price()+'</s> <b>'+price(data.kilit.discount)+'</b></span>'
+ box.innerHTML='<strong>'+mascot('cheer')+'Sana özel %10 indirim açıldı!</strong><span>İlk yıl <s>'+price()+'</s> <b>'+price(data.kilit.discount)+'</b></span>'
  if(data.kilit.url&&/^https:\/\//.test(data.kilit.url)){
   const link=document.createElement('a')
   link.href=data.kilit.url;link.target='_blank';link.rel='noopener noreferrer'
@@ -105,9 +178,9 @@ function pay(id,planning=false){
   declined:'Başvurun bu dönem için uygun bulunmadı. Ödeme alınmadı.',
   approved:data.profile?.renew?'Yenileme indirimin uygulandı. Yeni erişim süren ödeme gününde başlar.':'Başvurun onaylandı. Tüm eğitimlere bir yıl erişebilirsin.'
  }
- const aiOffer=`<div class="ai-offer"><img src="/static/grc-akademi-v1/ai-kilit-oku.png" alt=""><div><span>15 Ocak’tan itibaren</span><strong>Sınırsız Kilit Kafa AI kullanımı</strong><p>“Sahada öğrendiklerimi Kilit Kafa’ya öğrettim. Vaka çözerken sorularını ona da sorabileceksin.”</p><b>Volkan Güler · CISA, CISM</b></div></div>`
+ const aiOffer=`<div class="ai-offer">${mascot('study')}<div><span>15 Ocak’tan itibaren</span><strong>Sınırsız Kilit Kafa AI kullanımı</strong><p>“Sahada öğrendiklerimi Kilit Kafa’ya öğrettim. Vaka çözerken sorularını ona da sorabileceksin.”</p><b>Volkan Güler · CISA, CISM</b></div></div>`
  const fee=`<div class="total"><strong>${price()}</strong><span>1 yıl için tek ödeme<br>Otomatik yenileme yok</span></div><p class="renew-note">İkinci yıldan itibaren <b>%70 indirimle yılda ${price(data.renewal)}</b></p>`
- show(planning?meetingLabel:data.profile?.renew?'Erişimini bir yıl yenile':'Tüm bootcamp’lere yıllık erişim',fee+(planning?'<p class="meeting-copy">Volkan’la birebir Zoom görüşmeleri yıllık pakete dahil. Erişimin açıldığında takvimden gün ve saat seçebilirsin.</p>':'')+aiOffer+'<ul>'+list.filter(Boolean).map(t=>'<li>'+ic('done')+t+'</li>').join('')+'</ul><p class="admission '+state+'">'+note[state]+'</p>'+trialNote()+'<button id="purchase" class="btn">'+(data.mode==='closed'?'Kayıtlar kapalı':label[state])+ic('arrow')+'</button>'+(state==='declined'?'':'<button class="switch">'+(data.profile?'Kapat':'Başvuru hesabıma giriş yap')+'</button>'))
+ show(planning?meetingLabel:data.profile?.renew?'Erişimini bir yıl yenile':'Tüm bootcamp’lere yıllık erişim',fee+(planning?'<p class="meeting-copy">Bir yıl boyunca Zoom’da birebir çalışacağız. Kaydın tamamlandığında takvimden sana uygun gün ve saati seçebilirsin.</p>':'')+aiOffer+'<ul>'+list.filter(Boolean).map(t=>'<li>'+ic('done')+t+'</li>').join('')+'</ul><p class="admission '+state+'">'+note[state]+'</p>'+trialNote()+'<button id="purchase" class="btn">'+(data.mode==='closed'?'Kayıtlar kapalı':label[state])+ic('arrow')+'</button>'+(state==='declined'?'':'<button class="switch">'+(data.profile?'Kapat':'Başvuru hesabıma giriş yap')+'</button>'))
  if(data.mode==='showcase'){
   const btn=$('#purchase')
   $('.switch').remove()
@@ -118,7 +191,21 @@ function pay(id,planning=false){
    btn.innerHTML='Kilit Kafa’dan sürprizini al '+ic('arrow')
    btn.onclick=()=>{dialog.close();openKilit()}
   }
-  $('.admission').insertAdjacentHTML('afterend','<a class="student-route" href="mailto:volkan@grcustasi.com?subject=Bootcamp%20ba%C5%9Fvurusu">Başvuru için Volkan’a yaz ↗</a>')
+  if(planning){
+   const contact=document.createElement('a')
+   contact.className='btn meeting-mail'
+   contact.href='mailto:volkan@grcustasi.com?subject='+encodeURIComponent('Birebir Zoom görüşmesi · '+data.programs[locate(target)].name)+'&body='+encodeURIComponent('Merhaba Volkan, '+data.programs[locate(target)].name+' için birebir görüşmeler hakkında bilgi almak istiyorum.')
+   contact.innerHTML='Volkan’a görüşme talebi yaz '+ic('arrow')
+   $('.meeting-copy').after(contact)
+   const back=document.createElement('button')
+   back.className='switch';back.textContent='Bekleme listesine dön'
+   back.onclick=()=>openWaitlist(locate(target))
+   contact.after(back)
+  }else{
+   $('.admission').insertAdjacentHTML('afterend','<button class="btn wait-join">Bekleme listesine katıl '+ic('arrow')+'</button>')
+   $('.wait-join').onclick=openWaitlist
+   btn.classList.remove('btn');btn.classList.add('switch')
+  }
   return
  }
  $('#purchase').disabled=data.mode==='closed'
@@ -154,7 +241,7 @@ function application(){
  }
 }
 $('.close').onclick=()=>dialog.close()
-dialog.onclose=()=>{if(!dialog.open){dialog.querySelector('.room video')?.pause();if(['#erisim','#giris'].includes(location.hash))history.replaceState(null,'','/#programlar')}}
+dialog.onclose=()=>{if(!dialog.open){if(['#erisim','#giris'].includes(location.hash))history.replaceState(null,'','/#programlar')}}
 function go(id){
  const l=data.programs[locate(id)]?.lessons.find(a=>a.id===id)
  if(!l)return
@@ -177,28 +264,28 @@ const curriculum={
  'Olay Müdahalesi Bootcamp':'Olay simülasyonları',
  'İş Sürekliliği Bootcamp':'Tatbikat senaryoları',
  'Veri Mahremiyeti Bootcamp':'Veri akışı analizi',
- 'BT Denetimi':'Kontrol testleri',
- 'Denetimde Yapay Zekâ':'Veri uygulamaları',
- 'Siber Güvenlik Kariyeri':'Mülakat hazırlığı',
- 'Teknik İngilizce':'İngilizce vaka çalışmaları',
- 'Bulut Denetimi':'Bulut kontrolleri',
- 'Veri Analitiği':'Veri analizi vakaları',
- 'Tedarikçi Riski':'Tedarikçi değerlendirmesi',
- 'Kimlik ve Erişim':'Yetki incelemeleri',
- 'Log Analizi':'Olay incelemeleri',
- 'Bulgu Yazımı':'Raporlama çalışmaları',
- 'Yama Yönetimi':'Yama kontrolleri'
+ 'BT Denetimi':'20 ders',
+ 'Denetimde Yapay Zekâ':'16 ders',
+ 'Siber Güvenlik Kariyeri':'10 ders',
+ 'Teknik İngilizce':'18 ders',
+ 'Bulut Denetimi':'16 ders',
+ 'Veri Analitiği':'18 ders',
+ 'Tedarikçi Riski':'14 ders',
+ 'Kimlik ve Erişim':'15 ders',
+ 'Log Analizi':'14 ders',
+ 'Bulgu Yazımı':'11 ders',
+ 'Yama Yönetimi':'10 ders'
 }
 function lessonSummary(p){
  return (curriculum[p.name]||'Uygulamalı eğitim')+' · Birebir destek'
 }
 function heroPoints(){
  const rows=[
-  ['incele','9.700’den fazla vaka','Gerçekçi senaryolarda karar ver.'],
-  ['oku','Saatlerce bootcamp eğitimi',catalogSize()+'.'],
+  ['incele','9.700’den fazla vaka','Kanıtları incele, riski değerlendir, karar ver.'],
+  ['oku',catalogSize(),'Uygulamalı dersler ve birebir Zoom desteği.'],
   ['kutla','Özel eğittiğim asistan Kilit Kafa','15 Ocak’tan itibaren sınırsız AI kullanımı.']
  ]
- return '<div class="hero-points">'+rows.map(([pose,label,copy])=>`<div><img src="/static/grc-akademi-v1/ai-kilit-${pose}.png" alt="" width="44" height="44"><span><b>${label}</b><small>${copy}</small></span></div>`).join('')+'</div>'
+ return '<div class="hero-points">'+rows.map(([pose,label,copy])=>`<div>${mascot(({incele:'inspect',oku:'study',kutla:'cheer'})[pose])}<span><b>${label}</b><small>${copy}</small></span></div>`).join('')+'</div>'
 }
 const meetingLabel='Volkan’la birebir görüşme planla'
 function meeting(id){
@@ -208,62 +295,53 @@ function meeting(id){
  const href=data.phone?'https://wa.me/'+data.phone+'?text='+draft:'mailto:volkan@grcustasi.com?subject=Birebir%20Zoom%20görüşmesi&body='+draft
  show(meetingLabel,`<p>Zoom görüşmeleri yıllık paketine dahil. Görüşmek istediğin konuyu ve sana uygun gün ve saatleri Volkan’a ilet.</p><a class="btn" href="${href}" target="_blank" rel="noopener">${data.phone?'WhatsApp’ı aç':'E-posta taslağını aç'} ${ic('arrow')}</a>`)
 }
-function introduce(i){
- const p=data.programs[i],l=p.lessons[0],id=l.id,preview=practice(l,i,0)
- target=id
- const tools=[['play','Video'],['pdf','PDF'],['code','Komut'],['book','Soru çöz']]
- show(p.name,`<section class="room">
-  <div class="room-intro"><span>${lessonSummary(p)}</span><strong>${price()} <small>/ yıl</small></strong></div>
-  <div class="room-stage"></div>
-  <div class="room-tools" role="group" aria-label="Ders ortamını keşfet">${tools.map(([key,label],i)=>`<button data-view="${i}" aria-pressed="false">${ic(key)}${label}</button>`).join('')}</div>
-  <div class="room-help" aria-live="polite"></div>
-  <div class="room-buttons"><button class="ghost" id="room-enter">Örnek derse gir ${ic('arrow')}</button><button class="btn" id="room-pay">${offerTitle()}</button></div>
-  <button class="plan-call"><img src="/static/grc-akademi-v1/volkan-guler.jpg" alt="">${meetingLabel} ${ic('arrow')}</button>
- </section>`)
- const stage=$('.room-stage'),help=$('.room-help'),buttons=[...document.querySelectorAll('.room-tools button')]
- function display(n){
-  buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(n===k)))
-  stage.querySelector('video')?.pause()
-  stage.dataset.view=n
-  help.textContent=[
-   'Önce videoyu izle. Ardından vakayı incele, bulduğun kanıta göre soruyu yanıtla ve notlarını kaydet.',
-   'Çalışma föyünü aç. Hangi kaydı isteyeceğini ve kanıtın hangi kararı desteklediğini yaz.',
-   'Simülasyonda “kanıt” komutunu dene. Gerçek bir sisteme bağlanmadan örnek kaydı inceleyebilirsin.',
-   'Kaydın desteklediği seçeneği işaretle. Cevabının gerekçesini hemen görebilirsin.'
-  ][n]
-  if(n===0)stage.innerHTML=`<video controls playsinline preload="metadata" aria-label="${l.title} · 15 saniyelik önizleme" src="/static/grc-akademi-v1/preview/${id}.mp4" poster="/static/grc-akademi-v1/b${i}.jpg"></video><span>15 sn önizleme</span>`
-  if(n===1)stage.innerHTML=`<div class="sample-paper">${ic('pdf')}<b>${l.title}</b><p>İnceleme hedefi · Gözlem · Karar</p><a class="ghost" href="/static/grc-akademi-v1/preview/${id}.pdf" target="_blank" rel="noopener">Örnek PDF’yi aç ${ic('arrow')}</a></div>`
-  if(n===2){
-   stage.innerHTML='<div class="room-console"><small>Komut alanı · Simülasyon</small><button>› kanıt ↵</button><p role="status"></p></div>'
-   stage.querySelector('button').onclick=()=>{stage.querySelector('p').textContent=preview.evidence}
-  }
-  if(n===3){
-   stage.innerHTML=`<div class="room-quiz"><p>${preview.evidence}</p><b>${preview.q}</b>${preview.choices.map(a=>'<button>'+a+'</button>').join('')}<small role="status"></small></div>`
-   stage.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-    stage.querySelector('small').textContent=b.textContent===preview.answer?'Doğru. '+preview.why:'Kaydı tekrar incele. Hangi bilgi doğrudan gözlenebiliyor?'
-   })
-  }
- }
- buttons.forEach((b,n)=>b.onclick=()=>display(n))
- display(0)
- $('#room-enter').onclick=()=>{dialog.close();go(id)}
- $('#room-pay').onclick=()=>pay(id)
- $('.room .plan-call').onclick=()=>meeting(id)
+// Each example outcome belongs to one of the public programs, not a lesson preview.
+const outcomes=[
+ 'Bir erişim kontrolünü test edip bulgunu ve takip adımlarını yazacaksın.',
+ 'Bir varlık için risk kaydı hazırlayıp kontrolünü ve risk yanıtını belirleyeceksin.',
+ 'Üretim hattındaki kritik bağımlılıkları haritalayıp kesintiye karşı bir tatbikat tasarlayacaksın.',
+ 'Bir denetim için örneklem seçip topladığın kanıtların hangi sonucu desteklediğini açıklayacaksın.',
+ 'Bir güvenlik programının önceliklerini belirleyip risk kararlarını yönetime sunacaksın.',
+ 'Kapsamdan başlayarak uygulanabilirlik bildirimi için kontrol seçimlerini gerekçelendireceksin.',
+ 'Tekrarlanan kayıtları ayıklayıp yapay zekâ çıktısındaki yanlış alarmları inceleyeceksin.',
+ 'Hedef rolüne uygun bir portföy hazırlayıp mülakatta bir projeni anlatacaksın.',
+ 'İngilizce kanıt talebi yazıp bir denetim görüşmesinde bulgunu açıklayacaksın.',
+ 'Bulut hizmetlerini sorumlularıyla eşleştirip erişim ve maliyet kayıtlarını inceleyeceksin.',
+ 'İki kaynaktaki verileri eşleştirip aykırı kayıtları ve etkilerini raporlayacaksın.',
+ 'Bir tedarikçinin hizmet taahhütlerini inceleyip çıkış planındaki eksikleri belirleyeceksin.',
+ 'Bir modelin sürümlerini karşılaştırıp hangi kararlarda insan onayı gerektiğini belirleyeceksin.',
+ 'Olay kayıtlarından zaman çizelgesi çıkarıp kime, ne zaman bilgi vereceğini planlayacaksın.',
+ 'Bir kesinti senaryosu için kurtarma hedefleri belirleyip tatbikat sonuçlarını değerlendireceksin.',
+ 'Veri akışını çizip hangi alanların silinmesi veya maskelenmesi gerektiğine karar vereceksin.',
+ 'Görev değişikliği sonrasında açık kalan yetkileri belirleyip erişim teyidi hazırlayacaksın.',
+ 'Farklı kaynaklardaki olay kayıtlarını eşleştirip zaman çizelgesindeki boşlukları bulacaksın.',
+ 'Bir gözlemi kanıta bağlayıp etkisi ve kapanış ölçütü net bir bulgu yazacaksın.',
+ 'Yama kayıtlarını inceleyip kurulumun doğrulanmadığı sistemleri ve istisnaları belirleyeceksin.',
+ 'Mevcut profille hedef profili karşılaştırıp iyileştirme adımlarını önceliklendireceksin.',
+ 'Seçili CIS kontrollerini varlık, erişim, kayıt ve kurtarma kanıtlarıyla değerlendireceksin.',
+ 'Bir iş hedefini BT kararlarına bağlayıp sorumluları ve başarı ölçütlerini belirleyeceksin.',
+ 'Bir bilgi varlığı için personele, fiziksel erişime ve teknolojiye ilişkin kontrolleri seçeceksin.'
+]
+function meetingButton(){
+ return `<img src="/static/grc-akademi-v1/volkan-guler.jpg" alt=""><span><strong>${meetingLabel}</strong><small>Zoom üzerinden · 1 yıl boyunca pakete dahil</small></span><svg class="calendar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></svg>`
 }
-
+function introduce(i){
+ target=data.programs[i].lessons[0].id
+ openWaitlist(i)
+}
 function home(page){
  const mine=page==='egitimlerim',all=data.programs
  const groups=['Denetim','Denetim','Teknoloji','Sınav hazırlığı','Sınav hazırlığı','Denetim','Teknoloji','Kariyer','Kariyer','Teknoloji','Teknoloji','Denetim','Denetim','Teknoloji','Denetim','Denetim','Teknoloji','Teknoloji','Denetim','Teknoloji','Standartlar','Standartlar','Standartlar','Standartlar']
  const order=[1,3,4,2,12,13,14,15,20,21,22,23,5,0,6,7,8,9,10,11,16,17,18,19]
  const first=saved.last!=null&&locate(saved.last)>=0&&!all[locate(saved.last)].lessons.find(l=>l.id===saved.last)?.locked?saved.last:4
- const banner='<section class="banner illustrated">'+scene('bootcamp','endüstriyel güvenlik laboratuvarında')+'<div class="scene-copy"><div class="eyeline"><i></i> VOLKAN GÜLER &nbsp; / &nbsp; CISA, CISM</div><h1>8 yıllık saha birikimim<br><em>şimdi seninle.</em></h1>'+heroPoints()+'<p class="selection">Öğrenciler uygunluk değerlendirmesiyle seçilir.</p><div class="buttons"><button class="btn" id="all">'+(data.access?'Derse devam et'+ic('arrow'):passLabel())+'</button><button class="ghost" id="start">'+ic(data.access?'book':'play')+(data.access?'Eğitimlerim':'Dersi incele')+'</button></div></div></section>'
+ const banner='<section class="banner illustrated">'+scene('bootcamp','endüstriyel güvenlik laboratuvarında')+'<div class="scene-copy"><div class="eyeline"><i></i> VOLKAN GÜLER &nbsp; / &nbsp; CISA, CISM</div><h1>Sen öğrenmeye odaklan,<br><em>gerisini bana bırak.</em></h1><p class="hero-intro">Bootcamp’leri, sahada karşılaşacağın vakaları çözerek tecrübe kazanman için tasarladım.</p>'+heroPoints()+'<p class="selection">Öğrenciler uygunluk değerlendirmesiyle seçilir. <button class="wait-link">Bekleme listesine katıl</button></p><div class="buttons"><button class="btn" id="all">'+(data.access?'Derse devam et'+ic('arrow'):passLabel())+'</button><button class="ghost" id="start">'+ic('book')+(data.access?'Eğitimlerim':'İçeriği gör')+'</button></div></div></section>'
  const library=`<section class="illustrated panel member-art">${scene('egitimlerim','kütüphanede ders çalışıyor')}<div class="scene-copy"><div class="eyeline"><i></i> GRC USTASI</div><h1>Eğitimlerim</h1><button class="btn" id="resume-class">${saved.last!=null?'Kaldığım yerden devam et':'İlk derse başla'} ${ic('arrow')}</button></div></section>`
  const benefits=`<div class="pass-details">
  <div>${ic('user')}<div><b>Birebir Zoom görüşmeleri</b><p>Bir yıl boyunca görüşebiliriz. Takvimden gün ve saat seç.</p></div></div>
  <div>${ic('book')}<div><b>Sürekli güncellenen içerikler</b><p>Yeni vakalarla riskleri değerlendir, kanıtları incele ve bulgu yaz.</p></div></div>
  <div>${ic('done')}<div><b>Yenilemede %70 indirim</b><p>İkinci yıldan itibaren yılda <span style="white-space:nowrap">${price(data.renewal)}</span>. Otomatik yenileme yok.</p></div></div>
  </div>`
- app.innerHTML=(mine?library:banner+(data.access?'':benefits))+'<div class="heading"><h2>'+(mine?'Programlarım':filter==='Tümü'?'Bootcamp’ler':'Eğitimler')+'</h2><div id="filters"></div></div><div class="cards"></div><p class="foot">CISA ve CISM sınavlarına yönelik bağımsız hazırlık eğitimleridir. Tamamlama belgesi ISACA sertifikası yerine geçmez.</p>'
+ app.innerHTML=(mine?library:banner+(data.access?'':benefits))+'<div class="heading"><h2>'+(mine?'Programlarım':filter==='Tümü'?'Bootcamp’ler':'Eğitimler')+'</h2><div id="filters"></div></div><div class="cards"></div><p class="foot">Ders sayıları müfredatın hedef kapsamını gösterir. CISA ve CISM sınavlarına yönelik bağımsız hazırlık eğitimleridir. Tamamlama belgesi ISACA sertifikası yerine geçmez.</p>'
  if(!mine&&data.mode==='demo'){
   const note=document.createElement('small')
   note.className='local-note';note.textContent='Yerel önizleme'
@@ -273,7 +351,14 @@ function home(page){
  if(mine)$('#resume-class').onclick=()=>go(first)
  if($('#start')){
   $('.banner .scene-copy').append($('.academy-end .grc-social').cloneNode(true))
-  $('#start').onclick=()=>data.access?location.hash='egitimlerim':go(4)
+  $('.wait-link').hidden=data.access
+  $('.wait-link').onclick=()=>openWaitlist()
+  $('#start').onclick=()=>{
+   if(data.access){location.hash='egitimlerim';return}
+   const section=$('#app .heading')
+   section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+   section.querySelector('h2').tabIndex=-1;section.querySelector('h2').focus({preventScroll:true})
+  }
   $('#all').onclick=()=>data.access?go(first):pay(4)
  }
  for(const g of ['Tümü',...new Set(groups)]){
@@ -297,6 +382,7 @@ function home(page){
   }
   if(!data.access){
    const launch=a.querySelector('a')
+   launch.href='#bekleme/'+i
    launch.setAttribute('aria-haspopup','dialog')
    launch.onclick=e=>{
     if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return
@@ -331,10 +417,11 @@ function lesson(id){
  }
  const plan=document.createElement('button')
  plan.className='plan-call'
- plan.innerHTML='<img src="/static/grc-akademi-v1/volkan-guler.jpg" alt="">'+meetingLabel+' '+ic('arrow')
+ plan.innerHTML=meetingButton()
  plan.onclick=()=>meeting(id)
  $('.workspace .name').after(plan)
  const video=$('.viewer video')
+ watchMedia(video)
  let engaged=false
  const ask=document.createElement('button')
  ask.className='ask-kilit'
@@ -431,6 +518,16 @@ function route(){
  let path=location.hash.slice(1),m=path.match(/^ders\/(\d{1,8})(?:\/geribildirim)?$/)
  if(path==='giris'){location.assign($('#account').href);return}
  if(m&&locate(+m[1])<0){path='programlar';m=null;history.replaceState(null,'','/#programlar')}
+ const waitPath=path.match(/^bekleme\/(\d{1,3})$/)
+ if(waitPath&&data.programs[+waitPath[1]]){
+  history.replaceState(null,'','/#programlar')
+  route();introduce(+waitPath[1]);return
+ }
+ if(m&&!data.access){
+  const program=locate(+m[1])
+  history.replaceState(null,'','/#programlar')
+  route();introduce(program);return
+ }
  if(path.startsWith('dogrula/')){document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('here',a.hash==='#sertifika'));verifyAward(path.slice(8));return}
  const memberOnly=path==='sinav'||path==='egitimlerim'
  if(!data.access&&memberOnly){
@@ -465,11 +562,19 @@ async function load(){
  try{saved=JSON.parse(localStorage[scope+'progress']||'null')}catch{saved=null}
  saved??={done:[],recent:{},time:{}}
  saved.done=data.done||[]
- $('#account').innerHTML=ic('user')+'Öğrenci girişi'
+
  $('#application-account').hidden=!data.profile
  $('#application-account').onclick=account
  $('#end-year').textContent=new Date().getFullYear()
  $('#end-kilit').onclick=()=>openKilit()
+ $('#end-wait').onclick=()=>openWaitlist()
+ $('nav a[href="#programlar"]').onclick=e=>{
+  if(data.access||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return
+  e.preventDefault()
+  if($('nav.open'))$('#menu').click()
+  openWaitlist()
+ }
+ $('#end-wait').hidden=data.access
  $('#end-top').onclick=()=>{
   $('header .logo').focus({preventScroll:true})
   window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
@@ -482,9 +587,11 @@ async function load(){
  document.querySelectorAll('[data-member]').forEach(a=>a.hidden=!data.access)
  document.body.classList.toggle('member',data.access)
 }
+setupEntryMotion()
 load().then(()=>{
  setupKilit()
- window.onhashchange=()=>{dialog.close();route()}
+ offerWaitlist()
+ window.onhashchange=()=>{dialog.close();route();revealRoute()}
  route()
  if(location.search){
   const q=new URLSearchParams(location.search)
@@ -494,16 +601,95 @@ load().then(()=>{
   }
  }
 }).catch(()=>{app.innerHTML='<p class="loading">Eğitimler yüklenemedi. <a href="/">Yeniden dene</a></p>'})
+const pathsList=[
+ ['BT denetçiliğine giriş','Denetim',0,[0,1,3,7],'İlk denetim dosyanı hazırla. Yetki kayıtlarını incele, bulgunu yaz ve mülakatta anlat.'],
+ ['Bilgi güvenliği yönetimi','Yönetim',4,[1,5,4],'Bir yönetim toplantısına hazırlan. Hangi güvenlik yatırımına öncelik verirdin?'],
+ ['Endüstriyel sistemler','Teknoloji',2,[0,2,5],'Bir üretim hattını izle. Sensörden bakım ekibine kadar kesinti yaratabilecek bağımlılıkları bul.'],
+ ['Denetimde otomasyon','Teknoloji',6,[0,10,6],'Binlerce kaydı karşılaştır. Yapay zekânın işaretlediği istisnalardan hangileri gerçekten bulgu?'],
+ ['Uluslararası kariyer','Kariyer',8,[8,7,3],'İngilizce kanıt iste, bir denetim görüşmesi yürüt ve çalışmanı yabancı bir işverene sun.'],
+ ['Bulut ve tedarikçi riski','Yönetim',9,[1,9,11],'Bulut hizmeti kesildiğinde kimin devreye gireceğini sözleşme ve erişim kayıtlarından çıkar.'],
+ ['Yapay zekâ ve mahremiyet','Teknoloji',12,[15,12,6],'Bir modelin kullandığı verileri izle. Hangi kararlar için insan onayı gerektiğini belirle.'],
+ ['Olaydan kurtarmaya','Teknoloji',13,[17,13,14],'İlk alarmdan hizmetin geri dönüşüne kadar yaşananları kayıtlarla yeniden kur.'],
+ ['Teknik kontrol ve raporlama','Denetim',18,[16,19,18],'Açık kalan bir hesabı ve geciken bir yamayı incele. İkisini de yönetimin anlayacağı bir dille raporla.'],
+ ['Standartlar ve çerçeveler','Denetim',22,[20,21,22,5,23],'Tek bir kurumun güvenlik hedeflerini farklı çerçevelerle değerlendir ve bir iyileştirme planı çıkar.']
+]
 function paths(){
  app.innerHTML=`<section class="illustrated panel path-art">${scene('yollar','İstanbul Boğazı manzarasında haritayla yol seçiyor')}
-  <div class="scene-copy"><div class="eyeline"><i></i> GRC USTASI</div>
+  <div class="scene-copy"><div class="eyeline"><i></i> KİLİT KAFA İLE</div>
   <h1>Öğrenme <em>yolları</em></h1>
-  <p>Hedefini seç ve programları sırayla takip et. Uygulamaları tamamladıkça ilerlemeni burada görebilirsin.</p>
-  </div></section><div id="tracks"></div>`
- for(const [name,order] of [['BT denetçiliğine giriş',[0,1,3,7]],['Bilgi güvenliği yönetimi',[1,5,4]],['Endüstriyel sistemler',[0,2,5]],['Denetimde otomasyon',[0,10,6]],['Uluslararası kariyer',[8,7,3]],['Bulut ve tedarikçi riski',[1,9,11]],['Yapay zekâ ve mahremiyet',[15,12,6]],['Olaydan kurtarmaya',[17,13,14]],['Teknik kontrol ve raporlama',[16,19,18]],['Standartlar ve çerçeveler',[20,21,22,5,23]]]){
- let block=document.createElement('section');block.className='panel track'
- block.innerHTML='<h3>'+name+'</h3><div>'+order.map((i,n)=>'<a href="#ders/'+(saved.recent[i]??data.programs[i].lessons[0].id)+'"><span>'+num(n+1)+'</span>'+data.programs[i].name+' <small>'+(data.access?progress(data.programs[i])+'/'+data.programs[i].lessons.length+' · '+lengthText(data.programs[i].duration):lessonSummary(data.programs[i]))+'</small>'+ic(data.access?'arrow':'lock')+'</a>').join('')+'</div>'
- $('#tracks').append(block)}
+  <p>Bir hedef seç, Kilit Kafa sana nereden başlayacağını göstersin. Her adımda yeni bir saha problemi çöz.</p>
+  <button class="ghost pick-path">${mascot('travel')} Bana bir yol öner ${ic('arrow')}</button>
+  </div></section>
+  <div class="path-choices" role="group" aria-label="Hedefe göre öğrenme yolları"></div>
+  <div id="tracks" class="journeys"></div>`
+ const grid=$('#tracks'),choices=$('.path-choices')
+ const art=['#ffcb6e','#76e7c6','#8ecaff','#c1adff','#84dede']
+ const pick=$('.pick-path')
+ function renderPaths(category,focus=-1){
+  grid.replaceChildren()
+  for(const b of choices.children)b.setAttribute('aria-pressed',String(b.dataset.category===category))
+  pathsList.forEach(([title,group,image,order,goal],idx)=>{
+   if(focus!==-1?idx!==focus:category!=='Tümü'&&group!==category)return
+   const block=document.createElement('section')
+   block.className='path-card'
+   block.style.setProperty('--route-color',art[idx%art.length])
+   block.innerHTML=`<div class="journey-top">
+     <img src="/static/grc-akademi-v1/b${image}.jpg" loading="${idx<2||focus>=0?'eager':'lazy'}" width="800" height="450" alt="">
+     <div class="journey-heading"><div class="route-type"><svg width="21" height="18" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="4" cy="15" r="2.7"/><circle cx="20" cy="5" r="2.7"/><path d="M7 15h5a2.5 2.5 0 0 0 0-5H8a2.5 2.5 0 0 1 0-5h9"/></svg>YOL ${num(idx+1)} · ${order.length} ADIM</div><h2>${title}</h2></div>
+    </div><div class="journey-body"><p>${goal}</p><ol></ol></div>`
+   const steps=block.querySelector('ol')
+   order.forEach((i,n)=>{
+    const prog=data.programs[i],li=document.createElement('li')
+    const link=document.createElement('a')
+    link.href=data.access?'#ders/'+(saved.recent[i]??prog.lessons[0].id):'#bekleme/'+i
+    const sub=data.access?progress(prog)+'/'+prog.lessons.length+' · '+lengthText(prog.duration):lessonSummary(prog)
+    link.innerHTML=`<span class="waypoint">${num(n+1)}</span><div><b>${prog.name}</b><small>${sub}</small></div>${ic('arrow')}`
+    if(!data.access){
+     link.setAttribute('aria-haspopup','dialog')
+     link.onclick=e=>{
+      if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return
+      e.preventDefault();introduce(i)
+     }
+    }
+    li.append(link);steps.append(li)
+   })
+   grid.append(block)
+  })
+ }
+ for(const name of ['Tümü','Denetim','Yönetim','Teknoloji','Kariyer']){
+  const button=document.createElement('button')
+  button.textContent=name;button.dataset.category=name
+  button.onclick=()=>renderPaths(name)
+  choices.append(button)
+ }
+ pick.onclick=()=>{
+  const goals=[
+   ['Denetim yapacağım','İlk denetimimi planlamak','Teknik bulguları raporlamak','Standartları eşleştirmek'],
+   ['Yönetim ve kariyer','Güvenlik programını yönetmek','Uluslararası bir pozisyona hazırlanmak','Bulut ve tedarikçi riskini yönetmek'],
+   ['Teknoloji ve operasyon','Üretim hattını denetlemek','Veri analizini otomatikleştirmek','Yapay zekâ kullanımını değerlendirmek','Olayları inceleyip hizmeti geri kazanmak']
+  ]
+  const matches=[[0,8,9],[1,4,5],[2,3,6,7]]
+  function choose(group){
+   const labels=group==null?goals.map(g=>g[0]):goals[group].slice(1)
+   show(group==null?'Hangi alana odaklanmak istiyorsun?':'İlk hedefin ne?',`<section class="path-picker">${mascot(group==null?'inspect':'study')}<p>Kilit Kafa ile yolunu seç · ${group==null?1:2}/2</p><div></div></section>`)
+   labels.forEach((name,n)=>{
+    const btn=document.createElement('button')
+    btn.innerHTML=name+ic('arrow')
+    btn.onclick=()=>{
+     if(group==null)return choose(n)
+     dialog.close()
+     renderPaths(null,matches[group][n])
+     pick.innerHTML=mascot('cheer')+'Başka bir yol seç '+ic('arrow')
+     choices.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+     const h=grid.querySelector('h2')
+     h.tabIndex=-1;h.focus({preventScroll:true})
+    }
+    $('.path-picker>div').append(btn)
+   })
+  }
+  choose(null)
+ }
+ renderPaths('Tümü')
 }
 function exam(i){
  const p=data.programs[i],list=p.lessons.filter(l=>!l.locked&&l.q)
@@ -608,7 +794,7 @@ function awardButton(i,where){
 }
 async function verifyAward(ref){
  document.title='GRC Ustası | Belge doğrulama'
- app.innerHTML='<p class="loading">Belge numarası kontrol ediliyor…</p>'
+ app.innerHTML='<p class="loading">'+mascot('inspect')+'Belge numarası kontrol ediliyor…</p>'
  try{
   const r=await fetch('/verify?ref='+encodeURIComponent(ref))
   if(!r.ok)throw Error()
@@ -680,7 +866,7 @@ function instructor(){
     <div><img src="/static/grc-akademi-v1/cism.png" width="60" height="60" alt=""><span><b>CISM</b><small>Certified Information<br> Security Manager</small></span></div>
    </div>
    <p>Bir denetimde “Erişimler kontrol ediliyor mu?” diye sorduğumda, cevabı sistem kayıtlarında ararım. Bootcamp’lerde de birlikte bir vakayı ele alır, kanıtı inceler ve bulgunun iş için ne anlama geldiğini yazarız.</p>
-   <div class="buttons"><a class="btn" href="#programlar">Bootcamp’leri incele ${ic('arrow')}</a><a class="ghost" href="#ders/4">${ic('play')} Dersi incele</a></div>
+   <div class="buttons"><a class="btn" href="#programlar">Bootcamp’leri incele ${ic('arrow')}</a><a class="ghost" target="_blank" rel="noopener noreferrer" href="${$('.academy-end .grc-social a').href}">${ic('play')} YouTube’da izle</a></div>
   </div>
  </section>
  <div class="career-stats">

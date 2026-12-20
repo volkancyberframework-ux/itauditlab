@@ -1,3 +1,76 @@
+// Lightweight motion states built from the existing transparent character poses.
+function mascot(action){
+ const src={
+  orbit:'/static/grc-akademi-v1/ai-kilit.png',wave:'/static/grc-akademi-v1/ai-kilit.png',travel:'/static/grc-akademi-v1/ai-kilit-kutla.png',
+  inspect:'/static/grc-akademi-v1/ai-kilit-incele.png',study:'/static/grc-akademi-v1/ai-kilit-oku.png',cheer:'/static/grc-akademi-v1/ai-kilit-kutla.png',
+  mail:'/static/grc-akademi-v1/ai-kilit.png',watch:'/static/grc-akademi-v1/ai-kilit-incele.png'
+ }[action]
+ return `<span aria-hidden="true" class="kk-motion" data-action="${action}"><img src="${src}" alt="" draggable="false"><i></i></span>`
+}
+function setupEntryMotion(){
+ const entries=document.querySelectorAll('#account,#end-account')
+ for(const link of entries){
+  const reset=()=>{link.removeAttribute('aria-busy');link.innerHTML=mascot('wave')+'Öğrenci girişi'}
+  let timer
+  reset()
+  link.addEventListener('click',e=>{
+   if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return
+   clearTimeout(timer)
+   link.setAttribute('aria-busy','true')
+   link.innerHTML=mascot('orbit')+'Açılıyor…'
+   timer=setTimeout(reset,12000)
+  })
+  window.addEventListener('pageshow',()=>{clearTimeout(timer);reset()})
+ }
+}
+function revealRoute(){
+ const main=document.getElementById('app')
+ const heading=document.querySelector('nav [aria-current=page]')
+ const path=location.hash.slice(1).split('/')[0]
+ document.querySelector('.kk-route')?.remove()
+ if(!main||!heading||document.querySelector('dialog[open]')||path==='dogrula')return
+ const artwork=main.querySelector('img[fetchpriority="high"],.scene-frame img')
+ const action=({yollar:'travel',sertifika:'cheer',kurumsal:'inspect','ben-kimim':'wave',ders:'watch',programlar:'study'})[path]||'travel'
+ const chip=document.createElement('div')
+ chip.className='kk-route'
+ chip.setAttribute('aria-hidden','true')
+ chip.innerHTML=mascot(action)
+ chip.append(document.createTextNode(path==='ders'?'Ders ortamı':heading.textContent))
+ document.body.append(chip)
+ const done=()=>chip.classList.add('kk-arrived')
+ if(artwork&&!artwork.complete){
+  artwork.addEventListener('load',done,{once:true})
+  artwork.addEventListener('error',done,{once:true})
+  setTimeout(done,4500)
+ }else done()
+ chip.addEventListener('animationend',e=>{if(e.animationName==='kk-exit')chip.remove()})
+ setTimeout(()=>chip.remove(),6000)
+}
+function watchMedia(video){
+ if(!video||video.parentElement.classList.contains('kk-player'))return
+ const wrap=document.createElement('div')
+ wrap.className='kk-player'
+ video.before(wrap);wrap.append(video)
+ const badge=document.createElement('div')
+ badge.className='kk-buffer';badge.hidden=true
+ badge.innerHTML=mascot('watch')+'<span role="status">Video yükleniyor…</span>'
+ wrap.append(badge)
+ let timer,expire
+ function ready(){
+  clearTimeout(timer);clearTimeout(expire);badge.hidden=true
+ }
+ function wait(){
+  ready()
+  timer=setTimeout(()=>{
+   if(!video.isConnected||video.error||video.ended)return
+   badge.hidden=false
+   expire=setTimeout(ready,12000)
+  },260)
+ }
+ for(const name of ['loadedmetadata','playing','canplay','seeked','pause','error','ended','abort'])video.addEventListener(name,ready)
+ video.addEventListener('waiting',wait)
+ if(video.readyState===0)wait()
+}
 // Public practice data is separate from the graded questions.
 function practice(lesson,i,j){
  const [evidence,yes,no]=[
@@ -113,22 +186,27 @@ function setupKilit(){
  <span class="k-figure"><img draggable="false" src="/static/grc-akademi-v1/ai-kilit.png" alt=""><b>AI</b><span class="k-stars" aria-hidden="true"></span></span></button>
  <div class="k-bubble" hidden aria-hidden="true"></div>
  <section id="kilit-chat" role="dialog" aria-labelledby="kilit-title" hidden>
- <div class="k-top"><img src="/static/grc-akademi-v1/ai-kilit.png" alt=""><div><strong id="kilit-title">Kilit Kafa AI</strong><small>15 Ocak · Önizleme</small></div><button aria-label="Sohbeti kapat">×</button></div>
+ <div class="k-top">${mascot('wave')}<div><strong id="kilit-title">Kilit Kafa AI</strong><small>Önizleme · 15 Ocak’ta başlıyor</small></div>
+ <button type="button" id="k-settings" aria-label="Karakter ayarları" aria-controls="k-options" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></button>
+ <button type="button" id="k-close" aria-label="Sohbeti kapat">×</button></div>
+ <div id="k-options" hidden>
  <div class="k-modes" role="group" aria-label="Karakter modu">
  <button data-mode="gezgin">Gezgin</button><button data-mode="odak">Odak</button><button data-mode="sakin">Sakin</button></div>
  <small class="k-mode-note"></small>
+ <div class="k-tools"><button>Sohbeti temizle</button><button>Konumu sıfırla</button></div></div>
  <p class="k-context"></p><div class="k-stream" role="log"></div>
  <p class="k-notice"></p>
  <form id="k-check">
   <label>E-posta adresin<input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="ad@ornek.com"></label>
   <label hidden>Doğrulama kodu<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6 haneli kod" disabled></label>
-  <small class="k-policy">Adresin doğrulama ve teklif için kullanılır. <a href="https://www.grcustasi.com/yasal/kvkk/" target="_blank" rel="noopener noreferrer">KVKK Aydınlatma</a></small>
+
   <small role="status" aria-live="polite"></small>
   <button class="k-confirm">Doğrulama kodu gönder</button>
+  <small class="k-policy">Doğrulama ve teklif için kullanılır. <a href="https://www.grcustasi.com/yasal/kvkk/" target="_blank" rel="noopener noreferrer">KVKK Aydınlatma</a></small>
   <div hidden><button type="button" class="k-resend">Tekrar gönder</button><button type="button" class="k-change">E-postayı değiştir</button></div>
  </form><div class="k-benefit"></div>
  <div class="k-compose"><textarea maxlength="800" placeholder="Sorunu yaz…" rows="2" aria-label="Kilit Kafa’ya sorunu yaz"></textarea><button aria-label="Soruyu ekle">${ic('arrow')}</button></div>
- <div class="k-tools"><button>Sohbeti temizle</button><button>Konumu sıfırla</button></div></section>`
+ </section>`
  document.body.append(dock)
  const buddy=$('#kilit-buddy'),panel=$('#kilit-chat'),input=panel.querySelector('textarea'),messages=$('.k-stream')
  const figure=$('.k-figure'),sprite=figure.querySelector('img'),stars=$('.k-stars'),bubble=$('.k-bubble')
@@ -152,7 +230,7 @@ function setupKilit(){
   let y=clamp(pos?.y??h-bh-20,h-bh)
   // Keep the default position clear of answers and video controls. A manual drop always wins.
   if(!pos){
-   const selectors='header button,.academy-end a,.academy-end button,.academy-end h2,main button,main input,main textarea,main video,main a:not(.cards a),.details,.out,.name h1,.trial-strip,#body p,#body b,.pass-details'
+   const selectors='header button,.academy-end a,.academy-end button,.academy-end h2,main button,main input,main textarea,main video,main a:not(.cards a),.details,.out,.name h1,.trial-strip,#body p,#body b,.pass-details,.banner .selection,.banner .hero-points,.banner h1,.hero-intro'
    const boxes=[...document.querySelectorAll(selectors)].flatMap(el=>{
     if(el.matches('#body p,#body b,.name h1')){
      const range=document.createRange();range.selectNodeContents(el)
@@ -242,7 +320,13 @@ function setupKilit(){
   selectMode(b.dataset.mode)
   try{localStorage.kilitMode=mode}catch{}
  })
+ const settingsBtn=$('#k-settings'),options=$('#k-options')
+ function optionsOpen(show){
+  options.hidden=!show;settingsBtn.setAttribute('aria-expanded',String(show));place()
+ }
+ settingsBtn.onclick=()=>optionsOpen(options.hidden)
  const close=(restore=true)=>{
+  options.hidden=true;settingsBtn.setAttribute('aria-expanded','false')
   panel.hidden=true;buddy.setAttribute('aria-expanded','false')
   if(restore)(from?.isConnected?from:buddy).focus({preventScroll:true})
  }
@@ -261,11 +345,15 @@ function setupKilit(){
   pin.parentElement.hidden=change.parentElement.hidden=!sent
   pin.value='';notice.textContent=''
   submit.textContent=sent?'Doğrula ve sürprizi aç':'Doğrulama kodu gönder'
+  $('.k-policy').hidden=sent
+  $('.k-notice').hidden=sent
  }
  function refreshKilit(){
   const verified=!!data.kilit
-  $('.k-context').textContent=context||'Sınırsız Kilit Kafa AI kullanımı 15 Ocak’ta başlıyor.'
-  $('.k-notice').textContent=verified?'E-postan doğrulandı. Önizlemede sorularını taslak olarak yazabilirsin. Mesajlar gönderilmez.':'E-postanı paylaşırsan sana bir sürprizim var! Kilit Kafa’yı kullanmak için adresini doğrula.'
+  $('.k-context').textContent=context
+  $('.k-context').hidden=!context||!verified
+  $('.k-notice').hidden=!verified&&!pin.disabled
+  $('.k-notice').textContent=verified?'Önizlemede soruların taslak olarak kalır.':'E-postanı doğrula, sürprizini aç.'
   check.hidden=verified
   $('.k-benefit').replaceChildren(...(verified?[kilitOffer()]:[]))
   $('.k-compose').hidden=$('.k-tools button').hidden=!verified
@@ -284,7 +372,10 @@ function setupKilit(){
   sending=true
   submit.disabled=change.disabled=resend.disabled=true
   mail.readOnly=true
-  notice.textContent=send?'Kod gönderiliyor…':'Kod kontrol ediliyor…'
+  notice.textContent=''
+  const label=submit.textContent
+  submit.innerHTML=mascot(send?'mail':'inspect')+(send?'Kod gönderiliyor…':'Kontrol ediliyor…')
+  submit.setAttribute('aria-busy','true')
   place()
   try{
    const payload={email:mail.value.trim(),action:send?'send':'check'}
@@ -297,11 +388,15 @@ function setupKilit(){
     if(!panel.hidden){panel.scrollTop=0;input.focus({preventScroll:true})}
    }else if(send){
     step(true)
-    notice.textContent='Kod gönderildi. 10 dakika içinde gir. Gerekirse spam klasörünü kontrol et.'
+    notice.textContent='Kod gönderildi. 10 dakika geçerli.'
     if(!panel.hidden)pin.focus()
    }
   }catch(err){notice.textContent=err.message;if(!send)pin.select()}
-  finally{sending=false;mail.readOnly=!pin.disabled;submit.disabled=change.disabled=resend.disabled=false;place()}
+  finally{
+   if(submit.querySelector('.kk-motion'))submit.textContent=label
+   submit.removeAttribute('aria-busy')
+   sending=false;mail.readOnly=!pin.disabled;submit.disabled=change.disabled=resend.disabled=false;place()
+  }
  }
  check.onsubmit=e=>{e.preventDefault();verify(pin.disabled)}
  resend.onclick=()=>verify(true)
@@ -316,8 +411,8 @@ function setupKilit(){
  input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();add()}}
  $('.k-tools button').onclick=()=>{messages.replaceChildren();input.value='';place()}
  $('.k-tools button:last-child').onclick=()=>{pos=null;remember();place()}
- $('.k-top button').onclick=()=>close()
- document.addEventListener('keydown',e=>{if(!panel.hidden&&e.key==='Escape')close()})
+ $('#k-close').onclick=()=>close()
+ document.addEventListener('keydown',e=>{if(!panel.hidden&&e.key==='Escape'){if(!options.hidden){optionsOpen(false);settingsBtn.focus()}else close()}})
  document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!dock.contains(e.target)&&!e.target.closest('.ask-kilit'))close(false)})
  buddy.onpointerdown=e=>{
   if(!e.isPrimary||e.button!==0)return
@@ -346,6 +441,7 @@ function setupKilit(){
   clearTimeout(settle);settle=setTimeout(place,100)
  },{passive:true})
  window.addEventListener('resize',place)
+ document.fonts?.ready.then(()=>requestAnimationFrame(place))
  window.visualViewport?.addEventListener('resize',place)
  reduced.addEventListener('change',()=>selectMode(mode))
  document.addEventListener('play',e=>{if(e.target.matches('.viewer video')){dock.classList.add('watching');dismiss();neutral()}},true)

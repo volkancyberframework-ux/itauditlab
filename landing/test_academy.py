@@ -72,6 +72,15 @@ class AcademyTests(TestCase):
         self.assertEqual(self.catalog()['kilit'], {'discount': 180000, 'url': 'https://example.org/reduced'})
         self.assertIsNone(Client().get('/akademi-vitrin/katalog/', **self.host).json()['kilit'])
 
+    @override_settings(DEFAULT_FROM_EMAIL='Siberkobi <mail@example.com>')
+    def test_sender_display_name(self):
+        from email.header import decode_header, make_header
+        from email.utils import parseaddr
+        self.send()
+        name, mailbox = parseaddr(mail.outbox[-1].message()['From'])
+        self.assertEqual(mailbox, 'mail@example.com')
+        self.assertEqual(str(make_header(decode_header(name))), 'GRC Ustası Volkan Güler')
+
     def test_expiry(self):
         code = self.send()
         KilitChallenge.objects.update(sent_at=timezone.now()-timedelta(minutes=11))
@@ -83,3 +92,38 @@ class AcademyTests(TestCase):
         for i in range(5):
             self.assertEqual(self.post('check', str((int(code)+1)%1000000).zfill(6)).status_code, 400)
         self.assertEqual(self.post('check', code).status_code, 400)
+
+    @override_settings(GRCUSTASI_TELEGRAM_BOT_TOKEN='test-only', GRCUSTASI_TELEGRAM_ADMIN_CHAT_ID='test-admin')
+    def test_waitlist(self):
+        from unittest.mock import patch
+        from .models import WaitingList
+        path = '/akademi-vitrin/bekleme/'
+        def submit(**fields):
+            return self.client.post(path, fields, content_type='application/json', **self.headers)
+        with patch('skool.services.requests.post') as transport:
+            self.assertEqual(submit(email=self.email).status_code, 400)
+            self.assertEqual(submit(email='invalid', consent=True).status_code, 400)
+            self.assertEqual(submit(email=self.email, consent=True, website='spam').status_code, 400)
+            transport.assert_not_called()
+            for email in [self.email, self.email.upper()]:
+                self.assertEqual(submit(email=email, consent=True, program=3).status_code, 200)
+            self.assertTrue(WaitingList.objects.get(email=self.email).consent)
+            transport.assert_called_once()
+            payload = transport.call_args.kwargs['data']
+            self.assertEqual(payload['chat_id'], 'test-admin')
+            self.assertIn(self.email, payload['text'])
+            self.assertIn('CISA Bootcamp', payload['text'])
+            code = self.send()
+            with self.captureOnCommitCallbacks(execute=True):
+                self.assertEqual(self.post('check', code).status_code, 200)
+            self.assertEqual(transport.call_count, 2)
+            self.assertNotIn(code, transport.call_args.kwargs['data']['text'])
+
+    def test_notification_failure_preserves_waitlist_entry(self):
+        from unittest.mock import patch
+        from .models import WaitingList
+        with patch('skool.services.send_telegram', side_effect=TimeoutError()):
+            response = self.client.post('/akademi-vitrin/bekleme/', {'email':self.email,'consent':True},
+                                        content_type='application/json', **self.headers)
+        self.assertEqual(response.status_code, 202)
+        self.assertTrue(WaitingList.objects.filter(email=self.email).exists())

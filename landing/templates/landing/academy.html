@@ -16,7 +16,7 @@
 <button class="access-pass" id="access" hidden></button>
 <button aria-label="Menü" id="menu" aria-controls="navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18 M3 12h18 M3 18h18"/></svg></button>
 </div></header>
-<main class="shell" id="app"><p role="status" class="loading">Bootcamp’ler yükleniyor…</p></main>
+<main class="shell" id="app"><p role="status" class="loading kk-initial"><span class="kk-motion" data-action="orbit" aria-hidden="true"><img src="{% static 'grc-akademi-v1/ai-kilit.png' %}" alt=""><i></i></span>Bootcamp’ler yükleniyor…</p></main>
 <footer class="academy-end">
  <div class="shell">
   <div class="end-grid">
@@ -33,6 +33,7 @@
    </section>
    <section><h2>Akademi</h2>
     <a href="#ben-kimim">Volkan Güler</a><a href="#kurumsal">Kurumsal eğitimler</a>
+    <button id="end-wait" aria-haspopup="dialog">Bekleme listesine katıl</button>
     <button id="end-kilit" aria-haspopup="dialog" aria-controls="kilit-chat">Kilit Kafa AI <span>Önizleme</span></button>
    </section>
    <section class="end-contact"><h2>İletişim</h2>
