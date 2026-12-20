@@ -128,6 +128,7 @@
  #kilit:not([data-mode="sakin"]) #kilit-buddy[data-pose="oku"] img{animation:k-read 2.8s ease-in-out infinite}
  #kilit-buddy:is(:hover,:focus-visible,:active) .k-figure{animation-play-state:paused!important}
  .k-bubble{animation:k-bubble 4s both}
+ #kilit:has(.k-bubble:not([hidden])) #kilit-buddy .k-figure{animation:none}
  .ai-offer img{animation:k-read 3.6s ease-in-out infinite;transform-origin:50% 90%}
 }
 @keyframes k-bubble{0%,100%{opacity:0;transform:translateY(6px)}9%,86%{opacity:1;transform:translateY(0)}}
@@ -327,12 +328,38 @@ dialog:has(.room) #dialog-title{margin:0 40px 8px 0;font-size:clamp(21px,2vw,26p
 }
 
 /* Community shortcuts and email verification */
-.grc-social{display:flex;align-items:center;gap:10px;margin-top:16px}
+.grc-social{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
 .grc-social a,.academy-end .grc-social a{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 13px;height:38px;margin:0;color:#f6f8fb;background:#112334;border:1px solid #36475b;border-radius:11px;font-size:14px;font-weight:650;text-decoration:none;transition:background .18s,border-color .18s}
 .grc-social a:hover,.academy-end .grc-social a:hover{background:#183447;border-color:#66cfb6}
+.academy-end .grc-social svg{stroke:none}
+.academy-end .grc-social{gap:7px}
+.academy-end .grc-social a{padding-inline:9px;gap:5px;white-space:nowrap}
+@media(max-width:1050px){.end-grid .end-brand{flex-wrap:wrap}}
 .grc-social a span{font:900 23px/1 Arial,sans-serif;letter-spacing:-1.7px}
 .grc-social b:first-child,.grc-social b:last-child{color:#4aa6ff}
 .grc-social b:nth-child(2){color:#ff6267}.grc-social b:nth-child(3){color:#ffc34a}.grc-social b:nth-child(4){color:#50d296}
+.grc-social a small,.academy-end .grc-social a small{display:inline;margin:0;font:550 12px/1.1 system-ui,sans-serif;letter-spacing:0;color:#bed1e1;white-space:nowrap}
+.hero-byline{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px}
+.hero-byline .eyeline{margin:0;font-size:clamp(9px,.78vw,11px);letter-spacing:.14em;white-space:nowrap}
+.hero-byline .eyeline i{width:19px}
+.hero-byline .grc-social{flex-wrap:nowrap;margin:0;gap:7px}
+.hero-byline .grc-social a{height:33px;font-size:13px;gap:5px;padding:0 10px;border-radius:10px}
+.hero-byline .grc-social svg{width:20px;height:15px}
+.hero-byline .grc-social a span{font-size:20px}
+@media(max-width:1120px){
+ .hero-byline .eyeline{font-size:9px;letter-spacing:.1em;gap:6px}
+ .hero-byline .grc-social a{padding-inline:7px}
+ .hero-byline{column-gap:12px}
+}
+@media(max-width:760px){
+ .hero-byline{row-gap:10px}
+ .hero-byline .grc-social a{height:36px}
+}
+@media(max-width:370px){
+ .hero-byline .grc-social a{font-size:12px;padding-inline:6px;gap:4px}
+ .hero-byline .grc-social a small{font-size:11px}
+ .academy-end .grc-social a{padding-inline:7px;gap:4px}
+}
 #k-check{display:grid;gap:10px;height:auto;margin:0;padding:0;min-width:0}
 #k-check label{display:grid;gap:5px;min-width:0;color:#e5edf6;font-size:13px;font-weight:600}
 #k-check input{margin:0;padding:10px 12px;background:#0a1621;color:white;border:1px solid #3b5068;border-radius:10px;height:44px;width:100%;font-family:inherit;min-width:0;font-size:16px}

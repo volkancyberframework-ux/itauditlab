@@ -227,7 +227,7 @@ function setupKilit(){
  const poses={selam:'/static/grc-akademi-v1/ai-kilit.png',oku:'/static/grc-akademi-v1/ai-kilit-oku.png',incele:'/static/grc-akademi-v1/ai-kilit-incele.png',kutla:'/static/grc-akademi-v1/ai-kilit-kutla.png'}
  for(const src of Object.values(poses)){const img=new Image();img.src=src}
  const modes={gezgin:'Etrafı keşfeder, derslerde sana eşlik eder.',odak:'Yerinde kalır. Sorulara ve komutlara tepki verir.',sakin:'Hareketler ve konuşma balonları kapalı.'}
- let context='',drag=null,moved=false,pos=null,from=null,mode='gezgin',cycle=0,speechTimer,idleTimer,poseTimer
+ let context='',drag=null,moved=false,pos=null,from=null,mode='gezgin',speechTimer,idleTimer,poseTimer
  try{
   const point=JSON.parse(sessionStorage.kilitPoint||'null')
   if(point&&Number.isFinite(point.x)&&Number.isFinite(point.y))pos=point
@@ -306,21 +306,41 @@ function setupKilit(){
   }
   poseTimer=setTimeout(neutral,4550)
  }
- let welcomed=false
- try{welcomed=localStorage.kilitWelcomed==='1'}catch{}
- const posesIdle=['selam','oku','incele','selam']
-
+ // Save only the next prompt number, never a visitor's questions.
+ const prompts=[
+  ['selam','Beni Volkan aylarca eğitti. Hadi, başlayalım!'],
+  ['incele','İlk denetiminde hangi kanıtı isterdin?'],
+  ['oku','CISA mı, CISM mi? Senin hedefin hangisi?'],
+  ['kutla','Birlikte bir denetim vakası çözelim mi?'],
+  ['incele','Bir ekran görüntüsü sence tek başına yeterli kanıt mı?'],
+  ['selam','Nereden başlayacağını biliyor musun? Öğrenme yollarına göz at.'],
+  ['oku','Bir riski yönetime tek cümlede nasıl anlatırdın?'],
+  ['incele','Bir fabrikanın denetiminde önce nereye bakardın?'],
+  ['kutla','E-postanı doğruladığında açılan sürprizi gördün mü?'],
+  ['selam','Bugün hangi becerini geliştirmek istersin?']
+ ]
+ let nextPrompt=0
+ function readPrompt(){
+  try{
+   const stored=Number(localStorage.getItem('kilitNextPrompt'))
+   if(Number.isInteger(stored)&&stored>0&&stored<prompts.length)nextPrompt=stored
+  }catch{}
+ }
+ readPrompt()
  function later(ms){
   clearTimeout(idleTimer)
   if(mode!=='gezgin'||reduced.matches)return
   idleTimer=setTimeout(()=>{
-   if(!quiet()&&!buddy.matches(':hover,:focus-visible')&&!document.activeElement?.matches('input,textarea')){
-    const first=!welcomed&&!context
-    perform(first?'selam':posesIdle[cycle%posesIdle.length],first?'Beni Volkan eğitti. Hadi gel, başlayalım!':'')
-    if(first){welcomed=true;try{localStorage.kilitWelcomed='1'}catch{}}
-    cycle++
+   if(quiet()||!loader.hidden||buddy.matches(':hover,:focus-visible')||document.activeElement?.matches('input,textarea')){
+    later(2500)
+    return
    }
-   later(context?21000:12500)
+   readPrompt()
+   if(data.kilit&&nextPrompt===8)nextPrompt++
+   perform(...prompts[nextPrompt])
+   nextPrompt=nextPrompt===prompts.length-1?1:nextPrompt+1
+   try{localStorage.setItem('kilitNextPrompt',String(nextPrompt))}catch{}
+   later(context?24000:15000)
   },ms)
  }
  function selectMode(next){
@@ -346,9 +366,10 @@ function setupKilit(){
  kilitOpened=()=>!panel.hidden
  kilitReact=(pose,text)=>{perform(pose,text);later(17000)}
  setKilitContext=title=>{
-  context=title;close(false);dismiss();neutral()
+  if(context!==title){dismiss();neutral()}
+  context=title;close(false)
   messages.replaceChildren();input.value=''
-  requestAnimationFrame(place);later(welcomed||context?12500:700)
+  requestAnimationFrame(place)
  }
  const check=$('#k-check'),mail=check.elements.email,pin=check.elements.code,notice=check.querySelector('[role=status]'),submit=$('.k-confirm')
  const change=$('.k-change'),resend=$('.k-resend')

@@ -20,6 +20,8 @@ function lengthText(s){
 const modal=$('#window')
 const price=(cents=data.amount)=>(cents/100).toLocaleString('tr-TR',{minimumFractionDigits:cents%100?2:0})+' USD'
 const offerTitle=()=> (data.profile?.renew?'Erişimi yenile':'Tümüne eriş')+' · '+price()
+const packageScope='9.700+ vaka ve 200+ saat eğitim içeriği'
+const zoomSupport='1 yıl boyunca sınırsız birebir Zoom görüşmesi'
 const catalogSize=()=>data.programs.filter(p=>p.bootcamp).length+' bootcamp ve '+data.programs.filter(p=>!p.bootcamp).length+' tamamlayıcı eğitim'
 const expiry=()=>new Date(data.profile.until).toLocaleDateString('tr-TR',{dateStyle:'long'})
 const trialNote=()=>data.mode==='demo'?'<p class="demoNote">Yerel önizleme · Gerçek ödeme alınmaz.</p>':data.mode==='test'?'<p class="demoNote">Stripe test ortamı · Gerçek ödeme alınmaz.</p>':''
@@ -171,7 +173,7 @@ function kilitOffer(){
 function pay(id,planning=false){
  target=locate(id)>=0?id:4
  if(data.access)return account()
- const list=[catalogSize(),planning?null:'1 yıl boyunca Zoom’da birebir görüşme. Gün ve saati takvimden sen seçersin.','Gerçeğe uygun vakalar, soru bankası ve ders PDF’leri','Sürekli güncellenen içerikler ve komut simülasyonu','Koşulları tamamladığında bitirme sertifikası']
+ const list=[catalogSize(),packageScope,planning?null:zoomSupport,'Sürekli güncellenen içerikler, soru bankası ve ders PDF’leri','Koşulları tamamladığında bitirme sertifikası']
  const state=data.profile?.renew?'approved':data.profile?.admission||'none'
  const label={none:data.profile?'Başvuru formunu aç':'Başvuruya başla',pending:'Başvuru durumunu yenile',declined:'Kapat',approved:data.mode==='demo'?'Tam erişimi dene':'Ödemeye geç · '+price()}
  const note={
@@ -182,7 +184,7 @@ function pay(id,planning=false){
  }
  const aiOffer=`<div class="ai-offer">${mascot('study')}<div><span>15 Ocak’tan itibaren</span><strong>Sınırsız Kilit Kafa AI kullanımı</strong><p>“Sahada öğrendiklerimi Kilit Kafa’ya öğrettim. Vaka çözerken sorularını ona da sorabileceksin.”</p><b>Volkan Güler · CISA, CISM</b></div></div>`
  const fee=`<div class="total"><strong>${price()}</strong><span>1 yıl için tek ödeme<br>Otomatik yenileme yok</span></div><p class="renew-note">İkinci yıldan itibaren <b>%70 indirimle yılda ${price(data.renewal)}</b></p>`
- show(planning?meetingLabel:data.profile?.renew?'Erişimini bir yıl yenile':'Tüm bootcamp’lere yıllık erişim',fee+(planning?'<p class="meeting-copy">Bir yıl boyunca Zoom’da birebir çalışacağız. Kaydın tamamlandığında takvimden sana uygun gün ve saati seçebilirsin.</p>':'')+aiOffer+'<ul>'+list.filter(Boolean).map(t=>'<li>'+ic('done')+t+'</li>').join('')+'</ul><p class="admission '+state+'">'+note[state]+'</p>'+trialNote()+'<button id="purchase" class="btn">'+(data.mode==='closed'?'Kayıtlar kapalı':label[state])+ic('arrow')+'</button>'+(state==='declined'?'':'<button class="switch">'+(data.profile?'Kapat':'Başvuru hesabıma giriş yap')+'</button>'))
+ show(planning?meetingLabel:data.profile?.renew?'Erişimini bir yıl yenile':'Tüm bootcamp’lere yıllık erişim',fee+(planning?'<p class="meeting-copy">Bir yıl boyunca Zoom’da sınırsız birebir görüşebiliriz. Kaydın tamamlandığında takvimden sana uygun gün ve saati seçebilirsin.</p>':'')+aiOffer+'<ul>'+list.filter(Boolean).map(t=>'<li>'+ic('done')+t+'</li>').join('')+'</ul><p class="admission '+state+'">'+note[state]+'</p>'+trialNote()+'<button id="purchase" class="btn">'+(data.mode==='closed'?'Kayıtlar kapalı':label[state])+ic('arrow')+'</button>'+(state==='declined'?'':'<button class="switch">'+(data.profile?'Kapat':'Başvuru hesabıma giriş yap')+'</button>'))
  if(data.mode==='showcase'){
   const btn=$('#purchase')
   $('.switch').remove()
@@ -283,8 +285,8 @@ function lessonSummary(p){
 }
 function heroPoints(){
  const rows=[
-  ['incele','9.700’den fazla vaka','Kanıtları incele, riski değerlendir, karar ver.'],
-  ['oku',catalogSize(),'Uygulamalı dersler ve birebir Zoom desteği.'],
+  ['incele',packageScope,'Kanıtları incele, riski değerlendir, karar ver.'],
+  ['oku',catalogSize(),zoomSupport+'.'],
   ['kutla','Özel eğittiğim asistan Kilit Kafa','15 Ocak’tan itibaren sınırsız AI kullanımı.']
  ]
  return '<div class="hero-points">'+rows.map(([pose,label,copy])=>`<div>${mascot(({incele:'inspect',oku:'study',kutla:'cheer'})[pose])}<span><b>${label}</b><small>${copy}</small></span></div>`).join('')+'</div>'
@@ -295,7 +297,7 @@ function meeting(id){
  const p=data.programs[locate(id)],l=p.lessons.find(l=>l.id===id)
  const draft=encodeURIComponent('Merhaba Volkan, '+p.name+' programındaki “'+l.title+'” dersi için birebir Zoom görüşmesi planlamak istiyorum. Uygun gün ve saatlerim…')
  const href=data.phone?'https://wa.me/'+data.phone+'?text='+draft:'mailto:volkan@grcustasi.com?subject=Birebir%20Zoom%20görüşmesi&body='+draft
- show(meetingLabel,`<p>Zoom görüşmeleri yıllık paketine dahil. Görüşmek istediğin konuyu ve sana uygun gün ve saatleri Volkan’a ilet.</p><a class="btn" href="${href}" target="_blank" rel="noopener">${data.phone?'WhatsApp’ı aç':'E-posta taslağını aç'} ${ic('arrow')}</a>`)
+ show(meetingLabel,`<p>Yıllık paketine sınırsız birebir Zoom görüşmesi dahil. Görüşmek istediğin konuyu ve sana uygun gün ve saatleri Volkan’a ilet.</p><a class="btn" href="${href}" target="_blank" rel="noopener">${data.phone?'WhatsApp’ı aç':'E-posta taslağını aç'} ${ic('arrow')}</a>`)
 }
 // Each example outcome belongs to one of the public programs, not a lesson preview.
 const outcomes=[
@@ -325,7 +327,7 @@ const outcomes=[
  'Bir bilgi varlığı için personele, fiziksel erişime ve teknolojiye ilişkin kontrolleri seçeceksin.'
 ]
 function meetingButton(){
- return `<img src="/static/grc-akademi-v1/volkan-guler.jpg" alt=""><span><strong>${meetingLabel}</strong><small>Zoom üzerinden · 1 yıl boyunca pakete dahil</small></span><svg class="calendar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></svg>`
+ return `<img src="/static/grc-akademi-v1/volkan-guler.jpg" alt=""><span><strong>${meetingLabel}</strong><small>Zoom üzerinden · 1 yıl boyunca sınırsız</small></span><svg class="calendar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></svg>`
 }
 function introduce(i){
  target=data.programs[i].lessons[0].id
@@ -339,7 +341,7 @@ function home(page){
  const banner='<section class="banner illustrated">'+scene('bootcamp','endüstriyel güvenlik laboratuvarında')+'<div class="scene-copy"><div class="eyeline"><i></i> VOLKAN GÜLER &nbsp; / &nbsp; CISA, CISM</div><h1>Sen öğrenmeye odaklan,<br><em>gerisini bana bırak.</em></h1><p class="hero-intro">Bootcamp’leri, sahada karşılaşacağın vakaları çözerek tecrübe kazanman için tasarladım.</p>'+heroPoints()+'<div class="buttons"><button class="btn" id="all">'+(data.access?'Derse devam et'+ic('arrow'):passLabel())+'</button><button class="ghost" id="start">'+ic('book')+(data.access?'Eğitimlerim':'İçeriği gör')+'</button></div></div></section>'
  const library=`<section class="illustrated panel member-art">${scene('egitimlerim','kütüphanede ders çalışıyor')}<div class="scene-copy"><div class="eyeline"><i></i> GRC USTASI</div><h1>Eğitimlerim</h1><button class="btn" id="resume-class">${saved.last!=null?'Kaldığım yerden devam et':'İlk derse başla'} ${ic('arrow')}</button></div></section>`
  const benefits=`<div class="pass-details">
- <div>${ic('user')}<div><b>Birebir Zoom görüşmeleri</b><p>Bir yıl boyunca görüşebiliriz. Takvimden gün ve saat seç.</p></div></div>
+ <div>${ic('user')}<div><b>Sınırsız birebir Zoom görüşmesi</b><p>Bir yıl boyunca takvimden sana uygun gün ve saati seç.</p></div></div>
  <div>${ic('book')}<div><b>Sürekli güncellenen içerikler</b><p>Yeni vakalarla riskleri değerlendir, kanıtları incele ve bulgu yaz.</p></div></div>
  <div>${ic('done')}<div><b>Yenilemede %70 indirim</b><p>İkinci yıldan itibaren yılda <span style="white-space:nowrap">${price(data.renewal)}</span>. Otomatik yenileme yok.</p></div></div>
  </div>`
@@ -355,7 +357,10 @@ function home(page){
  if(mine&&data.profile.until) $('.member-art .scene-copy').insertAdjacentHTML('beforeend','<p>Erişim bitişi · '+expiry()+'</p>')
  if(mine)$('#resume-class').onclick=()=>go(first)
  if($('#start')){
-  $('.banner .scene-copy').append($('.academy-end .grc-social').cloneNode(true))
+  const author=$('.banner .eyeline'),intro=document.createElement('div')
+  intro.className='hero-byline'
+  author.before(intro)
+  intro.append(author,$('.academy-end .grc-social').cloneNode(true))
   $('#start').onclick=()=>{
    if(data.access){location.hash='egitimlerim';return}
    const section=$('#app .heading')
@@ -434,7 +439,7 @@ function lesson(id){
  if(preview){
   const strip=document.createElement('section')
   strip.className='trial-strip'
-  strip.innerHTML='<div><b>Ders önizlemesi</b><span>15 sn video · Örnek soru, PDF ve komut simülasyonu</span></div><button class="btn">'+ic('lock')+offerTitle()+'</button>'
+  strip.innerHTML='<div><b>Ders önizlemesi</b><span>15 sn video · Örnek soru ve ders PDF’i</span></div><button class="btn">'+ic('lock')+offerTitle()+'</button>'
   $('.workspace').before(strip)
   strip.querySelector('button').onclick=()=>{video.pause();pay(id)}
   $('.workspace').addEventListener('pointerdown',e=>{if(e.target!==video)engaged=true})
