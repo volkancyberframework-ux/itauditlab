@@ -122,6 +122,7 @@ MIDDLEWARE = [
 
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'core.web_sessions.WebSessionLifetimeMiddleware',
     'core.enrollment_lock.EnrollmentLockMiddleware',
     'core.middleware.FirstLoginPasswordMiddleware',
     'core.contact_notice.ContactNoticeMiddleware',
@@ -203,6 +204,7 @@ LOGIN_URL = 'login'
 
 # Skool davet oturumu yalnızca sunucu tarafından okunur. Üretimde çerezler
 # HTTPS dışında taşınmaz; yerel geliştirme HTTP ile çalışmaya devam eder.
+SESSION_COOKIE_AGE = 24 * 60 * 60
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG

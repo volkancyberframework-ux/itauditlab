@@ -111,6 +111,20 @@ class SkoolFlowTests(TestCase):
         message = notify.call_args.args[0]
         self.assertIn("Bugün planlanmış birebir görüşmen yok", message)
 
+    @patch("skool.views.safe_send_telegram")
+    def test_community_login_notifies_and_expires_after_one_day(self, notify):
+        with self.captureOnCommitCallbacks(execute=True):
+            self.claim()
+        notify.assert_called_once()
+        session = self.client.session
+        self.assertAlmostEqual(session["skool_login_deadline"] - timezone.now().timestamp(), 86400, delta=5)
+        session["skool_login_deadline"] = timezone.now().timestamp() - 1
+        session.save()
+        self.assertRedirects(self.client.get(reverse("skool:journey")), reverse("skool:onboarding"))
+        self.assertNotIn("skool_user_id", self.client.session)
+        self.claim()
+        self.assertEqual(notify.call_count, 2)
+
     def test_logout_allows_name_login_again(self):
         self.claim()
         self.client.get(reverse("skool:logout"))

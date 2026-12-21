@@ -12,7 +12,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.debug import sensitive_post_parameters, sensitive_variables
 from django.views.decorators.http import require_http_methods
 
-from .guest_auth import clear_guest_session, pending_guest, session_user
+from .guest_auth import clear_guest_session, pending_guest, session_user, set_community_expiry
 from .models import OnboardingEvent, SkoolGuestAccount
 
 DUMMY_PASSWORD = make_password("unusable-guest-timing-value")
@@ -53,10 +53,10 @@ def _start_session(request, account):
     request.session["skool_guest_auth"] = account.session_hash()
     if account.must_change_password:
         request.session["skool_guest_pending_id"] = account.pk
-        request.session.set_expiry(30 * 60)
+        set_community_expiry(request, 30 * 60)
     else:
         request.session["skool_user_id"] = account.user_id
-        request.session.set_expiry(60 * 60 * 24 * 30)
+        set_community_expiry(request)
 
 
 @never_cache
@@ -84,6 +84,10 @@ def guest_login(request):
                     account.last_login_at = now
                     account.save(update_fields=("failed_attempts", "locked_until", "last_login_at"))
                     _start_session(request, account)
+                    from .views import safe_send_telegram
+                    transaction.on_commit(lambda: safe_send_telegram(
+                        f"✅ GRC Ustası misafir girişi\n👤 {account.user.full_name}\nE-posta: {account.email}"
+                    ))
                     return redirect("skool:guest_password_change" if account.must_change_password else "skool:onboarding")
                 account.failed_attempts = (0 if account.locked_until else account.failed_attempts) + 1
                 account.locked_until = now + timedelta(minutes=15) if account.failed_attempts >= 5 else None

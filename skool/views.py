@@ -23,7 +23,7 @@ from django.views.decorators.clickjacking import xframe_options_sameorigin
 from django.views.decorators.http import require_GET, require_POST
 
 from .decorators import skool_user_required
-from .guest_auth import pending_guest, session_user, clear_guest_session
+from .guest_auth import set_community_expiry, pending_guest, session_user, clear_guest_session
 from .models import (
     CareerTestAnswer, MeetingBooking, MeetingSlot, OnboardingEvent, SkoolInvitation,
     SkoolLab, SkoolLabProgress, SkoolSettings, SkoolUser, TravelAvailability, normalize_name,
@@ -146,7 +146,8 @@ def onboarding(request):
                     user = invitation.user
                     request.session.flush()
                     request.session["skool_user_id"] = user.pk
-                    request.session.set_expiry(60 * 60 * 24 * 180)
+                    set_community_expiry(request)
+                    safe_send_telegram(f"✅ GRC Ustası topluluk girişi\n👤 {user.full_name}\nDurum: Başarılı")
                     return redirect("skool:onboarding")
                 if invitation.status == "claimed":
                     # Repair manually-created/edited invitations which were marked
@@ -155,7 +156,8 @@ def onboarding(request):
                     OnboardingEvent.objects.create(user=user, event_type="identity_verified", detail={"source": "manual_invitation_repair"})
                     request.session.flush()
                     request.session["skool_user_id"] = user.pk
-                    request.session.set_expiry(60 * 60 * 24 * 180)
+                    set_community_expiry(request)
+                    safe_send_telegram(f"✅ GRC Ustası topluluk girişi\n👤 {user.full_name}\nDurum: Başarılı")
                     return redirect("skool:onboarding")
                 with transaction.atomic():
                     invitation = SkoolInvitation.objects.select_for_update().get(pk=invitation.pk)
@@ -169,7 +171,10 @@ def onboarding(request):
                         OnboardingEvent.objects.create(user=user, event_type="identity_verified")
                         request.session.flush()
                         request.session["skool_user_id"] = user.pk
-                        request.session.set_expiry(60 * 60 * 24 * 180)
+                        set_community_expiry(request)
+                        transaction.on_commit(lambda: safe_send_telegram(
+                            f"✅ GRC Ustası topluluk girişi\n👤 {user.full_name}\nDurum: Başarılı"
+                        ))
                         return redirect("skool:onboarding")
             else:
                 error = "Bu isim için aktif bir Skool birebir görüşme daveti bulunamadı."
@@ -202,7 +207,7 @@ def labs(request):
                 invitation.save(update_fields=("status", "claimed_at"))
             user, _ = SkoolUser.objects.get_or_create(invitation=invitation, defaults={"full_name": invitation.full_name})
             request.session["skool_user_id"] = user.pk
-            request.session.set_expiry(60 * 60 * 24 * 180)
+            set_community_expiry(request)
             safe_send_telegram(f"✅ Çalışmalar paneli girişi\n\n👤 {user.full_name}\nDurum: Başarılı")
             return redirect("skool:onboarding")
         safe_send_telegram(f"⚠️ Çalışmalar paneli giriş denemesi\n\n👤 {entered_name or '(isim girilmedi)'}\nDurum: Erişim bulunamadı")

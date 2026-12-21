@@ -1,8 +1,11 @@
 """Community-only authentication, including session invalidation after password changes."""
+from datetime import timedelta
+from django.conf import settings
+from django.utils import timezone
 from django.utils.crypto import constant_time_compare
 from .models import SkoolGuestAccount, SkoolUser
 
-GUEST_KEYS = ("skool_user_id", "skool_guest_pending_id", "skool_guest_auth", "skool_invite_hash")
+GUEST_KEYS = ("skool_user_id", "skool_guest_pending_id", "skool_guest_auth", "skool_invite_hash", "skool_login_deadline")
 
 
 def clear_guest_session(request):
@@ -11,9 +14,28 @@ def clear_guest_session(request):
     request.session.cycle_key()
 
 
+def set_community_expiry(request, seconds=None):
+    deadline = timezone.now() + timedelta(seconds=seconds or settings.SESSION_COOKIE_AGE)
+    request.session["skool_login_deadline"] = deadline.timestamp()
+    web_deadline = request.session.get("web_login_deadline")
+    if web_deadline is None or deadline.timestamp() < web_deadline:
+        request.session.set_expiry(deadline)
+
+
+def community_session_valid(request, seconds=None):
+    deadline = request.session.get("skool_login_deadline")
+    if deadline is None:
+        set_community_expiry(request, seconds)
+        return True
+    if deadline <= timezone.now().timestamp():
+        clear_guest_session(request)
+        return False
+    return True
+
+
 def pending_guest(request):
     pk = request.session.get("skool_guest_pending_id")
-    if not pk:
+    if not pk or not community_session_valid(request, 30 * 60):
         return None
     try:
         account = SkoolGuestAccount.objects.select_related("user__invitation").filter(pk=pk, is_active=True).first()
@@ -29,6 +51,8 @@ def pending_guest(request):
 
 def session_user(request):
     user_id = request.session.get("skool_user_id")
+    if user_id and not community_session_valid(request):
+        return None
     try:
         user = SkoolUser.objects.select_related("invitation", "guest_account").filter(pk=user_id).first() if user_id else None
     except (ValueError, TypeError):
