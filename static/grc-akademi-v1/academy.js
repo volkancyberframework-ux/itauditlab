@@ -909,7 +909,7 @@ function instructor(){
   <div class="bio-story">
    <p>Türkiye’de doğup büyüdüm. Bilkent ve Sabancı üniversitelerinde eğitim aldım. Ardından Belçika’da, KU Leuven’de Prof. Bart Preneel ile siber güvenlik alanında akademik çalışmalar yürüttüm.</p>
    <p>Türkiye’de iki büyük bankada BT denetimi yaptım. Avrupa’da özel bankalarda ekip yönettim. Belçika, Çekya, Bulgaristan, ABD ve Birleşik Krallık’tan meslektaşlarımın gelişimine katkı sağladım.</p>
-   <p>New York Finans Bölgesi’nde, Hong Kong’da ve Singapur’da teknoloji ve siber güvenlik denetimleri yaptım. Bugün Asya Pasifik’te ve ABD’de ikinci seviye kontrol hizmetleri veriyorum.</p>
+   <p>New York Finans Bölgesi’nde, Hong Kong’da ve Singapur’da teknoloji ve siber güvenlik denetimleri yaptım.</p>
   </div>
  </section>
  <section class="work-history">
@@ -974,7 +974,7 @@ function drawExperienceMap(){
    ['Şanghay',121.47,31.23,business],['Tokyo',139.69,35.68,business],['Ho Chi Minh Kenti',106.63,10.82,business]
   ],
   'Amerika':[
-   ['New York',-74,40.71,banking],['Los Angeles',-118.24,34.05,'İkinci seviye kontrol hizmetleri.'],['Santiago',-70.67,-33.45,'Şili’de bir sigorta şirketinde yerinde denetim.']
+   ['New York',-74,40.71,banking],['Los Angeles',-118.24,34.05,'İkinci seviye kontrol hizmetleri.']
   ]
  }
  const layer=$('.geo-layer'),marker=$('.geo-marker'),choices=$('.places')
