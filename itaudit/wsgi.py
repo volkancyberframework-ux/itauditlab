@@ -17,3 +17,6 @@ application = get_wsgi_application()
 
 from .console_gateway import ConsoleGateway
 application = ConsoleGateway(application)
+
+from .emergency_shutdown import EmergencyShutdown
+application = EmergencyShutdown(application)

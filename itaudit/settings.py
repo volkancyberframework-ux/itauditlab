@@ -42,6 +42,7 @@ from datetime import date
 
 SITE_UPDATE_UNTIL = date(2027, 1, 1)
 ACADEMY_MAINTENANCE = config("ACADEMY_MAINTENANCE", default=True, cast=bool)
+GRC_EMERGENCY_SHUTDOWN = config("GRC_EMERGENCY_SHUTDOWN", default=True, cast=bool)
 STUDENT_LOGIN_ONLY = config("STUDENT_LOGIN_ONLY", default=False, cast=bool)
 # Reopen registrations explicitly once the next cohort is ready.
 BOOTCAMP_ENROLLMENT_OPEN = config("BOOTCAMP_ENROLLMENT_OPEN", default=False, cast=bool)
