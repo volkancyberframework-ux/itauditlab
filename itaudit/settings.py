@@ -113,6 +113,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
+    'landing.legacy_routes.LegacyPublicRoutesMiddleware',
     'landing.fridge.FridgeDemoMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'mobile_web.middleware.AppHostMiddleware',

@@ -8,7 +8,7 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core import signing
 from django.db import transaction
-from django.http import JsonResponse
+from django.http import HttpResponseGone, JsonResponse
 from django.shortcuts import render, redirect
 from django.urls import reverse
 from django.utils import timezone
@@ -22,6 +22,7 @@ from django.views.decorators.http import require_POST
 from rest_framework.response import Response
 from .models import MobilePayment, MobileCheckoutRequest
 from .views import MobileView
+from landing.legacy_routes import is_grc_public_host
 
 PRODUCT = 'grcustasi_mobile_month'
 AMOUNT = 209900
@@ -54,6 +55,8 @@ class PaymentLink(MobileView):
 @require_GET
 def page(request):
     user = token_user(request.GET.get('token', ''))
+    if is_grc_public_host(request) and not user:
+        return redirect('landing:home')
     response = render(request, 'mobile_api/membership.html', {
         'email': user.email if user else '', 'token': request.GET.get('token', '') if user else '',
         'cancelled': request.GET.get('cancelled') == '1'})
@@ -76,6 +79,8 @@ def csrf_token(request):
 def checkout(request):
     from django.core.cache import cache
     user = token_user(request.POST.get('token', ''))
+    if is_grc_public_host(request) and not user:
+        return HttpResponseGone('Bu ödeme yalnızca mobil uygulamadaki doğrulanmış hesap bağlantısından başlatılabilir.')
     email = (user.email if user else request.POST.get('email', '')).strip().casefold()
     try:
         validate_email(email)
