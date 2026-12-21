@@ -9,7 +9,7 @@ from django.utils import timezone
 from .models import AcademyOffer, KilitChallenge
 
 
-@override_settings(EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
+@override_settings(ACADEMY_MAINTENANCE=False, EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
                    STATICFILES_STORAGE='django.contrib.staticfiles.storage.StaticFilesStorage')
 class AcademyTests(TestCase):
     def setUp(self):

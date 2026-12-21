@@ -23,6 +23,7 @@ from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_GET, require_POST, require_safe
 
 from .models import AcademyOffer, KilitChallenge
+from .enrollment import site_update_active
 
 log = logging.getLogger(__name__)
 PROGRAMS = json.loads(Path(__file__).with_name('academy_previews.json').read_text(encoding='utf8'))
@@ -40,9 +41,20 @@ def public_home(request):
             and 'bootcamp_session' not in request.GET)
 
 
+def maintenance_active():
+    return settings.ACADEMY_MAINTENANCE and site_update_active()
+
+
 @never_cache
 def homepage(request):
     request.program_notice = True  # Standalone view, no old marketing overlays.
+    if maintenance_active():
+        order = [1, 3, 4, 2, 12, 13, 14, 15]
+        programs = [(f'grc-akademi-v1/b{i}.jpg', PROGRAMS[i]) for i in order]
+        other_programs = [(f'grc-akademi-v1/b{i}.jpg', p) for i, p in enumerate(PROGRAMS) if not p['bootcamp']]
+        return render(request, 'landing/academy_maintenance.html', {
+            'bootcamps': programs, 'other_programs': other_programs,
+        })
     return render(request, 'landing/academy.html', {'academy_csrf': get_token(request)})
 
 
@@ -62,6 +74,11 @@ def visitor(request):
 @never_cache
 @require_GET
 def catalog(request):
+    if maintenance_active():
+        return JsonResponse({'mode': 'maintenance', 'programs': [
+            {'name': p['name'], 'desc': p['desc'], 'bootcamp': True}
+            for p in PROGRAMS if p['bootcamp']
+        ]})
     offer = AcademyOffer.objects.first() or AcademyOffer()
     return JsonResponse({
         'mode': 'showcase', 'signedIn': request.user.is_authenticated, 'access': False, 'paid': False, 'phone': '', 'profile': None,
@@ -121,6 +138,8 @@ def issue(request, address, key, now):
 @require_POST
 @csrf_protect
 def verify(request):
+    if maintenance_active():
+        return error('Güncelleme yapılmaktadır.', 503)
     if request.content_type != 'application/json' or len(request.body) > 1500:
         return error('Geçersiz istek.')
     try:
@@ -181,6 +200,8 @@ def notify_owner(source, email, program=None):
 @require_POST
 @csrf_protect
 def waitlist(request):
+    if maintenance_active():
+        return error('Güncelleme yapılmaktadır.', 503)
     from django.core.cache import cache
     from .models import WaitingList
     if request.content_type != 'application/json' or len(request.body) > 1500:

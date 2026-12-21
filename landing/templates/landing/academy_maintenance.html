@@ -1,0 +1,58 @@
+{% load static %}
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>GRC Ustası | Bootcamp’ler</title>
+  <link rel="icon" href="{% static 'img/favicon.ico' %}">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+  <link rel="stylesheet" href="{% static 'grc-akademi-v1/academy.css' %}">
+  <link rel="stylesheet" href="{% static 'grc-akademi-v1/academy-maintenance.css' %}">
+</head>
+<body class="academy-maintenance">
+  <header>
+    <div class="shell top">
+      <a class="logo" href="#bootcampler"><img src="{% static 'grc-akademi-v1/volkan-kilit-sabit.svg' %}" width="62" height="62" alt=""><span>GRC <em>Ustası</em><small>DENETİM · RİSK · KONTROL</small></span></a>
+      <nav id="maintenance-nav" aria-label="Akademi">
+        <a href="#bootcampler" class="here">Bootcamp’ler</a>
+        <span class="maintenance-muted-nav" aria-hidden="true">Öğrenme yolları &nbsp; Sertifika &nbsp; Kurumsal &nbsp; Ben kimim?</span>
+      </nav>
+      <a id="account" href="{% url 'login' %}">Öğrenci girişi <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="maintenance-hero" aria-labelledby="maintenance-title">
+      <div class="maintenance-hero-background" aria-hidden="true"></div>
+      <div class="maintenance-notice">
+        <span class="maintenance-dot" aria-hidden="true"></span>
+        <h1 id="maintenance-title">Güncelleme yapılmaktadır.</h1>
+        <p>Web sitemiz 1 Ocak 2027 tarihinde tekrar açılacaktır. Bootcamp programlarımızı aşağıda inceleyebilirsiniz.</p>
+        <p class="maintenance-capacity">Önemli Not: Ekim 2027'ye kadar tüm kontenjanlar dolmuştur.</p>
+        <p>İlginiz için teşekkür ederim.</p>
+      </div>
+    </section>
+    <section id="bootcampler" aria-labelledby="bootcamp-title">
+      <div class="heading"><h2 id="bootcamp-title">Bootcamp’ler <em>2027</em></h2></div>
+      <div class="cards">
+        {% for poster, program in bootcamps %}
+        <article class="maintenance-bootcamp">
+          <div class="poster"><img src="{% static poster %}" width="800" height="450" alt="" loading="lazy"></div>
+          <div class="details"><span class="course-topic">{{ program.sub }}</span><h3>{{ program.name }}</h3><p>{{ program.desc }}</p></div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    <section class="maintenance-other" aria-hidden="true" inert>
+      <div class="heading"><h2>Tamamlayıcı eğitimler</h2></div>
+      <div class="cards">
+        {% for poster, program in other_programs %}
+        <article><div class="poster"><img src="{% static poster %}" width="800" height="450" alt="" loading="lazy"></div><div class="details"><h3>{{ program.name }}</h3><p>{{ program.desc }}</p></div></article>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+  <footer class="maintenance-footer"><div class="shell"><small>© {% now "Y" %} GRC Ustası</small><a href="{% url 'landing:legal' 'kvkk' %}">KVKK Aydınlatma</a><a href="{% url 'landing:legal' 'gizlilik' %}">Gizlilik</a><a href="{% url 'login' %}">Öğrenci girişi</a></div></footer>
+</body>
+</html>
