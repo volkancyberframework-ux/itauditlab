@@ -1,0 +1,9 @@
+{% extends "admin/change_list.html" %}
+{% block content %}
+{% if has_change_permission %}
+<form method="post" action="toggle/" style="margin-bottom:1rem">{% csrf_token %}
+<button class="button">Kilit Kafa’yı {% if cl.result_list.0.ai_enabled %}kapat{% else %}aç{% endif %}</button>
+{% if request.user.is_superuser %}<a href="cisa/">CISA soru aktarımı</a>{% endif %}
+</form>{% endif %}
+{{ block.super }}
+{% endblock %}

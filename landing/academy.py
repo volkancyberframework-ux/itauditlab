@@ -41,7 +41,13 @@ def public_home(request):
             and 'bootcamp_session' not in request.GET)
 
 
+from .enrollment import controls
+
+
 def maintenance_active():
+    override = controls().maintenance
+    if override is not None:
+        return override
     return settings.ACADEMY_MAINTENANCE and site_update_active()
 
 
@@ -53,9 +59,9 @@ def homepage(request):
         programs = [(f'grc-akademi-v1/b{i}.jpg', PROGRAMS[i]) for i in order]
         other_programs = [(f'grc-akademi-v1/b{i}.jpg', p) for i, p in enumerate(PROGRAMS) if not p['bootcamp']]
         return render(request, 'landing/academy_maintenance.html', {
-            'bootcamps': programs, 'other_programs': other_programs,
+            'controls': controls(), 'bootcamps': programs, 'other_programs': other_programs,
         })
-    return render(request, 'landing/academy.html', {'academy_csrf': get_token(request)})
+    return render(request, 'landing/academy.html', {'controls': controls(), 'academy_csrf': get_token(request)})
 
 
 def digest(kind, value):
@@ -63,6 +69,8 @@ def digest(kind, value):
 
 
 def benefit(offer):
+    if not offer.price_visible:
+        return {'hidden':True}
     url = offer.discount_url
     return {'discount': offer.first_year_usd * 90, 'url': url if url.startswith('https://') else ''}
 
@@ -82,8 +90,10 @@ def catalog(request):
     offer = AcademyOffer.objects.first() or AcademyOffer()
     return JsonResponse({
         'mode': 'showcase', 'signedIn': request.user.is_authenticated, 'access': False, 'paid': False, 'phone': '', 'profile': None,
-        'programs': PROGRAMS, 'amount': offer.first_year_usd * 100, 'renewal': offer.first_year_usd * 30,
-        'kilit': benefit(offer) if visitor(request) else None,
+        'programs': PROGRAMS, 'amount': offer.first_year_usd * 100 if offer.price_visible else None,
+        'renewal': offer.first_year_usd * 30 if offer.price_visible else None,
+        'aiEnabled': offer.ai_enabled, 'popup':offer.popup_enabled,
+        'kilit': benefit(offer) if offer.ai_enabled and visitor(request) else None,
     })
 
 
@@ -138,6 +148,8 @@ def issue(request, address, key, now):
 @require_POST
 @csrf_protect
 def verify(request):
+    if not controls().ai_enabled:
+        return error('Kilit Kafa kapalı.',403)
     if maintenance_active():
         return error('Güncelleme yapılmaktadır.', 503)
     if request.content_type != 'application/json' or len(request.body) > 1500:

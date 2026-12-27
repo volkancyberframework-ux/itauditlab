@@ -19,7 +19,7 @@ function lengthText(s){
 }
 const modal=$('#window')
 const price=(cents=data.amount)=>(cents/100).toLocaleString('tr-TR',{minimumFractionDigits:cents%100?2:0})+' USD'
-const offerTitle=()=> (data.profile?.renew?'Erişimi yenile':'Tümüne eriş')+' · '+price()
+const offerTitle=()=> data.amount==null?'Tümüne eriş':(data.profile?.renew?'Erişimi yenile':'Tümüne eriş')+' · '+price()
 const bootcampEdition='2027'
 const programTitle=p=>p.bootcamp?p.name+' ('+bootcampEdition+')':p.name
 const packageScope='9.700+ vaka ve 200+ saat eğitim içeriği'
@@ -184,14 +184,14 @@ function pay(id,planning=false){
   declined:'Başvurun bu dönem için uygun bulunmadı. Ödeme alınmadı.',
   approved:data.profile?.renew?'Yenileme indirimin uygulandı. Yeni erişim süren ödeme gününde başlar.':'Başvurun onaylandı. Tüm eğitimlere bir yıl erişebilirsin.'
  }
- const aiOffer=`<div class="ai-offer">${mascot('study')}<div><span>15 Ocak’tan itibaren</span><strong>Sınırsız Kilit Kafa AI kullanımı</strong><p>“Sahada öğrendiklerimi Kilit Kafa’ya öğrettim. Vaka çözerken sorularını ona da sorabileceksin.”</p><b>Volkan Güler · CISA, CISM</b></div></div>`
- const fee=`<div class="total"><strong>${price()}</strong><span>1 yıl için tek ödeme<br>Otomatik yenileme yok</span></div><p class="renew-note">İkinci yıldan itibaren <b>%70 indirimle yılda ${price(data.renewal)}</b></p>`
+ const aiOffer=!data.aiEnabled?"":`<div class="ai-offer">${mascot('study')}<div><span>15 Ocak’tan itibaren</span><strong>Sınırsız Kilit Kafa AI kullanımı</strong><p>“Sahada öğrendiklerimi Kilit Kafa’ya öğrettim. Vaka çözerken sorularını ona da sorabileceksin.”</p><b>Volkan Güler · CISA, CISM</b></div></div>`
+ const fee=data.amount==null?"":`<div class="total"><strong>${price()}</strong><span>1 yıl için tek ödeme<br>Otomatik yenileme yok</span></div><p class="renew-note">İkinci yıldan itibaren <b>%70 indirimle yılda ${price(data.renewal)}</b></p>`
  show(planning?meetingLabel:data.profile?.renew?'Erişimini bir yıl yenile':'Tüm bootcamp’lere yıllık erişim',fee+(planning?'<p class="meeting-copy">Bir yıl boyunca Zoom’da sınırsız birebir görüşebiliriz. Kaydın tamamlandığında takvimden sana uygun gün ve saati seçebilirsin.</p>':'')+aiOffer+'<ul>'+list.filter(Boolean).map(t=>'<li>'+ic('done')+t+'</li>').join('')+'</ul><p class="admission '+state+'">'+note[state]+'</p>'+trialNote()+'<button id="purchase" class="btn">'+(data.mode==='closed'?'Kayıtlar kapalı':label[state])+ic('arrow')+'</button>'+(state==='declined'?'':'<button class="switch">'+(data.profile?'Kapat':'Başvuru hesabıma giriş yap')+'</button>'))
  if(data.mode==='showcase'){
   const btn=$('#purchase')
   $('.switch').remove()
   $('.admission').textContent='Öğrenci kabulü uygunluk değerlendirmesine bağlıdır.'
-  if(data.kilit){
+  if(!data.aiEnabled||data.amount==null){btn.remove()}else if(data.kilit){
    btn.replaceWith(kilitOffer())
   }else{
    btn.innerHTML='Kilit Kafa’dan sürprizini al '+ic('arrow')
@@ -562,7 +562,7 @@ function route(){
  const join=['programlar','bootcampler','kurumsal'].includes(tab)
  const headerAction=$('#access')
  headerAction.hidden=!!data.access
- headerAction.innerHTML=join?'Bekleme listesi '+ic('arrow'):'Tümüne eriş <span>'+price()+'</span>'
+ headerAction.innerHTML=join?'Bekleme listesi '+ic('arrow'):data.amount==null?'Tümüne eriş':'Tümüne eriş <span>'+price()+'</span>'
  headerAction.setAttribute('aria-haspopup','dialog')
  headerAction.onclick=()=>{navOpen(false);if(join)openWaitlist();else pay(target)}
  if(path==='kurumsal')corporate()
@@ -611,8 +611,14 @@ async function load(){
 }
 setupEntryMotion()
 load().then(()=>{
- setupKilit()
- offerWaitlist()
+ if(data.aiEnabled) setupKilit()
+ else {
+  openKilit=setKilitContext=kilitReact=kilitOpened=()=>false
+  const style=document.createElement('style')
+  style.textContent='.ask-kilit,#end-kilit,#kilit,.ai-offer{display:none!important}'
+  document.head.append(style)
+ }
+ if(!data.popup)offerWaitlist()
  window.onhashchange=()=>{dialog.close();route();revealRoute()}
  route()
  revealRoute()

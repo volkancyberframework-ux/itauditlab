@@ -389,7 +389,7 @@ function setupKilit(){
   $('.k-notice').hidden=!verified&&!pin.disabled
   $('.k-notice').textContent=verified?'Önizlemede soruların taslak olarak kalır.':'E-postanı doğrula, sürprizini aç.'
   check.hidden=verified
-  $('.k-benefit').replaceChildren(...(verified?[kilitOffer()]:[]))
+  $('.k-benefit').replaceChildren(...(verified&&!data.kilit.hidden?[kilitOffer()]:[]))
   $('.k-compose').hidden=$('.k-tools button').hidden=!verified
   place()
  }

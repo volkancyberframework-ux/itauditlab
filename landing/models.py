@@ -399,6 +399,11 @@ from .chip_models import ChipRequestRound, ChipParticipationRequest
 
 class AcademyOffer(models.Model):
     """Independent of historical bootcamp prices and student entitlements."""
+    maintenance = models.BooleanField('Bakım ekranı (belirsiz ise takvim)', null=True, blank=True)
+    price_visible = models.BooleanField('Fiyatı göster',default=True)
+    popup_enabled = models.BooleanField('Kontenjan duyurusunu göster',default=True)
+    popup_text = models.CharField('Duyuru metni',max_length=400,default="Ekim 2027’ye kadar tüm kontenjanlar dolmuştur.")
+    ai_enabled = models.BooleanField('Kilit Kafa açık',default=True)
     first_year_usd = models.PositiveIntegerField(
         'Yıllık paket fiyatı (USD)', default=1799,
         validators=[MinValueValidator(2), MaxValueValidator(999999)],
@@ -425,3 +430,19 @@ class KilitChallenge(models.Model):
     attempts = models.PositiveSmallIntegerField(default=0)
     token = models.CharField(max_length=64)
     verified_at = models.DateTimeField(null=True, blank=True, db_index=True)
+
+
+class LessonAsk(models.Model):
+    user = models.ForeignKey('core.CustomUser',on_delete=models.CASCADE)
+    course = models.ForeignKey('core.Course',on_delete=models.CASCADE)
+    created = models.DateTimeField(auto_now_add=True,db_index=True)
+    question = models.CharField(max_length=600)
+    status = models.CharField(max_length=40)
+    class Meta:
+        verbose_name_plural = 'Kilit Kafa · Günlük sorular'
+
+class LessonBan(models.Model):
+    user = models.OneToOneField('core.CustomUser',on_delete=models.CASCADE)
+    created = models.DateTimeField(auto_now_add=True)
+    class Meta:
+        verbose_name_plural = 'Kilit Kafa · AI engelleri (silerek kaldır)'

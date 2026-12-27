@@ -1,0 +1,8 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<h1>CISA · 1A–5B</h1>
+<p>{{ result }}</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+<input type="file" required name="bank" accept=".json">
+<button type="submit">1.000 soruyu doğrula ve yükle</button></form>
+{% endblock %}

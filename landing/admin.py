@@ -170,3 +170,42 @@ class AcademyOfferAdmin(admin.ModelAdmin):
 
     def get_changeform_initial_data(self, request):
         return {'first_year_usd': 1799}
+
+    list_display = ('__str__','maintenance','price_visible','popup_enabled','ai_enabled')
+    list_editable = ('maintenance','price_visible','popup_enabled','ai_enabled')
+
+    def get_urls(self):
+        from django.urls import path
+        from .bank import upload
+        from django.http import HttpResponseForbidden, HttpResponseRedirect
+        from django.views.decorators.http import require_POST
+        from django.db import transaction
+        @require_POST
+        @transaction.atomic
+        def toggle(request):
+            if not self.has_change_permission(request):
+                return HttpResponseForbidden()
+            offer = AcademyOffer.objects.select_for_update().first()
+            offer.ai_enabled = not offer.ai_enabled
+            offer.save(update_fields=['ai_enabled'])
+            self.log_change(request,offer,'Kilit Kafa '+str(offer.ai_enabled))
+            return HttpResponseRedirect('../')
+        return [path('toggle/', self.admin_site.admin_view(toggle)),path('cisa/', self.admin_site.admin_view(upload))]+super().get_urls()
+
+from .models import LessonAsk,LessonBan
+
+@admin.register(LessonAsk)
+class AskAdmin(admin.ModelAdmin):
+    list_display = ('created','user','course','question','status')
+    date_hierarchy = 'created'
+    list_filter = ('created','status','course')
+    search_fields = ('user__email','question')
+    def has_add_permission(self,request):
+        return False
+    def has_change_permission(self,request,obj=None):
+        return False
+
+@admin.register(LessonBan)
+class BanAdmin(admin.ModelAdmin):
+    list_display = ('user','created')
+    raw_id_fields = ('user',)

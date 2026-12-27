@@ -28,8 +28,8 @@
       <div class="maintenance-notice">
         <span class="maintenance-dot" aria-hidden="true"></span>
         <h1 id="maintenance-title">Güncelleme yapılmaktadır.</h1>
-        <p>Web sitemiz 1 Ocak 2027 tarihinde tekrar açılacaktır. Bootcamp programlarımızı aşağıda inceleyebilirsiniz.</p>
-        <p class="maintenance-capacity">Önemli Not: Ekim 2027'ye kadar tüm kontenjanlar dolmuştur.</p>
+        <p>{% if controls.maintenance == None %}Web sitemiz 1 Ocak 2027 tarihinde tekrar açılacaktır.{% endif %} Bootcamp programlarımızı aşağıda inceleyebilirsiniz.</p>
+        {% if controls.popup_enabled %}<p class="maintenance-capacity">Önemli Not: {{ controls.popup_text }}</p>{% endif %}
         <p>İlginiz için teşekkür ederim.</p>
       </div>
     </section>

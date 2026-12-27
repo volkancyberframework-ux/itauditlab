@@ -7,7 +7,15 @@ from django.http import JsonResponse
 from django.utils import timezone
 
 
+def controls():
+    from .models import AcademyOffer
+    return AcademyOffer.objects.first() or AcademyOffer()
+
+
 def site_update_active():
+    override = controls().maintenance
+    if override is not None:
+        return override
     return settings.SITE_UPDATE_UNTIL is not None and timezone.localdate() < settings.SITE_UPDATE_UNTIL
 
 
