@@ -176,7 +176,7 @@ class AcademyOfferAdmin(admin.ModelAdmin):
 
     def get_urls(self):
         from django.urls import path
-        from .bank import upload
+        from .bank import upload, grc_upload
         from django.http import HttpResponseForbidden, HttpResponseRedirect
         from django.views.decorators.http import require_POST
         from django.db import transaction
@@ -190,4 +190,4 @@ class AcademyOfferAdmin(admin.ModelAdmin):
             offer.save(update_fields=['ai_enabled'])
             self.log_change(request,offer,'Kilit Kafa '+str(offer.ai_enabled))
             return HttpResponseRedirect('../')
-        return [path('toggle/', self.admin_site.admin_view(toggle)),path('cisa/', self.admin_site.admin_view(upload))]+super().get_urls()
+        return [path('grc/',self.admin_site.admin_view(grc_upload)),path('toggle/', self.admin_site.admin_view(toggle)),path('cisa/', self.admin_site.admin_view(upload))]+super().get_urls()
