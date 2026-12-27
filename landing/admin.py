@@ -191,21 +191,3 @@ class AcademyOfferAdmin(admin.ModelAdmin):
             self.log_change(request,offer,'Kilit Kafa '+str(offer.ai_enabled))
             return HttpResponseRedirect('../')
         return [path('toggle/', self.admin_site.admin_view(toggle)),path('cisa/', self.admin_site.admin_view(upload))]+super().get_urls()
-
-from .models import LessonAsk,LessonBan
-
-@admin.register(LessonAsk)
-class AskAdmin(admin.ModelAdmin):
-    list_display = ('created','user','course','question','status')
-    date_hierarchy = 'created'
-    list_filter = ('created','status','course')
-    search_fields = ('user__email','question')
-    def has_add_permission(self,request):
-        return False
-    def has_change_permission(self,request,obj=None):
-        return False
-
-@admin.register(LessonBan)
-class BanAdmin(admin.ModelAdmin):
-    list_display = ('user','created')
-    raw_id_fields = ('user',)

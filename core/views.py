@@ -344,7 +344,9 @@ def course_single(request, pk):
 
     # Flags for template
     can_access_test = True if not is_test else True  # passed above
+    from landing.enrollment import controls
     return render(request, "course-single.html", {
+        "buddy_enabled": controls().ai_enabled,
         "course": course,
         "sections": sections,
         "faqs": faqs,

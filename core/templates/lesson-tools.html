@@ -1,0 +1,27 @@
+{% load static %}
+{% if buddy_enabled %}
+<aside id="lesson-buddy" hidden style="position:fixed;right:16px;bottom:18px;z-index:1030;display:none;align-items:end;max-width:calc(100vw - 32px);gap:6px">
+  <div id="buddy-note" style="background:#10243d;color:white;padding:16px 30px 16px 16px;border-radius:18px 18px 3px 18px;box-shadow:0 6px 30px #00153030;position:relative;width:218px;font-size:14px;line-height:1.5">
+    <button type="button" aria-label="Kilit Kafa’yı gizle" style="position:absolute;right:4px;top:4px;background:none;color:white;border:0;font-size:20px">×</button>
+    <strong style="color:#70efcd">Kilit Kafa</strong><br>Şimdilik sadece kurumsal müşterilerle çalışıyorum. Yakında seninleyim!
+  </div>
+  <button type="button" aria-label="Kilit Kafa mesajı" title="Sağ tıklayarak gizle" style="background:none;border:none;padding:0"><img width="68" src="{% static 'grc-akademi-v1/ai-kilit.png' %}" alt=""></button>
+</aside>
+<button hidden type="button" id="restore-buddy" class="btn btn-sm btn-outline-secondary mb-3">Kilit Kafa’yı göster</button>
+<script>
+(()=>{
+ const buddy=document.querySelector('#lesson-buddy'),restore=document.querySelector('#restore-buddy'),note=document.querySelector('#buddy-note'),key='hideKilit:{{ request.user.pk }}'
+ function hide(value){
+  buddy.hidden=value;buddy.style.display=value?'none':'flex';restore.hidden=!value
+  try{localStorage.setItem(key,value?'1':'0')}catch{}
+ }
+ let hidden=false
+ try{hidden=localStorage.getItem(key)==='1'}catch{}
+ hide(hidden)
+ buddy.oncontextmenu=e=>{e.preventDefault();hide(true)}
+ note.querySelector('button').onclick=()=>hide(true)
+ buddy.lastElementChild.onclick=()=>note.hidden=!note.hidden
+ restore.onclick=()=>{note.hidden=false;hide(false)}
+})()
+</script>
+{% endif %}

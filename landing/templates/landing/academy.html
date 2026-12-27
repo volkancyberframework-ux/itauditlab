@@ -66,8 +66,4 @@
 </footer>
 <dialog aria-labelledby="dialog-title"><button class="close" aria-label="Kapat">×</button><div id="window"></div><p role="status" id="status"></p></dialog>
 <script src="{% static 'grc-akademi-v1/studio.js' %}"></script>
-<script src="{% static 'grc-akademi-v1/academy.js' %}"></script>{% if controls.popup_enabled %}
-<dialog id="capacity" aria-labelledby="capacityTitle" style="max-width:min(92vw,470px);padding:2rem;border-radius:20px;overflow-wrap:anywhere">
-<h2 id="capacityTitle">Kontenjan bilgisi</h2><p>{{ controls.popup_text }}</p>
-<button class="btn" onclick="this.closest('dialog').close()">Tamam</button></dialog>
-<script>document.getElementById('capacity').showModal()</script>{% endif %}</body></html>
+<script src="{% static 'grc-akademi-v1/academy.js' %}"></script>{% include 'landing/capacity.html' %}</body></html>

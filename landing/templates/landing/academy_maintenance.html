@@ -54,5 +54,5 @@
     </section>
   </main>
   <footer class="maintenance-footer"><div class="shell"><small>© {% now "Y" %} GRC Ustası</small><a href="{% url 'landing:legal' 'kvkk' %}">KVKK Aydınlatma</a><a href="{% url 'landing:legal' 'gizlilik' %}">Gizlilik</a><a href="{% url 'login' %}">Öğrenci girişi</a></div></footer>
-</body>
+{% include 'landing/capacity.html' %}</body>
 </html>
