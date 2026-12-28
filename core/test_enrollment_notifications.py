@@ -125,3 +125,30 @@ class EnrollmentNotificationTests(TransactionTestCase):
         self.assertEqual(restore_access_history(apps,SimpleNamespace(connection=connection)),0)
         self.assertFalse(Enrollment.objects.filter(user=self.user,course=self.course).exists())
         post.assert_not_called()
+
+    @patch('core.enrollment_notifications.requests.post')
+    def test_student_receipt(self, post):
+        from django.core import mail
+        from landing.models import AcademyOffer
+        offer = AcademyOffer.objects.first() or AcademyOffer()
+        offer.enrollment_email_body = 'Güncel metin <örnek>'
+        offer.save()
+        with transaction.atomic():
+            item=Enrollment.objects.create(user=self.user,course=self.course,is_automatic=True)
+            item.is_automatic=False
+            item.save(update_fields=['is_automatic'])
+            self.assertFalse(mail.outbox)
+        item.save()
+        self.assertEqual(len(mail.outbox),1)
+        message=mail.outbox[0]
+        self.assertEqual(message.to,[self.user.email])
+        self.assertIn(self.course.turkish_name,message.subject)
+        self.assertIn(f'/course-single/{self.course.pk}/',message.body)
+        self.assertIn('Güncel metin &lt;örnek&gt;',message.alternatives[0][0])
+        item.is_archived=True
+        item.save()
+        offer.enrollment_email_enabled=False
+        offer.save()
+        item.is_archived=False
+        item.save()
+        self.assertEqual(len(mail.outbox),1)

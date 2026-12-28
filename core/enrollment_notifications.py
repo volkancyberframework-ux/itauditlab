@@ -25,6 +25,11 @@ def send_committed_notification(enrollment_id, user_id, course_id, using):
             return
         logger.info('enrollment_committed enrollment_id=%s user_id=%s course_id=%s database=%s',
                     enrollment_id, user_id, course_id, using)
+        if not enrollment.restored_from_access and enrollment.user.email and enrollment.user.is_active:
+            try:
+                send_student_receipt(enrollment,using)
+            except Exception as exc:
+                logger.error('enrollment_email_failed enrollment_id=%s error=%s',enrollment_id,type(exc).__name__)
         token = getattr(settings, 'TELEGRAM_BOT_TOKEN', '')
         chat_id = getattr(settings, 'TELEGRAM_CHAT_ID', '')
         if not token or not chat_id:
@@ -47,3 +52,33 @@ def send_committed_notification(enrollment_id, user_id, course_id, using):
         # A delivery failure must never undo a committed student enrollment.
         logger.exception('enrollment_notification_failed enrollment_id=%s user_id=%s course_id=%s',
                          enrollment_id, user_id, course_id)
+
+
+def send_student_receipt(enrollment,using):
+    from html import escape
+    from django.core.mail import EmailMultiAlternatives, get_connection
+    from django.urls import reverse
+    from django.utils.html import linebreaks
+    from landing.models import AcademyOffer
+    from .program_automation import _display_name, _email_shell, _from_email
+
+    config = AcademyOffer.objects.using(using).first() or AcademyOffer()
+    if not config.enrollment_email_enabled:
+        return
+    user, course = enrollment.user, enrollment.course
+    name = _display_name(user)
+    title = ' '.join((course.turkish_name or course.english_name or str(course)).split())
+    subject = f'Ders kaydınız tamamlandı · {title}'
+    url = 'https://www.grcustasi.com'+reverse('course_single',args=[course.pk])
+    body = config.enrollment_email_body.strip()
+    intro = f'“{title}” dersine kaydınız tamamlandı.'
+    text = f'Merhaba {name},\n\n{intro}\n\n{body}\n\nDerse git — {url}\n\nİyi çalışmalar,\nVolkan Güler\nGRC Ustası'
+    content = (f'<p>{escape(intro)}</p>'+linebreaks(body, autoescape=True)
+               +f'<p><a style="display:inline-block;padding:12px 20px;background:#1d4ed8;color:white;border-radius:8px;text-decoration:none" href="{url}">Derse git</a></p>')
+    html = _email_shell('Ders kaydınız tamamlandı',name,content).replace(
+        'eğitim programındaki ilerleme planına göre','ders kaydınız üzerine')
+    message = EmailMultiAlternatives(subject,text,_from_email(),[user.email.strip()],
+        reply_to=['volkan@grcustasi.com'],connection=get_connection(timeout=8))
+    message.attach_alternative(html,'text/html')
+    if message.send()!=1:
+        raise RuntimeError('Delivery not accepted')

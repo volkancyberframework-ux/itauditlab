@@ -400,6 +400,15 @@ from .chip_models import ChipRequestRound, ChipParticipationRequest
 class AcademyOffer(models.Model):
     """Independent of historical bootcamp prices and student entitlements."""
     maintenance = models.BooleanField('Bakım ekranı (belirsiz ise takvim)', null=True, blank=True)
+    enrollment_email_enabled = models.BooleanField('Ders kaydında öğrenciye e-posta gönder',default=True)
+    enrollment_email_body = models.TextField(
+        'Ders kayıt e-postası metni',
+        help_text='Öğrencinin adı, ders adı, ders bağlantısı ve imza otomatik eklenir. Paragrafları boş satırla ayırın.',
+        default="""Önce ders videosunu izleyin. Ardından ders eklerini inceleyin ve eklerde belirtilen çalışmaları tamamlayın.
+
+Programdan en iyi şekilde yararlanmak için çalışırken aklınıza takılan soruları ve desteğe ihtiyaç duyduğunuz konuları not alın. Bu konuları birebir görüşmemizde birlikte ele alabiliriz.
+
+Görüşme planlamak için ders sayfasındaki “Volkan’a Sor” düğmesini kullanın. Takvimde size uygun bir saat bulamazsanız tercih ettiğiniz tarih ve saati e-posta veya telefon yoluyla bana iletin. Birlikte uygun bir zaman belirleyelim.""")
     price_visible = models.BooleanField('Fiyatı göster',default=True)
     popup_enabled = models.BooleanField('Kontenjan duyurusunu göster',default=True)
     popup_text = models.CharField('Duyuru metni',max_length=400,default="Ekim 2027’ye kadar tüm kontenjanlar dolmuştur.")

@@ -1,27 +1,87 @@
 {% load static %}
 {% if buddy_enabled %}
-<aside id="lesson-buddy" hidden style="position:fixed;right:16px;bottom:18px;z-index:1030;display:none;align-items:end;max-width:calc(100vw - 32px);gap:6px">
-  <div id="buddy-note" style="background:#10243d;color:white;padding:16px 30px 16px 16px;border-radius:18px 18px 3px 18px;box-shadow:0 6px 30px #00153030;position:relative;width:218px;font-size:14px;line-height:1.5">
-    <button type="button" aria-label="Kilit Kafa’yı gizle" style="position:absolute;right:4px;top:4px;background:none;color:white;border:0;font-size:20px">×</button>
-    <strong style="color:#70efcd">Kilit Kafa</strong><br>Şimdilik sadece kurumsal müşterilerle çalışıyorum. Yakında seninleyim!
-  </div>
-  <button type="button" aria-label="Kilit Kafa mesajı" title="Sağ tıklayarak gizle" style="background:none;border:none;padding:0"><img width="68" src="{% static 'grc-akademi-v1/ai-kilit.png' %}" alt=""></button>
+<style>
+#lesson-buddy{position:fixed;right:18px;bottom:18px;z-index:1030;width:clamp(62px,8vw,90px)}
+#lesson-buddy [hidden],#lesson-buddy[hidden],#restore-buddy[hidden]{display:none!important}
+#buddy-grip{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:grab;touch-action:none;user-select:none;-webkit-touch-callout:none}
+#buddy-grip:active{cursor:grabbing}
+#buddy-grip img{display:block;width:100%;aspect-ratio:1;object-fit:contain;pointer-events:none;filter:drop-shadow(0 7px 6px #00183533);transform-origin:50% 85%;animation:buddyHover 3.3s ease-in-out infinite}
+#buddy-grip b{position:absolute;right:3%;bottom:3%;padding:2px 7px;border-radius:12px;color:#83f4dc;background:#10243d;font:700 12px system-ui}
+#buddy-note{position:absolute;bottom:100%;right:0;background:#10243d;color:white;padding:15px 31px 15px 16px;border-radius:17px;box-shadow:0 6px 30px #00153030;width:min(230px,calc(100vw - 24px));font:14px/1.5 system-ui;overflow-wrap:anywhere}
+#buddy-note button{position:absolute;right:3px;top:2px;background:none;color:white;border:0;font-size:21px}
+@keyframes buddyHover{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){#buddy-grip img{animation:none}}
+</style>
+<aside id="lesson-buddy" hidden>
+ <div id="buddy-note">
+  <button type="button" aria-label="Kilit Kafa’yı gizle">×</button>
+  <strong style="color:#70efcd">Kilit Kafa</strong><br>Şimdilik sadece kurumsal müşterilerle çalışıyorum. Yakında seninleyim!
+ </div>
+ <button type="button" id="buddy-grip" aria-controls="buddy-note" aria-expanded="true" aria-label="Kilit Kafa mesajı" title="Sürükle veya yön tuşlarıyla taşı. Sağ tıklayarak gizle.">
+  <img draggable="false" src="{% static 'grc-akademi-v1/ai-kilit.png' %}" alt=""><b>AI</b>
+ </button>
 </aside>
 <button hidden type="button" id="restore-buddy" class="btn btn-sm btn-outline-secondary mb-3">Kilit Kafa’yı göster</button>
 <script>
 (()=>{
  const buddy=document.querySelector('#lesson-buddy'),restore=document.querySelector('#restore-buddy'),note=document.querySelector('#buddy-note'),key='hideKilit:{{ request.user.pk }}'
- function hide(value){
-  buddy.hidden=value;buddy.style.display=value?'none':'flex';restore.hidden=!value
-  try{localStorage.setItem(key,value?'1':'0')}catch{}
+ const grip=document.querySelector('#buddy-grip'),img=grip.querySelector('img')
+ const poses=[img.src,"{% static 'grc-akademi-v1/ai-kilit-kutla.png' %}","{% static 'grc-akademi-v1/ai-kilit-oku.png' %}","{% static 'grc-akademi-v1/ai-kilit-incele.png' %}"]
+ document.body.append(buddy)
+ let pos=[1,1],drag=null,moved=false,pose=0
+ const clamp=(v,max)=>Math.min(Math.max(0,v),Math.max(0,max))
+ function place(x,y){
+  if(buddy.hidden)return
+  const w=Math.max(1,innerWidth-buddy.offsetWidth-32),h=Math.max(1,innerHeight-buddy.offsetHeight-36)
+  if(x!=null)pos=[clamp(x-16,w)/w,clamp(y-18,h)/h]
+  const left=16+pos[0]*w,top=18+pos[1]*h
+  Object.assign(buddy.style,{left:left+'px',top:top+'px',right:'auto',bottom:'auto'})
+  const side=left+buddy.offsetWidth+10
+  const nx=side+note.offsetWidth<=innerWidth-12?side:left-note.offsetWidth-10>=12?left-note.offsetWidth-10:clamp(left-70,innerWidth-note.offsetWidth-24)+12
+  const ny=nx>=side||nx+note.offsetWidth<=left?top+buddy.offsetHeight-note.offsetHeight:top>note.offsetHeight+24?top-note.offsetHeight-15:top+buddy.offsetHeight+8
+  note.style.left=nx-left+'px';note.style.top=clamp(ny-10,innerHeight-note.offsetHeight-20)+10-top+'px';note.style.bottom='auto'
  }
+ function save(){try{localStorage.setItem(key+'Pos',JSON.stringify(pos))}catch{}}
+ function hide(value){
+  buddy.hidden=value;restore.hidden=!value
+  try{localStorage.setItem(key,value?'1':'0')}catch{}
+  place()
+ }
+ function bubble(show){note.hidden=!show;grip.setAttribute('aria-expanded',String(show));place()}
  let hidden=false
- try{hidden=localStorage.getItem(key)==='1'}catch{}
+ try{
+  hidden=localStorage.getItem(key)==='1'
+  const p=JSON.parse(localStorage.getItem(key+'Pos'))
+  if(Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(v)&&v>=0&&v<=1))pos=p
+ }catch{}
  hide(hidden)
  buddy.oncontextmenu=e=>{e.preventDefault();hide(true)}
  note.querySelector('button').onclick=()=>hide(true)
- buddy.lastElementChild.onclick=()=>note.hidden=!note.hidden
- restore.onclick=()=>{note.hidden=false;hide(false)}
+ restore.onclick=()=>{hide(false);bubble(true)}
+ grip.onpointerdown=e=>{
+  if(e.button!==0||!e.isPrimary)return
+  moved=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:buddy.offsetLeft,top:buddy.offsetTop}
+  grip.setPointerCapture(e.pointerId)
+ }
+ grip.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId)return
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+  if(!moved&&Math.hypot(dx,dy)<5)return
+  moved=true;place(drag.left+dx,drag.top+dy)
+ }
+ grip.onlostpointercapture=()=>{drag=null;save()}
+ grip.onclick=e=>{if(!moved||!e.detail)bubble(note.hidden);moved=false}
+ grip.onkeydown=e=>{
+  const delta={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key]
+  if(!delta)return
+  e.preventDefault();place(buddy.offsetLeft+delta[0],buddy.offsetTop+delta[1]);save()
+ }
+ window.addEventListener('resize',()=>place())
+ setInterval(()=>{
+  if(!document.hidden&&!buddy.hidden&&!drag&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   pose=(pose+1)%poses.length;img.src=poses[pose]
+  }
+ },5500)
 })()
 </script>
 {% endif %}
