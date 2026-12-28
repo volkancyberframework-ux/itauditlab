@@ -20,7 +20,7 @@ class StudentEntryTests(TestCase):
                 for copy in ("Tüm program kontenjanlarım dolmuştur.", "Gösterdiğiniz ilgi için teşekkür ederim.",
                              "Platformu ve iş birliklerimizi geliştirmek için çalışıyoruz.",
                              "Yeni projelerimi YouTube kanalım üzerinden takip edebilirsiniz.",
-                             "GRC <b>Ustası</b>", "Kilit <b>Kafa</b>", "kilit-kafa-channel", "grc-ustasi-logo-160",
+                             "GRC <b>Ustası</b>", "Kilit <b>Kafa</b>", "kilit-kafa-channel", "volkan-kilit.svg",
                              "Kilit Kafa YouTube kanalı", "Öğrenci girişi", f'href="{reverse("login")}"',
                              "https://www.youtube.com/channel/UCki5h5npPunCWXENktDcNBA"):
                     self.assertContains(page, copy, count=1)

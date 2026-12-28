@@ -608,7 +608,9 @@ def dashboard_student(request):
 
     from .program_dashboard import student_program_calendar
 
+    from landing.enrollment import controls
     return render(request, 'dashboard-student.html', {
+        'buddy_enabled': controls().ai_enabled,
         'courses': courses,
         'enrolled_courses': enrolled_courses,
         'enrolled_course_ids': enrolled_course_ids,

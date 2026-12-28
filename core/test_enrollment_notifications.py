@@ -3,7 +3,13 @@ from datetime import timedelta
 from django.contrib.auth import get_user_model
 from django.db import transaction
 from django.test import TransactionTestCase, override_settings
-from .models import Course, Enrollment
+from .models import Course, Enrollment, EnrollmentDelivery
+from .enrollment_notifications import process_one
+
+
+def drain():
+    while process_one():
+        pass
 
 
 @override_settings(TELEGRAM_BOT_TOKEN='test-token', TELEGRAM_CHAT_ID='test-chat')
@@ -20,6 +26,7 @@ class EnrollmentNotificationTests(TransactionTestCase):
                 post.assert_not_called()
                 raise ValueError('rollback')
         self.assertFalse(Enrollment.objects.exists())
+        self.assertFalse(EnrollmentDelivery.objects.exists())
         post.assert_not_called()
 
     @patch('core.enrollment_notifications.requests.post')
@@ -139,8 +146,10 @@ class EnrollmentNotificationTests(TransactionTestCase):
             item.save(update_fields=['is_automatic'])
             self.assertFalse(mail.outbox)
         item.save()
+        drain()
         self.assertEqual(len(mail.outbox),1)
         message=mail.outbox[0]
+        self.assertIn("-webkit-text-fill-color:#ffffff",message.alternatives[0][0])
         self.assertEqual(message.to,[self.user.email])
         self.assertIn(self.course.turkish_name,message.subject)
         self.assertIn(f'/course-single/{self.course.pk}/',message.body)
@@ -151,4 +160,32 @@ class EnrollmentNotificationTests(TransactionTestCase):
         offer.save()
         item.is_archived=False
         item.save()
+        drain()
         self.assertEqual(len(mail.outbox),1)
+
+    @patch('core.enrollment_notifications.requests.post')
+    @patch('core.enrollment_notifications.send_student_receipt')
+    def test_only_email_waits_for_worker(self, receipt, post):
+        from django.utils import timezone
+        receipt.side_effect = TimeoutError()
+        Enrollment.objects.create(user=self.user, course=self.course)
+        receipt.assert_not_called()
+        post.assert_called_once()
+        drain()
+        job = EnrollmentDelivery.objects.get()
+        self.assertEqual(job.attempts, 1)
+        self.assertGreater(job.due, timezone.now())
+        receipt.side_effect = None
+        EnrollmentDelivery.objects.update(due=timezone.now())
+        drain()
+        self.assertEqual(receipt.call_count, 2)
+        post.assert_called_once()
+        self.assertFalse(EnrollmentDelivery.objects.exists())
+
+    @patch('core.enrollment_notifications.requests.post')
+    def test_cancel_pending_on_archive(self, post):
+        item = Enrollment.objects.create(user=self.user, course=self.course)
+        item.is_archived = True
+        item.save()
+        self.assertFalse(EnrollmentDelivery.objects.exists())
+        post.assert_called_once()

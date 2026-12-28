@@ -193,7 +193,7 @@ class LandingTests(TestCase):
     def test_login_and_student_shell_use_only_grc_ustasi_branding(self):
         login_response = self.client.get(reverse('login'))
         self.assertContains(login_response, 'GRC Ustası | Öğrenci Girişi')
-        self.assertContains(login_response, 'img/grc-ustasi-logo.png')
+        self.assertContains(login_response, 'grc-akademi-v1/volkan-kilit.svg')
         self.assertNotContains(login_response, 'Siberkobi', html=False)
 
         user = get_user_model().objects.create_user(
@@ -202,7 +202,7 @@ class LandingTests(TestCase):
         self.client.force_login(user)
         dashboard_response = self.client.get(reverse('dashboard_student'))
         self.assertContains(dashboard_response, 'GRC Ustası | Öğrenci Platformu')
-        self.assertContains(dashboard_response, 'img/grc-ustasi-logo.png')
+        self.assertContains(dashboard_response, 'grc-akademi-v1/volkan-kilit.svg')
         self.assertNotContains(dashboard_response, 'Siberkobi', html=False)
 
     def test_authenticated_login_page_redirects_without_logging_user_out(self):

@@ -28,7 +28,7 @@ def _email_shell(title, name, content):
 <html lang="tr"><body style="margin:0;background:#f3f6fb;font-family:Arial,sans-serif;color:#172033">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center" style="padding:32px 12px">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(20,35,70,.10)">
-<tr><td style="padding:28px 34px;background:#111d3b;color:#fff"><div style="font-size:13px;letter-spacing:1.5px;color:#7dd3fc">GRC USTASI</div><h1 style="font-size:25px;margin:8px 0 0">{html.escape(title)}</h1></td></tr>
+<tr><td bgcolor="#111d3b" style="padding:28px 34px;background-color:#111d3b;background-image:linear-gradient(#111d3b,#111d3b);color:#ffffff"><div style="font-size:13px;letter-spacing:1.5px;color:#9fe6ff!important;-webkit-text-fill-color:#9fe6ff">GRC USTASI</div><h1 style="font-size:25px;margin:8px 0 0;color:#ffffff!important;-webkit-text-fill-color:#ffffff">{html.escape(title)}</h1></td></tr>
 <tr><td style="padding:32px 34px"><p style="font-size:17px;margin-top:0">Merhaba {html.escape(name)},</p>{content}
 <p style="margin:28px 0 0">İyi çalışmalar,<br><strong>Volkan Güler</strong><br>GRC Ustası</p></td></tr>
 <tr><td style="padding:18px 34px;background:#f8fafc;color:#64748b;font-size:12px">Bu e-posta eğitim programındaki ilerleme planına göre otomatik gönderildi.</td></tr>

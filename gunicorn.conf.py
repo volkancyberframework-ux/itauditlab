@@ -31,3 +31,15 @@ def when_ready(server):
 def on_exit(server):
     from itaudit.console_runtime import stop
     stop(server)
+
+
+def post_worker_init(worker):
+    from core.enrollment_notifications import start_worker
+    worker.enrollment_delivery = start_worker()
+
+
+def worker_exit(server, worker):
+    if hasattr(worker, 'enrollment_delivery'):
+        stop, thread = worker.enrollment_delivery
+        stop.set()
+        thread.join(timeout=12)

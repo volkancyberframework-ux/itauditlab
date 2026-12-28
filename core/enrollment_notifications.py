@@ -1,6 +1,11 @@
 """Notify only after a student's enrollment has actually committed."""
 import logging
 from functools import partial
+from datetime import timedelta
+from threading import Event, Thread
+from django.db import connections, close_old_connections
+from django.utils import timezone
+from .models import EnrollmentDelivery
 import requests
 from django.conf import settings
 from django.db import transaction
@@ -25,11 +30,6 @@ def send_committed_notification(enrollment_id, user_id, course_id, using):
             return
         logger.info('enrollment_committed enrollment_id=%s user_id=%s course_id=%s database=%s',
                     enrollment_id, user_id, course_id, using)
-        if not enrollment.restored_from_access and enrollment.user.email and enrollment.user.is_active:
-            try:
-                send_student_receipt(enrollment,using)
-            except Exception as exc:
-                logger.error('enrollment_email_failed enrollment_id=%s error=%s',enrollment_id,type(exc).__name__)
         token = getattr(settings, 'TELEGRAM_BOT_TOKEN', '')
         chat_id = getattr(settings, 'TELEGRAM_CHAT_ID', '')
         if not token or not chat_id:
@@ -82,3 +82,54 @@ def send_student_receipt(enrollment,using):
     message.attach_alternative(html,'text/html')
     if message.send()!=1:
         raise RuntimeError('Delivery not accepted')
+
+
+def process_one(using='default'):
+    # An atomic conditional update leases the job without holding locks during SMTP.
+    jobs = EnrollmentDelivery.objects.using(using)
+    now = timezone.now()
+    job = jobs.filter(due__lte=now, attempts__lt=5).order_by('due', 'pk').first()
+    if not job:
+        return False
+    lease = now + timedelta(minutes=5)
+    attempt = job.attempts + 1
+    if not jobs.filter(pk=job.pk, due=job.due, attempts=job.attempts).update(
+            due=lease, attempts=attempt):
+        return True
+    owned = jobs.filter(pk=job.pk, due=lease, attempts=attempt)
+    current = owned.select_related('enrollment__user', 'enrollment__course').first()
+    if not current:
+        return True
+    item = current.enrollment
+    try:
+        if (not item.is_archived and not item.is_automatic and not item.restored_from_access
+                and item.user.is_active and item.user.email):
+            send_student_receipt(item, using)
+    except Exception as exc:
+        owned.update(due=timezone.now()+timedelta(seconds=30 * 2**(attempt-1)))
+        logger.error('enrollment_delivery_failed job=%s attempt=%s error=%s',
+                     job.pk, attempt, type(exc).__name__)
+    else:
+        owned.delete()
+    return True
+
+
+def start_worker():
+    stop = Event()
+
+    def run():
+        try:
+            while not stop.is_set():
+                try:
+                    close_old_connections()
+                    if process_one():
+                        continue
+                except Exception as exc:
+                    logger.error('enrollment_worker_error %s', type(exc).__name__)
+                stop.wait(4)
+        finally:
+            connections.close_all()
+
+    thread = Thread(target=run, name='enrollment-outbox', daemon=True)
+    thread.start()
+    return stop, thread

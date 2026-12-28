@@ -577,6 +577,21 @@ def enrollment_previous_state(sender, instance, using, raw=False, **kwargs):
 
 
 @receiver(post_save, sender=Enrollment)
+def queue_enrollment_email(sender, instance, created, using, raw=False, **kwargs):
+    from django.utils import timezone
+    previous = getattr(instance, '_previous_enrollment_state', None)
+    if raw or (not created and previous is None):
+        return
+    inactive = instance.is_automatic or instance.is_archived
+    jobs = EnrollmentDelivery.objects.using(using)
+    if inactive:
+        if previous and not any(previous):
+            jobs.filter(enrollment=instance).delete()
+    elif (created or any(previous)) and not instance.restored_from_access:
+        jobs.update_or_create(enrollment=instance, defaults={'due': timezone.now(), 'attempts': 0})
+
+
+@receiver(post_save, sender=Enrollment)
 def enrollment_telegram_notification(sender, instance, created, using, raw=False, **kwargs):
     from .enrollment_notifications import schedule_notification
     if raw or instance.is_automatic or instance.is_archived:
@@ -740,3 +755,9 @@ class GRCAnswerKeyDownload(models.Model):
     course = models.ForeignKey(Course, on_delete=models.CASCADE)
     created_at = models.DateTimeField(auto_now_add=True)
     telegram_sent_at = models.DateTimeField(null=True, blank=True, db_index=True)
+
+
+class EnrollmentDelivery(models.Model):
+    enrollment = models.OneToOneField(Enrollment, on_delete=models.CASCADE)
+    due = models.DateTimeField(db_index=True)
+    attempts = models.PositiveSmallIntegerField(default=0)
