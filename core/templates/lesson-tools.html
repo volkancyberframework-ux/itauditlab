@@ -2,6 +2,7 @@
 {% if buddy_enabled %}
 <style>
 #lesson-buddy{position:fixed;right:18px;bottom:18px;z-index:1030;width:clamp(62px,8vw,90px)}
+.student-profile-card #restore-buddy{width:32px;height:32px;font-size:19px;line-height:1}
 #lesson-buddy [hidden],#lesson-buddy[hidden],#restore-buddy[hidden]{display:none!important}
 #buddy-grip{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:grab;touch-action:none;user-select:none;-webkit-touch-callout:none}
 #buddy-grip:active{cursor:grabbing}
@@ -47,7 +48,7 @@
   <span class="k-figure"><img draggable="false" src="{% static 'grc-akademi-v1/ai-kilit.png' %}" alt=""><b>AI</b><span class="k-stars" aria-hidden="true"></span></span>
  </button>
 </aside>
-<button hidden type="button" id="restore-buddy" class="btn btn-sm btn-outline-secondary mb-3">Kilit Kafa’yı göster</button>
+{% if not dashboard_buddy %}<button hidden type="button" id="restore-buddy" class="btn btn-sm btn-outline-secondary mb-3">Kilit Kafa’yı göster</button>{% endif %}
 <script>
 (()=>{
  const buddy=document.querySelector('#lesson-buddy'),restore=document.querySelector('#restore-buddy'),note=document.querySelector('#buddy-note'),key='hideKilit:{{ request.user.pk }}'
