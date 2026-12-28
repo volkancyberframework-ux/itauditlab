@@ -16,8 +16,8 @@ from .models import Enrollment
 logger = logging.getLogger(__name__)
 
 LOCK_MESSAGE = (
-    '60 saniye içinde 3 farklı derse elle kayıt olmayı denediniz. '
-    'Dersleri tamamlayarak ilerlemeliydiniz. Hesabınız 1 saat boyunca pasif olmuştur. '
+    'Son 1 saat içinde 3 farklı derse kayıt oldunuz. '
+    'Hesabınız geçici olarak kilitlendi. '
     '1 saat sonra tekrar giriş yapınız.'
 )
 
@@ -41,23 +41,31 @@ def notify_enrollment_lock(user_id, student_name, until):
         logger.warning("Hızlı kayıt kilidi Telegram bildirimi gönderilemedi (kullanıcı kimliği: %s).", user_id)
 
 
-def register_attempt(user, course):
-    """Record an attempt while the caller holds the user's database row lock."""
-    if user.is_staff or user.is_superuser:
-        return False
-    now = timezone.now()
-    if is_enrollment_locked(user, at=now):
+def enroll_student(user, course):
+    """Called only by student views, inside an atomic block holding the user row."""
+    if is_enrollment_locked(user):
         return True
-    if Enrollment.objects.filter(user=user, course=course, is_automatic=False, is_archived=False).exists():
+    item, created = Enrollment.objects.select_for_update().get_or_create(user=user, course=course)
+    now = timezone.now()
+    if item.is_automatic or item.is_archived:
+        item.is_automatic = False
+        item.is_archived = False
+        item.restored_from_access = False
+        item.enrolled_at = now
+        item.save(update_fields=["is_automatic", "enrolled_at", "is_archived", "restored_from_access"])
+    elif not created:
+        return False
+    if user.is_staff or user.is_superuser:
         return False
 
     timestamp = now.timestamp()
+    # Legacy numeric keys recorded attempts, including unsuccessful requests.
     attempts = {
-        course_id: attempted_at
-        for course_id, attempted_at in user.enrollment_attempt_window.items()
-        if attempted_at > timestamp - 60
+        key: registered_at
+        for key, registered_at in user.enrollment_attempt_window.items()
+        if key.startswith("enrolled:") and registered_at > timestamp - 3600
     }
-    attempts.setdefault(str(course.pk), timestamp)
+    attempts[f"enrolled:{course.pk}"] = timestamp
     if len(attempts) >= 3:
         user.enrollment_locked_until = now + timedelta(hours=1)
         user.enrollment_attempt_window = {}

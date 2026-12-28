@@ -284,6 +284,16 @@ def course_single(request, pk):
     if warning is not None:
         return warning
 
+    if not request.user.is_staff and not request.user.is_superuser:
+        from .enrollment_lock import enrollment_lock_response, enroll_student
+        with transaction.atomic():
+            student = User.objects.select_for_update().get(pk=request.user.pk)
+            if not student.is_active:
+                logout(request)
+                return redirect("login")
+            if enroll_student(student, course):
+                return enrollment_lock_response(request, student.enrollment_locked_until)
+
     if enrollment and not enrollment.orientation_seen:
         show_orientation = True
         enrollment.orientation_seen = True
@@ -299,15 +309,6 @@ def course_single(request, pk):
         first_accessed_at=EvidenceCoalesce("first_accessed_at", Value(accessed_at)),
         last_accessed_at=accessed_at,
     )
-
-    if not request.user.is_staff and not request.user.is_superuser:
-        student_enrollment, _ = Enrollment.objects.get_or_create(user=request.user, course=course)
-        if student_enrollment.is_automatic or student_enrollment.is_archived:
-            student_enrollment.is_automatic = False
-            student_enrollment.is_archived = False
-            student_enrollment.restored_from_access = False
-            student_enrollment.enrolled_at = accessed_at
-            student_enrollment.save(update_fields=["is_automatic", "enrolled_at", "is_archived", "restored_from_access"])
 
     # ---- normal view rendering below (unchanged) ----
     sections_qs = course.sections.annotate(
@@ -546,7 +547,7 @@ def dashboard_student(request):
         course = get_object_or_404(Course, pk=course_id, dashboard_activated=True)
 
         from django.db import transaction
-        from .enrollment_lock import enrollment_lock_response, register_attempt
+        from .enrollment_lock import enrollment_lock_response, enroll_student, is_enrollment_locked
         from .progress_views import guard_response
 
         with transaction.atomic():
@@ -555,7 +556,7 @@ def dashboard_student(request):
             if not user.is_active:
                 logout(request)
                 return redirect("login")
-            if register_attempt(user, course):
+            if is_enrollment_locked(user):
                 return enrollment_lock_response(request, user.enrollment_locked_until)
 
             if not user.can_enroll(course):
@@ -565,13 +566,8 @@ def dashboard_student(request):
             warning = guard_response(request, course)
             if warning is not None:
                 return warning
-            item, _ = Enrollment.objects.get_or_create(user=user, course=course)
-            if item.is_automatic or item.is_archived:
-                item.is_automatic = False
-                item.is_archived = False
-                item.restored_from_access = False
-                item.enrolled_at = timezone.now()
-                item.save(update_fields=["is_automatic", "enrolled_at", "is_archived", "restored_from_access"])
+            if enroll_student(user, course):
+                return enrollment_lock_response(request, user.enrollment_locked_until)
         return redirect('/dashboard-student/#currentlyLearning')
 
     # Görünecek kurslar (dil + dashboard_activated)

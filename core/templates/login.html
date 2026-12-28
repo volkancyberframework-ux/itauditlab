@@ -38,7 +38,7 @@
           </div>
         {% endif %}
         <h1 id="entry-title">Öğrenci girişi</h1>
-        <form method="post" action="{% url 'login' %}">
+        <form id="student-login-form" method="post" action="{% url 'login' %}">
           {% csrf_token %}
           {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
           <label for="signInEmail">E-posta
