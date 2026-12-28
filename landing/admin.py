@@ -160,6 +160,9 @@ class LegalRegulationAdmin(admin.ModelAdmin):
 from . import chip_admin
 
 
+admin.site.index_template = 'admin/academy_index.html'
+
+
 @admin.register(AcademyOffer)
 class AcademyOfferAdmin(admin.ModelAdmin):
     def has_add_permission(self, request):
@@ -190,4 +193,20 @@ class AcademyOfferAdmin(admin.ModelAdmin):
             offer.save(update_fields=['ai_enabled'])
             self.log_change(request,offer,'Kilit Kafa '+str(offer.ai_enabled))
             return HttpResponseRedirect('../')
-        return [path('grc/',self.admin_site.admin_view(grc_upload)),path('toggle/', self.admin_site.admin_view(toggle)),path('cisa/', self.admin_site.admin_view(upload))]+super().get_urls()
+        @require_POST
+        @transaction.atomic
+        def maintenance(request):
+            from django.shortcuts import redirect
+            mode = request.POST.get('mode')
+            if not self.has_change_permission(request) or mode not in ('on','off'):
+                return HttpResponseForbidden()
+            offer = AcademyOffer.objects.select_for_update().first()
+            offer.maintenance = mode == 'on'
+            offer.save(update_fields=['maintenance'])
+            message = 'Bakım ekranı açıldı.' if offer.maintenance else 'Bakım kaldırıldı. Normal ana sayfa yayında.'
+            self.log_change(request,offer,message)
+            self.message_user(request,message)
+            return redirect('admin:index')
+
+        return [path('maintenance/',self.admin_site.admin_view(maintenance),name='academy_maintenance'),
+                path('grc/',self.admin_site.admin_view(grc_upload)),path('toggle/', self.admin_site.admin_view(toggle)),path('cisa/', self.admin_site.admin_view(upload))]+super().get_urls()

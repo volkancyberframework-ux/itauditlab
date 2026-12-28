@@ -1,0 +1,10 @@
+{% load academy_controls %}
+{% if perms.landing.change_academyoffer %}
+{% maintenance_active as active %}
+<form method="post" action="{% url 'admin:academy_maintenance' %}" style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 16px;padding:14px;border:1px solid var(--hairline-color);border-radius:8px">
+ {% csrf_token %}
+ <strong>{% if active %}Bakım ekranı açık{% else %}Site yayında{% endif %}</strong>
+ <button class="button" type="submit" name="mode" value="{% if active %}off{% else %}on{% endif %}">{% if active %}Bakımı kaldır{% else %}Bakımı aç{% endif %}</button>
+ <a href="{% url 'admin:landing_academyoffer_changelist' %}">Fiyat, duyuru ve kayıt e-postası</a>
+</form>
+{% endif %}
