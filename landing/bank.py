@@ -54,9 +54,36 @@ def upload(request):
     return render(request,'landing/bank.html',{'result':result})
 
 
+def group_grc_cases(data):
+    lessons = {}
+    for row in data:
+        n = row['ders_no']
+        if type(n) is not int or n not in range(1, 81):
+            raise ValueError('Geçersiz ders numarası.')
+        lesson = lessons.setdefault(n, dict(lesson_number=n, course_id=row['course_id'],
+                                            title=row['ders_adi'], questions=[]))
+        if lesson['title'] != row['ders_adi'] or set(row['secenekler']) != set('ABCD'):
+            raise ValueError(f'Ders veya seçenek uyuşmuyor: {n}')
+        text = row['soru'].strip()
+        # Keep every character, introducing only a paragraph break before the question.
+        split = max(text.rfind(mark) for mark in ('. ', '? ', '! '))
+        if split < 0:
+            split = text.rfind(' ') - 1
+        if split < 0:
+            raise ValueError(f'Geçersiz soru: {n}')
+        lesson['questions'].append(dict(
+            id=row['id'], course_id=row['course_id'], lesson_number=n,
+            scenario=text[:split+1], question=text[split+1:].strip(),
+            options=[dict(key=k, text=v) for k,v in row['secenekler'].items()],
+            correct_answer=row['dogru_cevap'], explanation=row['aciklama']))
+    return list(lessons.values())
+
+
 def grc_rows(file):
     from core.grcustasi_80_hour_program import LESSONS
     data = json.load(file)
+    if isinstance(data, list) and data and 'ders_no' in data[0]:
+        data = group_grc_cases(data)
     if len(data) != 80:
         raise ValueError('80 ders bekleniyor.')
     rows = {}

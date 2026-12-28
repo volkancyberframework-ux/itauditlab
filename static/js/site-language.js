@@ -3,7 +3,7 @@
 const script=document.currentScript,urls=JSON.parse(script.dataset.catalogs),root=document.documentElement;
 const prices=JSON.parse(script.dataset.prices||'{}');
 const money=(quote,language)=>language==='tr'?'₺'+new Intl.NumberFormat('tr-TR').format(quote.amount):new Intl.NumberFormat(language,{style:'currency',currency:quote.currency.toUpperCase(),currencyDisplay:'code',maximumFractionDigits:0}).format(quote.amount);
-const languages=new Set(['tr','en','fr','es','ja','zh-CN','vi','ar']);
+const languages=new Set(['tr',...Object.keys(urls)]);
 const normalize=value=>value.replace(/\s+/g,' ').trim();
 const originals=new WeakMap(),attributes=new WeakMap(),cache=new Map();
 let catalog={},sequence=0,observer,firstPass=true;let serverReverse={},serverReversePatterns=[];
@@ -11,8 +11,8 @@ const recoverSource=value=>{if(!firstPass)return value;const key=normalize(value
 const reversePatterns=copy=>Object.entries(copy).filter(([key])=>key.includes('${')).map(([source,value])=>{const parts=normalize(value).split(/GRCPLACEHOLDER(\d+)/);const order=[];let expression='^';parts.forEach((part,index)=>{if(index%2){order.push(Number(part));expression+='(.+?)'}else expression+=part.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')});return {source,order,regex:new RegExp(expression+'$')}});
 const switcher=document.querySelector('[data-language-switcher]');
 if(!switcher)return;
-const header=document.querySelector('.nav-inner,.tb-header-inner,.site-header .container,header .container,.grc-legal-toolbar');
-if(header){const anchor=header.querySelector('.theme-toggle,.login-btn');header.insertBefore(switcher,anchor)}else switcher.classList.add('grc-language-fallback');
+const header=script.dataset.academy?document.querySelector('header .shell.top,header.nav-inner'):document.querySelector('.nav-inner,.tb-header-inner,.site-header .container,header .container,.grc-legal-toolbar');
+if(header){const anchor=header.querySelector('.theme-toggle,.login-btn,#account');header.insertBefore(switcher,anchor)}else switcher.classList.add('grc-language-fallback');
 // Measure the real translated menu instead of assuming every language fits
 // the same desktop breakpoint. Temporary measurement styles never paint.
 const navigation=document.querySelector('header.nav,header.corp-nav');
@@ -70,11 +70,15 @@ async function select(language,persist=true){
     if(request!==sequence)return;observer.disconnect();catalog=next;patterns=compilePatterns(next);apply(document);firstPass=false;root.lang=language;root.dir=language==='ar'?'rtl':'ltr';document.querySelectorAll('[data-program-price]').forEach(element=>{const quote=prices[element.dataset.programPrice]?.[language];if(quote){element.textContent=money(quote,language);element.dataset.amount=quote.amount;element.dataset.currency=quote.currency}});document.querySelectorAll('form[data-program-checkout]').forEach(form=>{let input=form.querySelector('input[name="language"]');if(!input){input=document.createElement('input');input.type='hidden';input.name='language';form.append(input)}input.value=language;const quote=prices[form.dataset.programCheckout]?.[language];const displayed=form.elements.namedItem('displayed_amount');if(quote&&displayed)displayed.value=quote.amount});document.querySelectorAll('meta[name="description"],meta[property="og:description"]').forEach(meta=>{const quote=prices.ot_security?.[language];if(!quote||!document.querySelector('.ot-page'))return;const formatted=money(quote,language);meta.content=meta.content.replace(/119[.,]999[^.。]*/,formatted);const record=attributes.get(meta)?.content;if(record)record.output=meta.content});scheduleLayout();
     switcher.querySelector('[data-language-code]').textContent=language==='zh-CN'?'ZH':language.toUpperCase();switcher.querySelectorAll('[data-language]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language===language)));observe();
     if(persist){try{localStorage.setItem('grc-language',language)}catch{}const url=new URL(location.href);if(language==='tr')url.searchParams.delete('lang');else url.searchParams.set('lang',language);try{history.replaceState(null,'',url)}catch{}}
+    if(script.dataset.academy){
+      if(persist)document.cookie='grc-language='+language+'; Path=/; Max-Age=31536000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')
+      switcher.querySelector('.grc-language-heading').textContent=switcher.querySelector('summary').ariaLabel=({tr:'Dil seç',en:'Choose language',ja:'言語を選択',vi:'Chọn ngôn ngữ',fr:'Choisir la langue',es:'Elegir idioma'})[language]
+    }
     root.dispatchEvent(new CustomEvent('grc:language',{detail:{language,initial:firstSelection}}));firstSelection=false;
     switcher.open=false;
   }catch{status.textContent='Çeviri yüklenemedi. Lütfen tekrar deneyin. / Please try again.'}finally{if(request===sequence)switcher.removeAttribute('aria-busy')}
 }
 switcher.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>select(button.dataset.language)));
 document.addEventListener('click',event=>{if(!switcher.contains(event.target))switcher.open=false});document.addEventListener('keydown',event=>{if(event.key==='Escape'&&switcher.open){switcher.open=false;switcher.querySelector('summary').focus()}});
-let saved='tr';try{saved=localStorage.getItem('grc-language')||'tr'}catch{}const requested=new URL(location.href).searchParams.get('lang');select(requested||saved,Boolean(requested));observe();
+let saved=script.dataset.renderedLanguage||'tr';try{saved=localStorage.getItem('grc-language')||saved}catch{}const requested=new URL(location.href).searchParams.get('lang');select(requested||saved,Boolean(requested));observe();
 })();

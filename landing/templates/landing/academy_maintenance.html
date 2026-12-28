@@ -29,7 +29,7 @@
         <span class="maintenance-dot" aria-hidden="true"></span>
         <h1 id="maintenance-title">Güncelleme yapılmaktadır.</h1>
         <p>{% if controls.maintenance == None %}Web sitemiz 1 Ocak 2027 tarihinde tekrar açılacaktır.{% endif %} Bootcamp programlarımızı aşağıda inceleyebilirsiniz.</p>
-        {% if controls.popup_enabled %}<p class="maintenance-capacity">Önemli Not: {{ controls.popup_text }}</p>{% endif %}
+        {% if controls.popup_enabled %}<p class="maintenance-capacity"><span>Önemli Not:</span> {{ controls.popup_text }}</p>{% endif %}
         <p>İlginiz için teşekkür ederim.</p>
       </div>
     </section>
@@ -53,6 +53,7 @@
       </div>
     </section>
   </main>
+  {% include "lesson-tools.html" with buddy_enabled=controls.ai_enabled maintenance_buddy=True %}
   <footer class="maintenance-footer"><div class="shell"><small>© {% now "Y" %} GRC Ustası</small><a href="{% url 'landing:legal' 'kvkk' %}">KVKK Aydınlatma</a><a href="{% url 'landing:legal' 'gizlilik' %}">Gizlilik</a><a href="{% url 'login' %}">Öğrenci girişi</a></div></footer>
 {% include 'landing/capacity.html' %}</body>
 </html>

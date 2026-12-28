@@ -22,6 +22,33 @@ def metadata_catalog(language):
     return {} if language == 'tr' else json.loads((Path(__file__).resolve().parent.parent/'static/i18n'/f'{language}.json').read_text())
 
 
+ACADEMY_LANGS = ('tr', 'en', 'ja', 'vi', 'fr', 'es')
+
+
+def academy_language(request, response):
+    language, _ = preference(request)
+    if language not in ACADEMY_LANGS:
+        language = 'tr'
+    urls = {code: static(f'i18n/academy-{code}.json') for code in ACADEMY_LANGS[1:]}
+    assets = format_html(
+        '<link rel="stylesheet" href="{}"><link rel="stylesheet" href="{}">'
+        '<script defer src="{}" data-catalogs="{}" data-rendered-language="{}" data-academy="1"></script>',
+        static('css/site-language.css'), static('grc-akademi-v1/public-controls.css'),
+        static('js/site-language.js'), json.dumps(urls), language)
+    panel = render_to_string('landing/_language_switcher.html', {'academy_languages': True})
+    content = response.content.decode(response.charset)
+    content = content.replace('</head>', str(assets) + '</head>', 1).replace('</body>', panel + '</body>', 1)
+    content = content.replace('<html lang="tr"', f'<html lang="{language}"', 1)
+    if language != 'tr':
+        content = translate_public_html(content, metadata_catalog('academy-' + language))
+    response.content = content
+    response['Content-Language'] = language
+    patch_vary_headers(response, ('Cookie',))
+    if response.has_header('Content-Length'):
+        response['Content-Length'] = len(response.content)
+    return response
+
+
 class PublicLanguageMiddleware:
     def __init__(self, get_response):
         self.get_response = get_response
@@ -29,6 +56,10 @@ class PublicLanguageMiddleware:
     def __call__(self, request):
         response = self.get_response(request)
         match = getattr(request, 'resolver_match', None)
+        if (match and (getattr(request, 'academy_public', False) or match.view_name in ('login', 'force_password_change_popup'))
+                and not response.streaming and response.status_code in (200, 403)
+                and response.get('Content-Type', '').startswith('text/html') and b'</head>' in response.content):
+            return academy_language(request, response)
         public = match and (
             (match.namespace == 'landing' and match.url_name != 'traffic_dashboard'
              and not (match.url_name or '').startswith('knowledge_')
@@ -101,7 +132,7 @@ class PublicLanguageMiddleware:
             seo+=str(format_html('<meta property="og:url" content="{}"><meta property="og:locale" content="{}">',locale_url(seo_path,language,country),language.replace('-','_')+'_'+country if '-' not in language else language.replace('-','_')))
             assets = seo + str(assets)
         content = content.replace('</head>', str(assets) + '</head>', 1)
-        panel = render_to_string('landing/_language_switcher.html', request=request)
+        panel = render_to_string('landing/_language_switcher.html')
         content = re.sub(r'<html\b[^>]*>', str(format_html('<html lang="{}" dir="{}">',language,'rtl' if language=='ar' else 'ltr')), content, count=1)
         patch_vary_headers(response, ('Cookie',))
         response['Content-Language'] = language

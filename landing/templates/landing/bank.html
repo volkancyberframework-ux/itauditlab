@@ -1,6 +1,7 @@
 {% extends "admin/base_site.html" %}
 {% block content %}
 <h1>{% if grc %}GRC Ustası · 01–80{% else %}CISA · 1A–5B{% endif %}</h1>
+{% if grc %}<p>JSON dosyası 80 ders grubu veya ders_no alanı içeren 8.000 ayrı soru olabilir. Her ders için 100 soru gereklidir.</p>{% endif %}
 <p>{{ result }}</p>
 <form method="post" enctype="multipart/form-data">{% csrf_token %}
 <input type="file" required name="bank" accept=".json">

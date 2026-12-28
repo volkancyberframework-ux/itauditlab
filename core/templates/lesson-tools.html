@@ -41,7 +41,7 @@
 <aside id="lesson-buddy" hidden>
  <div id="buddy-note">
   <button type="button" aria-label="Kilit Kafa’yı gizle">×</button>
-  <strong style="color:#70efcd">Kilit Kafa</strong><br>Şimdilik sadece kurumsal müşterilerle çalışıyorum. Yakında seninleyim!
+  <strong style="color:#70efcd">Kilit Kafa</strong><br>{% if maintenance_buddy %}Siteyi güncelliyoruz. Bootcamp programlarını aşağıda inceleyebilirsin.{% else %}Şimdilik sadece kurumsal müşterilerle çalışıyorum. Yakında seninleyim!{% endif %}
  </div>
  <button type="button" id="buddy-grip" data-pose="selam" aria-controls="buddy-note" aria-expanded="true" aria-label="Kilit Kafa mesajı" title="Sürükle veya yön tuşlarıyla taşı. Sağ tıklayarak gizle.">
   <span class="k-figure"><img draggable="false" src="{% static 'grc-akademi-v1/ai-kilit.png' %}" alt=""><b>AI</b><span class="k-stars" aria-hidden="true"></span></span>

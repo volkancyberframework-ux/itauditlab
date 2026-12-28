@@ -9,9 +9,9 @@
       <button type="button" lang="fr" data-language="fr" aria-pressed="false"><span>Français</span><small>FR</small></button>
       <button type="button" lang="es" data-language="es" aria-pressed="false"><span>Español</span><small>ES</small></button>
       <button type="button" lang="ja" data-language="ja" aria-pressed="false"><span>日本語</span><small>JA</small></button>
-      <button type="button" lang="zh-CN" data-language="zh-CN" aria-pressed="false"><span>简体中文</span><small>ZH</small></button>
+{% if not academy_languages %}      <button type="button" lang="zh-CN" data-language="zh-CN" aria-pressed="false"><span>简体中文</span><small>ZH</small></button>{% endif %}
       <button type="button" lang="vi" data-language="vi" aria-pressed="false"><span>Tiếng Việt</span><small>VI</small></button>
-      <button type="button" lang="ar" data-language="ar" aria-pressed="false"><span dir="rtl">العربية</span><small>AR</small></button>
+{% if not academy_languages %}      <button type="button" lang="ar" data-language="ar" aria-pressed="false"><span dir="rtl">العربية</span><small>AR</small></button>{% endif %}
     </div>
     <span class="grc-language-status" role="status" aria-live="polite"></span>
   </div>

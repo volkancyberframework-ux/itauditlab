@@ -1,0 +1,32 @@
+header .top .grc-language{margin-inline-start:auto;color:#fff}
+header .top .grc-language summary{background:#142134;min-height:36px;padding:7px 9px}
+header .top .grc-language-panel{right:-64px;color:white;max-height:70vh;overflow:auto}
+header .top .grc-language-options button{width:100%;height:auto;margin:0}
+header .top .grc-language+#account{margin-left:0}
+header .top nav{min-width:0}
+.academy-maintenance #buddy-grip{height:auto}
+.academy-maintenance #restore-buddy{display:block;margin:20px auto;background:#172639;color:#a4f8dc;border-radius:12px;padding:12px}
+.corp .audit-packages{display:grid;grid-template-columns:2fr 3fr;overflow:hidden;margin:34px 0;text-align:left}
+.audit-packages>img{width:100%;height:100%;min-height:0;object-fit:cover}
+.audit-packages>div{padding:clamp(22px,3vw,44px);min-width:0}
+.audit-packages h2{font-size:clamp(24px,3vw,36px);line-height:1.15;margin:12px 0 24px}
+.audit-packages article{padding:20px 0 0;margin-top:20px;border-top:1px solid #ffffff24;background:none;border-radius:0}
+.audit-packages h3{display:inline;font-size:21px}
+.audit-packages strong{display:inline-block;margin:4px 8px;color:#ffce6c;font-size:14px}
+.audit-packages p{line-height:1.6;color:#c4ccda;margin:10px 0}
+.audit-packages a{color:#91eacd;font-weight:600;overflow-wrap:anywhere}
+.audit-packages a:hover{text-decoration:underline}
+@media(max-width:760px){
+ .corp .audit-packages{grid-template-columns:1fr}
+ .audit-packages>img{height:auto;aspect-ratio:16/9}
+ header .top .grc-language-panel,.entry .grc-language-panel{position:fixed;top:74px;left:50%;right:auto;transform:translateX(-50%);width:min(320px,94vw)}
+ header .top .grc-language summary{gap:3px;padding:5px;font-size:12px}
+ header .top .grc-language-chevron{display:none}
+ header .top #account{white-space:normal;line-height:1.15;text-align:center;max-width:110px;height:auto}
+}
+@media(max-width:540px){
+ header .top .logo span{display:none}
+ header .top .logo img{width:41px;height:41px}
+ header .top{gap:6px}
+ header .top #account{font-size:12px;padding:8px}
+}

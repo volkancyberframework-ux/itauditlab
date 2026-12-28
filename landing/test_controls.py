@@ -36,3 +36,22 @@ class ControlsTest(TestCase):
             self.assertEqual(self.client.post(url,{'mode':mode},**host).status_code,302)
             self.assertEqual(AcademyOffer.objects.first().maintenance,mode=='on')
             self.assertContains(self.client.get('/',**host),'maintenance-bootcamp' if mode=='on' else 'academy.js')
+
+    def test_visitor_languages_and_maintenance_buddy(self):
+        from .language import ACADEMY_LANGS, metadata_catalog
+        host = {'HTTP_HOST': 'www.grcustasi.com'}
+        AcademyOffer.objects.update(maintenance=True, ai_enabled=True)
+        for code in ACADEMY_LANGS:
+            catalog = metadata_catalog('academy-'+code) if code != 'tr' else {}
+            for url in ('/', '/login/'):
+                page = self.client.get(url, {'lang': code}, **host)
+                self.assertEqual(page['Content-Language'], code)
+                self.assertContains(page, 'data-language="', count=6)
+                self.assertContains(page, catalog.get('Öğrenci girişi', 'Öğrenci girişi'))
+                if url == '/':
+                    self.assertContains(page, 'id="lesson-buddy"')
+                    self.assertContains(page, catalog.get('Güncelleme yapılmaktadır.', 'Güncelleme yapılmaktadır.'))
+        AcademyOffer.objects.update(ai_enabled=False)
+        self.assertNotContains(self.client.get('/', **host), 'id="lesson-buddy"')
+        AcademyOffer.objects.update(maintenance=False)
+        self.assertContains(self.client.get('/', **host), 'data-language="', count=6)

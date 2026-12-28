@@ -1072,6 +1072,20 @@ function corporate(){
     <div class="buttons"><button class="btn" data-plan>Bize ulaşın ${icon('down')}</button><a class="corp-email" href="mailto:${recipient}?subject=Kurumsal%20e%C4%9Fitim%20talebi">${icon('mail')}${recipient}</a></div>
    </div>
   </section>
+  <section class="audit-packages panel" aria-labelledby="audit-title">
+   <img loading="lazy" src="/static/grc-akademi-v1/sekmeler/otomasyon.jpg" width="1536" height="1024" alt="">
+   <div><div class="eyeline">KURUMSAL HİZMETLER</div>
+    <h2 id="audit-title">BT denetimi ve güvenlik kontrolleri</h2>
+    <article><h3>IT Audit</h3>
+     <p>Denetim kapsamını kurumunuzun risklerine göre belirleyelim. Erişim yetkilerini, değişiklik kayıtlarını ve yedekleme kanıtlarını inceleyip bulguları öncelik sırasıyla raporlayalım.</p>
+     <a href="mailto:${recipient}?subject=IT%20Audit"><span>Denetim talebi</span> · ${recipient}</a>
+    </article>
+    <article><h3>Periyodik güvenlik kontrolü</h3><strong>12 aylık paket</strong>
+     <p>Birlikte belirlediğimiz takvimle güvenlik kontrollerini yıl boyunca tekrarlayalım. Her incelemede yeni riskleri, kapanan bulguları ve bekleyen aksiyonları izleyelim.</p>
+     <a href="mailto:${recipient}?subject=12%20ayl%C4%B1k%20g%C3%BCvenlik%20kontrol%C3%BC"><span>Paket hakkında bilgi</span> · ${recipient}</a>
+    </article>
+   </div>
+  </section>
   <section class="corp-cases" aria-labelledby="corp-head">
    <div class="eyeline"><i></i> ÖRNEK ATÖLYELER</div>
    <h2 id="corp-head">Ekibiniz hangi konuda gelişmek istiyor?</h2>

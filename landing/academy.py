@@ -53,6 +53,7 @@ def maintenance_active():
 
 @never_cache
 def homepage(request):
+    request.academy_public = True
     request.program_notice = True  # Standalone view, no old marketing overlays.
     if maintenance_active():
         order = [1, 3, 4, 2, 12, 13, 14, 15]
