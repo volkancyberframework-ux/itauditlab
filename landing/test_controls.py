@@ -55,3 +55,27 @@ class ControlsTest(TestCase):
         self.assertNotContains(self.client.get('/', **host), 'id="lesson-buddy"')
         AcademyOffer.objects.update(maintenance=False)
         self.assertContains(self.client.get('/', **host), 'data-language="', count=6)
+
+    def test_dashboard_capacity_notice(self):
+        from django.contrib.auth import get_user_model
+        from django.urls import reverse
+        host = {'HTTP_HOST': 'www.grcustasi.com'}
+        url = reverse('admin:academy_notice')
+        home = self.client.get('/', **host)
+        self.assertContains(home, 'yılda 150 saat')
+        self.assertContains(home, 'mailto:volkan@grcustasi.com')
+        self.assertNotContains(home, 'Ekim 2027')
+        self.assertContains(home, 'class="notice-buddies"')
+        user = get_user_model().objects.create_user(username='notice-editor', is_staff=True, is_first_login=False)
+        self.client.force_login(user)
+        self.assertEqual(self.client.post(url, {'popup_text':'test'}, **host).status_code, 403)
+        user.is_superuser = True
+        user.save()
+        self.assertContains(self.client.get(reverse('admin:index'), **host), 'Kontenjan duyurusunu düzenle')
+        for invalid in (' ', 'x'*401):
+            self.client.post(url, {'popup_text':invalid}, **host)
+            self.assertIn('150 saat', AcademyOffer.objects.first().popup_text)
+        self.client.post(url, {'popup_text':'Yeni duyuru'}, **host)
+        self.assertNotContains(self.client.get('/', **host), 'id="capacity"')
+        self.client.post(url, {'popup_text':'Yeni <duyuru>', 'popup_enabled':'on'}, **host)
+        self.assertContains(self.client.get('/', **host), 'Yeni &lt;duyuru&gt;')

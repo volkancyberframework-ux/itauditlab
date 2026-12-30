@@ -12,17 +12,19 @@ def controls():
     return AcademyOffer.objects.first() or AcademyOffer()
 
 
-def site_update_active():
-    override = controls().maintenance
+def site_update_active(offer=None):
+    override = (offer or controls()).maintenance
     if override is not None:
         return override
     return settings.SITE_UPDATE_UNTIL is not None and timezone.localdate() < settings.SITE_UPDATE_UNTIL
 
 
 def availability(request):
+    offer = controls()
     return {
-        "student_login_only": settings.STUDENT_LOGIN_ONLY or site_update_active(),
-        "bootcamp_closed": settings.STUDENT_LOGIN_ONLY or site_update_active() or not settings.BOOTCAMP_ENROLLMENT_OPEN,
+        "capacity_offer": offer,
+        "student_login_only": settings.STUDENT_LOGIN_ONLY or site_update_active(offer),
+        "bootcamp_closed": settings.STUDENT_LOGIN_ONLY or site_update_active(offer) or not settings.BOOTCAMP_ENROLLMENT_OPEN,
     }
 
 
@@ -33,8 +35,7 @@ def enrollment_required(view):
             response = JsonResponse({
                 "ok": False,
                 "code": "bootcamp_full",
-                "message": "Tüm programlar dolmuştur. İlginiz için teşekkür ederim." if settings.STUDENT_LOGIN_ONLY
-                           else "Tüm Bootcamp programlarının kontenjanı dolmuştur. Kayıtlar Ekim 2027’de tekrar açılacaktır. Teşekkür ederim.",
+                "message": controls().popup_text,
             }, status=409, json_dumps_params={"ensure_ascii": False})
             response["Cache-Control"] = "no-store"
             return response

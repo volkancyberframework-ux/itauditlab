@@ -1,0 +1,19 @@
+{% load static %}
+<style>
+.notice-buddies{display:flex;align-items:flex-end;justify-content:center;gap:4px;margin:0 auto 14px;pointer-events:none}
+.notice-buddies img{display:block;width:clamp(52px,15vw,74px);height:auto;transform-origin:50% 90%;filter:drop-shadow(0 5px 6px #040b2255)}
+.notice-buddies img:nth-child(2){width:clamp(66px,19vw,96px)}
+@media(prefers-reduced-motion:no-preference){
+.notice-buddies img:first-child{animation:notice-look 3s ease-in-out infinite}
+.notice-buddies img:nth-child(2){animation:notice-hello 4s ease-in-out infinite}
+.notice-buddies img:last-child{animation:notice-hop 3.6s .5s ease-in-out infinite}
+}
+@keyframes notice-look{0%,100%{transform:none}35%{transform:rotate(-8deg) translateY(-3px)}68%{transform:rotate(6deg)}}
+@keyframes notice-hello{0%,40%,100%{transform:none}10%,26%{transform:rotate(6deg)}18%,33%{transform:rotate(-5deg)}70%{transform:translateY(-6px)}}
+@keyframes notice-hop{0%,35%,100%{transform:none}10%{transform:rotate(-6deg)}20%{transform:translateY(-10px) rotate(6deg)}}
+</style>
+<span class="notice-buddies" aria-hidden="true">
+<img src="{% static 'grc-akademi-v1/ai-kilit-incele.png' %}" width="74" height="74" alt="">
+<img src="{% static 'grc-akademi-v1/ai-kilit.png' %}" width="96" height="96" alt="">
+<img src="{% static 'grc-akademi-v1/ai-kilit-kutla.png' %}" width="74" height="74" alt="">
+</span>

@@ -411,7 +411,7 @@ Programdan en iyi şekilde yararlanmak için çalışırken aklınıza takılan 
 Görüşme planlamak için ders sayfasındaki “Volkan’a Sor” düğmesini kullanın. Takvimde size uygun bir saat bulamazsanız tercih ettiğiniz tarih ve saati e-posta veya telefon yoluyla bana iletin. Birlikte uygun bir zaman belirleyelim.""")
     price_visible = models.BooleanField('Fiyatı göster',default=True)
     popup_enabled = models.BooleanField('Kontenjan duyurusunu göster',default=True)
-    popup_text = models.CharField('Duyuru metni',max_length=400,default="Ekim 2027’ye kadar tüm kontenjanlar dolmuştur.")
+    popup_text = models.CharField('Duyuru metni',max_length=400,default='Zaman zaman programdan ayrılan öğrencilerim oluyor. Bazen de ek zaman ayırabiliyorum.\n\nHer programımda öğrencilerimle birebir çalışmak için yılda 150 saat ayırıyorum.\n\nGüncel kontenjan bilgisi için lütfen volkan@grcustasi.com adresinden bana ulaşın.')
     ai_enabled = models.BooleanField('Kilit Kafa açık',default=True)
     first_year_usd = models.PositiveIntegerField(
         'Yıllık paket fiyatı (USD)', default=1799,

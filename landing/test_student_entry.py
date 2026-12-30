@@ -4,6 +4,7 @@ from unittest.mock import patch
 from django.contrib.auth import get_user_model
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
+from django.templatetags.static import static
 from django.utils import timezone
 
 from core.models import ContactChangeNotice, Course, Enrollment
@@ -17,10 +18,10 @@ class StudentEntryTests(TestCase):
                 page = self.client.get(url)
                 self.assertEqual(page.status_code, 200)
                 self.assertIn("no-store", page["Cache-Control"])
-                for copy in ("Tüm program kontenjanlarım dolmuştur.", "Gösterdiğiniz ilgi için teşekkür ederim.",
+                for copy in ("Kontenjan bilgisi", "Gösterdiğiniz ilgi için teşekkür ederim.",
                              "Platformu ve iş birliklerimizi geliştirmek için çalışıyoruz.",
                              "Yeni projelerimi YouTube kanalım üzerinden takip edebilirsiniz.",
-                             "GRC <b>Ustası</b>", "Kilit <b>Kafa</b>", "kilit-kafa-channel", "volkan-kilit.svg",
+                             "GRC <b>Ustası</b>", "Kilit <b>Kafa</b>", "kilit-kafa-channel", static("grc-akademi-v1/volkan-kilit.svg"),
                              "Kilit Kafa YouTube kanalı", "Öğrenci girişi", f'href="{reverse("login")}"',
                              "https://www.youtube.com/channel/UCki5h5npPunCWXENktDcNBA"):
                     self.assertContains(page, copy, count=1)
@@ -38,13 +39,13 @@ class StudentEntryTests(TestCase):
                 self.assertRedirects(response, reverse("landing:home"), fetch_redirect_response=False)
                 self.assertIn("no-store", response["Cache-Control"])
         page = self.client.get("/login/")
-        for copy in ("Tüm programlar dolmuştur.", "İlginiz için teşekkür ederim.",
+        for copy in ("yılda 150 saat", "İlginiz için teşekkür ederim.",
                      'name="email"', 'name="password"', 'name="csrfmiddlewaretoken"'):
             self.assertContains(page, copy, count=1)
         for copy in ("bootcamp-capacity", "Ekim 2027", "satın alma", "data-program-checkout", "ot_security"):
             self.assertNotContains(page, copy)
         self.assertNotContains(self.client.get("/sitemap.xml"), "bootcamp")
-        self.assertContains(self.client.get("/login/?lang=en"), "All programs are full.")
+        self.assertContains(self.client.get("/login/?lang=en"), "yılda 150 saat")
         self.assertEqual(self.client.get("/yasal/gizlilik/").status_code, 200)
         self.assertEqual(self.client.get("/healthz/").status_code, 200)
 
@@ -67,14 +68,14 @@ class StudentEntryTests(TestCase):
         }, follow=True)
         self.assertEqual(response.request["PATH_INFO"], reverse("dashboard_student"))
         self.assertContains(response, course.turkish_name)
-        self.assertContains(client.get("/"), "Tüm program kontenjanlarım dolmuştur.")
+        self.assertContains(client.get("/"), "Kontenjan bilgisi")
         self.assertRedirects(client.get("/login/"), reverse("dashboard_student"), fetch_redirect_response=False)
         self.assertContains(client.get(reverse("dashboard_student")), course.turkish_name)
         enrollment.refresh_from_db()
         self.assertTrue(enrollment.orientation_seen)
         self.assertFalse(enrollment.is_archived)
         self.assertRedirects(client.get("/logout/"), reverse("login"))
-        self.assertContains(client.get("/"), "Tüm program kontenjanlarım dolmuştur.")
+        self.assertContains(client.get("/"), "Kontenjan bilgisi")
 
     @override_settings(BOOTCAMP_ENROLLMENT_OPEN=True)
     @patch("stripe.checkout.Session.create")
@@ -92,7 +93,7 @@ class SiteUpdateTests(TestCase):
         page = self.client.get("/")
         self.assertContains(page, "Güncelleme yapılmaktadır.")
         self.assertContains(page, "1 Ocak 2027")
-        self.assertContains(page, "Ekim 2027'ye kadar")
+        self.assertContains(page, "yılda 150 saat")
         self.assertContains(page, 'class="site-update-background" inert')
         self.assertContains(page, 'class="site-update-login"')
         self.assertNotContains(page, 'id="bootcamp-capacity"')
@@ -103,4 +104,4 @@ class SiteUpdateTests(TestCase):
     def test_maintenance_ends_on_january_first_without_opening_sales(self, localdate):
         page = self.client.get("/")
         self.assertNotContains(page, "Güncelleme yapılmaktadır.")
-        self.assertContains(page, "Kayıtlar Ekim 2027’de tekrar açılacaktır.")
+        self.assertContains(page, "yılda 150 saat")

@@ -7,4 +7,15 @@
  <button class="button" type="submit" name="mode" value="{% if active %}off{% else %}on{% endif %}">{% if active %}Bakımı kaldır{% else %}Bakımı aç{% endif %}</button>
  <a href="{% url 'admin:landing_academyoffer_changelist' %}">Fiyat, duyuru ve kayıt e-postası</a>
 </form>
+{% notice_settings as notice %}
+<details style="margin-bottom:20px">
+ <summary style="cursor:pointer;font-weight:600">Kontenjan duyurusunu düzenle</summary>
+ <form method="post" action="{% url 'admin:academy_notice' %}" style="padding:12px 0">
+ {% csrf_token %}
+ <label for="notice-text">Duyuru metni (en fazla 400 karakter)</label>
+ <textarea style="display:block;width:100%;box-sizing:border-box;margin:10px 0" id="notice-text" name="popup_text" maxlength="400" rows="7" required>{{ notice.popup_text }}</textarea>
+ <label><input name="popup_enabled" type="checkbox" {% if notice.popup_enabled %}checked{% endif %}> İlk girişte pencereyi göster</label>
+ <button type="submit" class="button">Duyuruyu kaydet</button>
+ </form>
+</details>
 {% endif %}

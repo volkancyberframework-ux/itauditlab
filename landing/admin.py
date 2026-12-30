@@ -208,5 +208,24 @@ class AcademyOfferAdmin(admin.ModelAdmin):
             self.message_user(request,message)
             return redirect('admin:index')
 
-        return [path('maintenance/',self.admin_site.admin_view(maintenance),name='academy_maintenance'),
+        @require_POST
+        @transaction.atomic
+        def notice(request):
+            from django.shortcuts import redirect
+            from django.forms import modelform_factory
+            from django.contrib import messages
+            if not self.has_change_permission(request):
+                return HttpResponseForbidden()
+            offer = AcademyOffer.objects.select_for_update().first()
+            form = modelform_factory(AcademyOffer, fields=('popup_text','popup_enabled'))(request.POST, instance=offer)
+            if offer is None or not form.is_valid():
+                self.message_user(request, 'Duyuru kaydedilemedi. 1–400 karakterlik bir metin girin.', messages.ERROR)
+            else:
+                offer.save(update_fields=['popup_text','popup_enabled'])
+                self.log_change(request, offer, 'Kontenjan duyurusu güncellendi.')
+                self.message_user(request, 'Kontenjan duyurusu kaydedildi.')
+            return redirect('admin:index')
+
+        return [path('notice/',self.admin_site.admin_view(notice),name='academy_notice'),
+                path('maintenance/',self.admin_site.admin_view(maintenance),name='academy_maintenance'),
                 path('grc/',self.admin_site.admin_view(grc_upload)),path('toggle/', self.admin_site.admin_view(toggle)),path('cisa/', self.admin_site.admin_view(upload))]+super().get_urls()
