@@ -98,6 +98,7 @@ CSP_FRAME_SRC = (
 # Application definition
 
 INSTALLED_APPS = [
+    'community',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -115,6 +116,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
+    'community.views.Isolate',
     'landing.legacy_routes.LegacyPublicRoutesMiddleware',
     'landing.fridge.FridgeDemoMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',

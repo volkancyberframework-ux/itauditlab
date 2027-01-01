@@ -1,0 +1,59 @@
+{% load static %}<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="csrf" content="{{csrf_token}}"><title>Topluluk · GRC Ustası</title>
+<link rel="stylesheet" href="{% static 'community/site.css' %}"><script defer src="{% static 'community/site.js' %}"></script>
+<body data-member="{{u.pk}}" data-sound="{{u.sound|yesno:'1,0'}}" data-desktop="{{u.desktop|yesno:'1,0'}}" class="{% if mini %}mini{% endif %}">
+{% if not u %}
+<main class="login card"><img width="115" src="/static/img/grc-ustasi-logo-160.webp" alt="GRC Ustası"><h1>{% if mode == 'giris' %}Topluluğa giriş{% elif mode == 'aktivasyon' %}Şifrenizi belirleyin{% else %}Şifrenizi yenileyin{% endif %}</h1>
+<p>{{note|default:"Bu alan davetli üyelere özeldir."}}</p>
+<form method="post">{% csrf_token %}
+{% if mode == 'aktivasyon' %}<input name="token" type="hidden"><input name="name" placeholder="Ad soyad (ilk aktivasyonda)">{% else %}<input required type="email" name="email" placeholder="E-posta">{% endif %}
+{% if mode != 'sifremi-unuttum' %}<input required type="password" name="password" placeholder="Şifre">{% endif %}
+{% if mode == 'aktivasyon' %}<input type="password" name="confirm" required placeholder="Şifre tekrar · en az 12 karakter">{% elif mode == 'giris' %}<label><input type="checkbox" name="remember"> Beni hatırla</label>{% endif %}
+<button>{% if mode == 'giris' %}Giriş yap{% elif mode == 'aktivasyon' %}Kaydet{% else %}Bağlantı gönder{% endif %}</button></form>
+{% if mode == 'giris' %}<a href="../sifremi-unuttum/">Şifremi unuttum</a>{% else %}<a href="../giris/">Girişe dön</a>{% endif %}
+<small>Aktif sekmeden yaklaşık 30 saniyede bir sinyal alınır. Son 90 saniyede etkin üyeler çevrimiçi görünür. Son görülmenizi yalnızca yönetici görebilir.</small></main>
+{% else %}
+<header><nav><a class="brand" href="/topluluk/"><img src="/static/img/grc-ustasi-logo-160.webp" alt="GRC Ustası"> Topluluk</a>
+<form action="/topluluk/" id="search"><input name="q" type="search" value="{{ params.q }}" placeholder="Gönderilerde ara"></form>
+{% if u.admin %}<a href="/topluluk/yonetim/">Yönetim</a>{% endif %}
+<a href="/topluluk/mesajlar/" title="Mesajlar">✉ <b data-msg></b></a><a href="/topluluk/bildirimler/" title="Bildirimler">🔔<b data-bell></b></a>
+<a href="/topluluk/profil/"><img class="ava" src="/topluluk/avatar/?id={{u.pk}}" alt="Profil"></a></nav></header>
+<main>
+{% if note %}<p class="card">{{note}}</p>{% endif %}
+{% if mode == 'feed' %}
+<div class="grid"><section>
+{% if u.admin %}<details class="card"><summary>＋ Yeni gönderi paylaş</summary>{% include 'community/editor.html' %}</details>{% endif %}
+<div class="filters"><a {% if not cat %}class="on"{% endif %} href="?">Tümü</a>{% for c in cats %}<a {% if cat == c.pk %}class="on"{% endif %} href="?cat={{c.id}}">{{c.name}}</a>{% endfor %}</div>
+{% for post in posts %}<article class="card" data-id="{{post.id}}">
+<div class="row"><img class="ava" src="avatar/?id={{a.pk}}" alt=""><div><a href="profil/?id={{a.pk}}">{{a.name}}</a> <em class="tag">Yönetici</em><small>{{post.created|date:"d M Y H:i"}} · {{post.category.name}} {% if post.pinned %}📌 Sabit{% endif %}</small></div><button class="light copy">Bağlantıyı kopyala</button></div>
+<h2><a href="?id={{post.id}}">{{post.title}}</a></h2>
+<div class="content">{{post.content}}</div>{% if post.body|length > 480 %}<button class="light more">Devamını oku</button>{% endif %}
+{% if post.video %}<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/{{post.video}}" allowfullscreen title="Video"></iframe>{% endif %}
+{% include 'community/files.html' with item=post %}
+{% if u.admin %}<details><summary>{{post.unique}} üye gördü · Düzenle</summary>{% include 'community/editor.html' %}</details>{% endif %}
+<hr><button class="light like {% if post.liked %}liked{% endif %}">♥ {{post.total}}</button> <button class="light toggle">Yorumlar · {{post.comments}}</button>
+<div class="thread">{{post.thread}}</div></article>{% empty %}<p class="card">Gönderi bulunamadı.</p>{% endfor %}
+{% include 'community/pages.html' with pages=posts %}
+</section>
+<aside><div class="card"><img class="cover" src="/static/grc-akademi-v1/b13.jpg" alt="GRC Ustası"><h2>GRC Ustası</h2><p>BT denetimi, risk ve siber güvenliği gerçek vakalar üzerinden birlikte tartışıyoruz.</p>
+<strong>{{total}}</strong> aktif üye · <strong data-online>{{online}}</strong> çevrimiçi<hr>
+<a href="profil/?id={{a.id}}"><img class="ava" src="avatar/?id={{a.id}}" alt=""> {{a.name}}</a>
+{% if u.admin %}<p><a href="yonetim/">Üye yönetimi →</a></p><h3>Çevrimiçi öğrenciler</h3><div id="live"></div><a href="yonetim/?filter=online">Tümünü gör</a><h3>Son aktif üyeler</h3>{% for x in recent %}{% include 'community/person.html' %}{% endfor %}
+{% else %}<p><a class="btn" href="mesajlar/">Volkan’a mesaj gönder</a></p>{% endif %}</div></aside></div>
+{% elif mode == 'profil' %}
+<section class="card narrow"><img width="96" src="/topluluk/avatar/?id={{person.pk}}" alt=""><h2>{{person.name}}</h2><p>{{person.bio}}</p>
+{% if person == u %}<form method="post" enctype="multipart/form-data">{% csrf_token %}<label>Profil fotoğrafı<input type="file" name="avatar" accept="image/jpeg,image/png,image/webp"></label><input name="name" required value="{{u.name}}" {% if u.admin %}readonly{% endif %}><textarea name="bio" placeholder="Kısaca kendinizden bahsedin">{{u.bio}}</textarea>
+{% if u.admin %}<label>Çevrimiçi bildirimleri<select name="watch"><option value="all">Herkes</option><option {% if u.watch == 'fav' %}selected{% endif %} value="fav">Favoriler</option><option {% if u.watch == 'off' %}selected{% endif %} value="off">Kapalı</option></select></label>{% endif %}
+<label><input name="sound" type="checkbox" {% if u.sound %}checked{% endif %}> Bildirim sesi</label><label><input name="desktop" type="checkbox" {% if u.desktop %}checked{% endif %}> Masaüstü bildirimleri</label><button>Kaydet</button></form>
+<form method="post" action="/topluluk/cikis/">{% csrf_token %}<button class="light">Çıkış yap</button></form>
+{% elif u.admin or person.admin %}<a href="/topluluk/mesajlar/{% if u.admin %}?id={{person.pk}}{% endif %}">Mesaj gönder</a>{% endif %}</section>
+{% elif mode == 'bildirimler' %}<section class="card narrow"><h2>Bildirimler</h2><form method="post">{% csrf_token %}<button>Tümünü okundu işaretle</button>
+{% for x in notices %}<button name="id" value="{{x.pk}}" class="light">{% if not x.read %}🔵{% endif %} {{x.body}}<small>{{x.created|date:"d M H:i"}}</small></button>{% endfor %}</form>{% include 'community/pages.html' with pages=notices %}</section>
+{% elif mode == 'mesajlar' %}
+<div class="{% if u.admin %}chats{% endif %}">{% if u.admin %}<section class="card list {% if peer %}chosen{% endif %}">{% include 'community/search.html' %}<div id="conversations">{% include 'community/list.html' %}</div></section>{% endif %}
+{% if peer %}<section class="card chat"><div>{% if u.admin %}<a href="?{% if mini %}mini=1{% endif %}">←</a>{% endif %} <img class="ava" src="/topluluk/avatar/?id={{peer.pk}}" alt=""> {{peer.name}} <span id="status"></span></div>
+<div id="history"></div><form id="chat"><input name="reply" type="hidden"><button class="light" type="button" id="quote" hidden></button><div class="row"><input name="body" placeholder="Mesaj yaz…" autocomplete="off"><button>Gönder</button></div><input type="file" name="file" accept="image/png,image/jpeg,image/webp,.pdf"></form></section>{% endif %}</div>
+{% else %}{% include 'community/manage.html' %}{% endif %}
+</main>
+<footer><a href="/topluluk/">Topluluk</a><a href="/topluluk/#search">Ara</a><a href="/topluluk/mesajlar/">Mesajlar <b data-msg></b></a><a href="/topluluk/bildirimler/">Bildirim <b data-bell></b></a><a href="/topluluk/profil/">Profil</a></footer>
+{% if mode != 'mesajlar' %}<button id="dock">✉ Mesajlar</button><div id="mini" hidden></div>{% endif %}
+<a id="toast" hidden></a>{% endif %}</body></html>

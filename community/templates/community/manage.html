@@ -1,0 +1,17 @@
+{% if mode == 'yonetim/toplu' %}
+<section class="card"><a href="../">← Üye yönetimi</a><h2>Toplu üye ekle</h2>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}<textarea name="raw" rows="7" placeholder="Her satıra bir adres veya email,first_name,last_name">{{raw}}</textarea><label>UTF-8 CSV yükle<input name="csv" type="file" accept=".csv"></label><button>Önizle</button></form>
+{% if raw %}<p>{{rows|length}} yeni · {{old}} mevcut · {{dups}} tekrar · {{bad|length}} hatalı</p>
+{% for x in bad %}<small>{{x}}</small>{% endfor %}
+{% if rows %}<form method="post">{% csrf_token %}<input name="preview" type="hidden" value="{{preview}}"><textarea hidden name="raw">{{raw}}</textarea><button name="act" value="create">Sadece üyeleri oluştur</button></form>{% for e,n in rows %}<p>{{n}} · {{e}}</p>{% endfor %}{% endif %}{% endif %}</section>
+{% else %}
+<section class="card"><h2>Üye yönetimi</h2><a class="btn" href="toplu/">＋ Toplu üye ekle</a>
+<p>{% for k,v in stats.items %}{{k}} <strong>{{v}}</strong> · {% endfor %}</p>
+<details><summary>Kategoriler</summary>{% for c in cats %}<form method="post" class="row">{% csrf_token %}<input type="hidden" name="id" value="{{c.pk}}"><input name="name" value="{{c.name}}"><button name="act" value="category">Kaydet</button><button class="light del" name="act" value="remove">Kaldır</button></form>{% endfor %}
+<form method="post" class="row">{% csrf_token %}<input required name="name" placeholder="Yeni kategori"><button name="act" value="category">Ekle</button></form></details>
+{% include 'community/search.html' %}
+<form method="post" id="invites">{% csrf_token %}<label><input type="checkbox" id="all"> Bu sayfadaki bekleyenleri seç</label><button name="act" value="invite">Davetleri gönder</button><label><input type="checkbox" name="pending" value="1"> Seçim yerine tüm sayfalardaki henüz davet edilmemiş üyeleri dahil et</label></form>
+{% for x in people %}<hr><div class="row wrap">{% if not x.password and not x.suspended %}<input form="invites" name="selected" value="{{x.pk}}" type="checkbox">{% endif %}
+<div>{% if x.password and not x.suspended %}{% include 'community/person.html' %}{% else %}{{x.name}}{% endif %} {{x.email}}<small>{{x.status}} · {{x.created|date:"d M Y"}} · {{x.views_total|default:0}} gönderi gördü · {{x.ncomments|default:0}} yorum</small></div>
+<form method="post" class="row">{% csrf_token %}<input type="hidden" name="id" value="{{x.pk}}"><button name="act" value="favorite" class="light">{% if x.favorite %}★{% else %}☆{% endif %} Favori</button><button name="act" value="suspend">{% if x.suspended %}Aktifleştir{% else %}Askıya al{% endif %}</button></form></div>{% endfor %}
+{% include 'community/pages.html' with pages=people %}</section>{% endif %}

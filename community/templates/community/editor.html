@@ -1,0 +1,7 @@
+<form class="editor" action="/topluluk/yayin/" method="post" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="id" value="{{post.pk}}">
+<input name="title" placeholder="Başlık" required maxlength="170" value="{{post.title}}">
+<div>{% for b in 'Bİ•↗😊' %}<button type="button" class="light tool">{{b}}</button>{% endfor %}</div>
+<textarea name="body" rows="6" required placeholder="Ne paylaşmak istersiniz?">{{post.body}}</textarea>
+<select name="category"><option value="">Kategori seç</option>{% for c in cats %}<option value="{{c.pk}}" {% if post.category_id == c.pk %}selected{% endif %}>{{c.name}}</option>{% endfor %}</select>
+<label>Görsel veya PDF · en fazla 6 dosya, her biri 6 MB<input type="file" multiple name="files" accept=".pdf,image/png,image/jpeg,image/webp"></label>
+<label><input type="checkbox" name="pinned" {% if post.pinned %}checked{% endif %}> Sabitle</label><label><input type="checkbox" name="closed" {% if post.closed %}checked{% endif %}> Yorumları kapat</label><button>Kaydet</button>{% if post %}<button name="act" value="delete" class="light del">Gönderiyi sil</button>{% endif %}</form>

@@ -1,0 +1,1 @@
+<a class="person" href="/topluluk/mesajlar/?id={{x.pk}}{% if mini %}&mini=1{% endif %}"><img class="ava" loading="lazy" src="/topluluk/avatar/?id={{x.pk}}" alt=""> {{x.name}} {% if x.online %}🟢 Çevrimiçi{% elif x.seen %}· {{x.seen|timesince}} önce{% endif %}</a>

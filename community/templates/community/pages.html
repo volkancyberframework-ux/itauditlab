@@ -1,0 +1,1 @@
+{% if pages.has_previous %}<a href="?q={{params.q|urlencode}}&filter={{params.filter}}&cat={{cat}}&page={{pages.previous_page_number}}">← Önceki</a>{% endif %} {% if pages.has_next %}<a href="?q={{params.q|urlencode}}&filter={{params.filter}}&cat={{cat}}&page={{pages.next_page_number}}">Sonraki →</a>{% endif %}

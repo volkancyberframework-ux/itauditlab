@@ -1,0 +1,6 @@
+{% if post.closed %}<p>Yorumlar kapalı.</p>{% else %}<form class="row comment"><input name="body" placeholder="Yorum yaz…" required><button>Gönder</button></form>{% endif %}
+{% for x in comments %}<div class="note" data-cid="{{x.id}}"><a href="/topluluk/profil/?id={{x.user_id}}">{{x.user.name}}</a> · {{x.created|date:"d M H:i"}}{% if x.parent %}<blockquote>{{x.parent.user.name}} · {{x.parent.body|truncatechars:80}}</blockquote>{% endif %}<p>{{x.body}}</p>
+<button data-action="like" class="light {% if x.liked %}liked{% endif %}">♥ {{x.total}}</button>
+{% if not post.closed %}<button data-action="reply" class="light">Yanıtla</button>{% if x.user_id == u.pk %}<button data-action="edit" class="light">Düzenle</button>{% endif %}{% endif %}
+{% if u.admin or x.user_id == u.pk %}<button data-action="delete" class="light">Sil</button>{% endif %}</div>{% endfor %}
+{% if comments.has_previous %}<button data-page="{{comments.previous_page_number}}">Yeni yorumlar</button>{% endif %}{% if comments.has_next %}<button data-page="{{comments.next_page_number}}">Önceki yorumlar</button>{% endif %}

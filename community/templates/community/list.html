@@ -1,0 +1,1 @@
+{% for x in people %}{% include 'community/person.html' %}<small>{{x.preview|truncatechars:32}} {{x.last|date:"d M H:i"}} {% if x.unread %}🔴 {{x.unread}}{% endif %}</small>{% endfor %}{% include 'community/pages.html' with pages=people %}

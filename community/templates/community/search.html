@@ -1,0 +1,1 @@
+<form><input name="q" value="{{params.q}}" placeholder="Ad veya e-posta"><select name="filter"><option value="">Tümü</option><option value="online">Çevrimiçi</option><option value="new">Okunmamış</option>{% if mode == 'yonetim' %}<option value="waiting">Aktivasyon bekliyor</option><option value="failed">Gönderilemedi</option>{% endif %}</select><button>Ara</button></form>
