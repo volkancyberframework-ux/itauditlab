@@ -51,7 +51,7 @@ async function pulse(){
  let d=await post(root+'nabiz/',{beat:send?'1':''});if(send)beat=Date.now()
  for(let [sel,val] of [['[data-msg]',d.messages],['[data-bell]',d.count],['[data-online]',String(d.online)]])all(sel).forEach(x=>x.textContent=val||'')
  let live=$('#live')
- if(live)live.replaceChildren(...d.people.map(p=>{let a=document.createElement('a'),img=new Image();img.src=root+'avatar/?id='+p.id;img.className='ava';a.append(img,' 🟢 '+p.name+' · Mesaj gönder');a.className='person';a.href=root+'mesajlar/?id='+p.id;return a}))
+ if(live)live.replaceChildren(...d.people.map(p=>{let a=document.createElement('a'),img=new Image();img.src=root+'avatar/?id='+p.id;img.className='ava';a.append(img,p.name);a.className='person';a.href=root+'mesajlar/?id='+p.id;return a}))
  let x=d.latest
  if(x&&last!==null&&x.id>last&&window===top){
  toast(x.body+(x.url.includes('mesajlar')?' → Mesajlar':''),x.url)
@@ -74,7 +74,7 @@ if(form){
  try{
  let url=new URL(location.href),anchor=older?hist.firstElementChild:hist.lastElementChild
  url.searchParams.set(older?'before':'after',anchor?.dataset.mid||0)
- let d=await api(url);$('#status').textContent=d.typing?'Yazıyor…':d.online?'🟢 Çevrimiçi':'Çevrimdışı'
+ let d=await api(url);$('#status').textContent=d.typing?'Yazıyor…':d.online?'Çevrimiçi':'Çevrimdışı'
  if(older&&!d.html)end=true
  let h=hist.scrollHeight,near=h-hist.scrollTop-hist.clientHeight<90
  if(d.html){hist.insertAdjacentHTML(older?'afterbegin':'beforeend',d.html);if(older)hist.scrollTop=hist.scrollHeight-h;else if(near)hist.scrollTop=hist.scrollHeight}
@@ -86,7 +86,7 @@ if(form){
  hist.onscroll=()=>{if(hist.scrollTop<25)update(true)}
  hist.onclick=e=>{if(e.target.matches('.reply')){let b=e.target.closest('.bubble');form.elements.reply.value=b.dataset.mid;quote.hidden=false;quote.textContent='× '+$('span',b).textContent.slice(0,50);form.elements.body.focus()}}
  quote.onclick=()=>{quote.hidden=true;form.elements.reply.value=''}
- form.onsubmit=async e=>{e.preventDefault();let btn=$('button:not([type])',form);btn.disabled=true;try{await api(location.href,new FormData(form));form.reset();quote.click();hist.scrollTop=hist.scrollHeight;await update()}finally{btn.disabled=false}}
+ form.onsubmit=async e=>{e.preventDefault();let btn=$('button:not([type])',form);btn.disabled=true;try{await api(location.href,new FormData(form));form.reset();document.getElementById('filename').hidden=true;quote.click();hist.scrollTop=hist.scrollHeight;await update()}finally{btn.disabled=false}}
  update();setInterval(()=>update(),4000)
 }
 
@@ -96,3 +96,9 @@ if($('#conversations'))setInterval(async()=>{
  let d=await api(url)
  if($('#conversations').innerHTML!==d.html)$('#conversations').innerHTML=d.html
 },12000)
+if(form){
+ const file=form.elements.file,remove=$('#filename')
+ file.onchange=()=>{remove.hidden=!file.files.length;remove.textContent='× '+(file.files[0]?.name||'')}
+ remove.onclick=()=>{file.value='';remove.hidden=true}
+}
+for(let a of all('.navicon,footer a'))if(a.pathname===location.pathname&&!a.hash)a.setAttribute('aria-current','page')

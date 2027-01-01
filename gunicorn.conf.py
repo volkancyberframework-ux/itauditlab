@@ -36,9 +36,15 @@ def on_exit(server):
 def post_worker_init(worker):
     from core.enrollment_notifications import start_worker
     worker.enrollment_delivery = start_worker()
+    from community.operations import start_worker as start_invites
+    worker.community_delivery = start_invites()
 
 
 def worker_exit(server, worker):
+    if hasattr(worker, 'community_delivery'):
+        end, task = worker.community_delivery
+        end.set()
+        task.join(timeout=12)
     if hasattr(worker, 'enrollment_delivery'):
         stop, thread = worker.enrollment_delivery
         stop.set()

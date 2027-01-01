@@ -1,0 +1,23 @@
+<aside class="club">
+<section class="card">
+<div class="clubhero">
+<svg viewBox="0 0 300 118" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80h46l23-23h65l25-25h141M0 96h61l24-24h59l26-26h130M0 20h44l19 19h54l22-22h161M125 118l31-31h144"/><circle cx="69" cy="57" r="4"/><circle cx="44" cy="20" r="4"/><circle cx="156" cy="87" r="4"/></svg>
+<div><span>GRC USTASI</span><strong>Topluluk</strong></div>
+<img class="mascot" src="/static/grc-akademi-v1/ai-kilit-kutla.png" alt="Kilit Kafa">
+</div>
+<div class="clubpad">
+<p>Gerçek vakalar üzerinden BT denetimi, risk ve siber güvenlik üzerine konuşuyoruz.</p>
+<div class="metrics"><div><strong>{{total}}</strong>Aktif üye</div><div><strong data-online>{{online}}</strong>Çevrimiçi</div></div>
+<a class="host" href="profil/?id={{a.pk}}"><img class="ava" src="avatar/?id={{a.pk}}" alt=""><span>{{a.name}}<small>Topluluk yöneticisi</small></span><span>›</span></a>
+{% if u.admin %}<a href="yonetim/" class="btn">Üye yönetimi <span>→</span></a>
+<a class="import" href="yonetim/toplu/">＋ CSV ile üye ekle</a>
+{% else %}<a class="btn" href="mesajlar/">Volkan’a mesaj gönder <span>→</span></a>{% endif %}
+</div></section>
+{% if u.admin %}
+<section class="card presence">
+<div class="row"><h3>Çevrimiçi</h3><a href="yonetim/?filter=online">Tümünü gör</a></div>
+<div id="live"></div><small class="quiet">Şu an çevrimiçi öğrenci yok.</small>
+{% if recent %}<hr><h3>Son aktif üyeler</h3>{% for x in recent %}
+<a class="memberline" href="mesajlar/?id={{x.pk}}"><span class="portrait {% if x.online %}online{% endif %}">{% if x.has_picture %}<img class="ava" src="avatar/?id={{x.pk}}" alt="">{% else %}{{x.name|first|upper}}{% endif %}</span><span>{{x.name}}</span><small>{% if x.online %}Şimdi{% else %}{{x.seen|timesince|truncatewords:2}} önce{% endif %}</small></a>
+{% endfor %}{% endif %}</section>{% endif %}
+</aside>

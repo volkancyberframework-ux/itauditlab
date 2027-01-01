@@ -601,6 +601,18 @@ def telegram_webhook(request):
         count = SkoolInvitation.objects.filter(normalized_name=normalize_name(argument), status="invited").update(status="revoked", revoked_at=timezone.now())
         send_telegram(f"⛔ {argument}: {count} aktif davet iptal edildi.")
     elif command in ("disable", "enable") and argument:
+        parts = argument.split(None, 1)
+        if parts[0].casefold() == "topluluk":
+            if not secret:
+                return JsonResponse({"ok": False}, status=403)
+            if (message.get("chat", {}).get("type") != "private"
+                    or str(message.get("from", {}).get("id", "")) != admin_chat
+                    or message.get("forward_origin") or message.get("forward_date")):
+                return JsonResponse({"ok": True})
+            from community.operations import community_access
+            result = community_access(parts[1] if len(parts) == 2 else "", command == "enable")
+            send_telegram(result)
+            return JsonResponse({"ok": True})
         if command == "disable" and "@" not in argument:
             count = SkoolInvitation.objects.filter(normalized_name=normalize_name(argument)).exclude(status="revoked").update(status="revoked", revoked_at=timezone.now())
             if count:
@@ -625,6 +637,7 @@ def telegram_webhook(request):
             "🧭 GRC Ustası Telegram Komutları\n\n"
             "grcustasi create Ad Soyad — yeni erişim ve kişisel bağlantı\n"
             "grcustasi status Ad Soyad — erişim durumunu göster\n"
+            "disable topluluk e-posta / enable topluluk e-posta — yalnızca topluluk erişimi\n"
             "grcustasi disable e-posta — site hesabını devre dışı bırak\n"
             "grcustasi enable e-posta — site hesabını etkinleştir\n"
             "grcustasi disable Ad Soyad — Skool erişimini kapat\n"

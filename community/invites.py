@@ -13,11 +13,14 @@ def parse(raw):
     rows = {}
     bad = []
     duplicates = 0
-    for i, line in enumerate(csv.reader(io.StringIO(raw)), 1):
+    raw = raw.lstrip("\ufeff").strip()
+    first = raw.split("\n", 1)[0]
+    delimiter = ";" if first.count(";") > first.count(",") else ","
+    for i, line in enumerate(csv.reader(io.StringIO(raw), delimiter=delimiter), 1):
         if not line:
             continue
         email = line[0].strip().lower()
-        if i == 1 and email == "email":
+        if i == 1 and email in ("email", "e-posta", "eposta"):
             continue
         try:
             validate_email(email)
@@ -51,7 +54,7 @@ def deliver(user):
     label = "Şifrenizi yenileyin" if user.password else "Hesabınızı etkinleştirin"
     validity = "30 dakika" if user.password else "48 saat"
     body = (
-        f"Merhaba {user.name},\n\n{label}. Bu bağlantı yalnızca bir kez ve {validity} boyunca kullanılabilir.\n\nhttps://grcustasi.com/topluluk/aktivasyon/#"
+        f"Merhaba {user.name},\n\n{label}. Bu bağlantı yalnızca bir kez ve {validity} boyunca kullanılabilir.\n\nhttps://www.grcustasi.com/topluluk/aktivasyon/#"
         + token(user)
         + "\n\nBu isteği siz yapmadıysanız e-postayı dikkate almayın.\nGRC Ustası"
     )

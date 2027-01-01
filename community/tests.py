@@ -173,3 +173,72 @@ class Community(TestCase):
             ).status_code,
             400,
         )
+
+    @override_settings(
+        GRCUSTASI_TELEGRAM_ADMIN_CHAT_ID="123",
+        GRCUSTASI_TELEGRAM_WEBHOOK_SECRET="synthetic",
+    )
+    def test_bot(self):
+        from unittest.mock import patch
+        from django.urls import reverse
+
+        def call(text, actor=123, kind="private", key="synthetic"):
+            return Client().post(
+                reverse("skool:telegram_webhook"),
+                {
+                    "message": {
+                        "from": {"id": actor},
+                        "chat": {"id": 123, "type": kind},
+                        "text": text,
+                    }
+                },
+                content_type="application/json",
+                HTTP_X_TELEGRAM_BOT_API_SECRET_TOKEN=key,
+            )
+
+        with patch("skool.views.send_telegram") as send, patch(
+            "skool.views.set_telegram_account_access"
+        ) as other:
+            text = "disable topluluk A@example.com"
+            self.assertEqual(call(text, key="bad").status_code, 403)
+            call(text, actor=12)
+            call(text, kind="group")
+            self.b.refresh_from_db()
+            self.assertFalse(self.b.suspended)
+            call(text)
+            self.b.refresh_from_db()
+            self.assertTrue(self.b.suspended)
+            self.assertEqual(self.one.get(ROOT).status_code, 302)
+            call("enable topluluk a@example.com")
+            self.b.refresh_from_db()
+            self.assertFalse(self.b.suspended)
+            self.assertEqual(self.one.get(ROOT).status_code, 302)
+            call("disable topluluk volkan@example.com")
+            self.a.refresh_from_db()
+            self.assertFalse(self.a.suspended)
+            self.assertEqual(send.call_count, 3)
+            other.assert_not_called()
+
+    def test_owner(self):
+        self.a.delete()
+        client = Client()
+        client.post(ROOT + "sifremi-unuttum/", {"email": "fake@example.net"})
+        self.assertEqual(len(mail.outbox), 0)
+        client.post(ROOT + "sifremi-unuttum/", {"email": "volkan@grcustasi.com"})
+        link = mail.outbox[0].body.split("#")[1].split()[0]
+        self.assertEqual(
+            client.post(
+                ROOT + "aktivasyon/",
+                dict(
+                    token=link,
+                    password="changed-pass-8235",
+                    confirm="changed-pass-8235",
+                ),
+            ).status_code,
+            302,
+        )
+        client.post(
+            ROOT + "giris/",
+            dict(email="volkan@grcustasi.com", password="changed-pass-8235"),
+        )
+        self.assertContains(client.get(ROOT), "CSV ile üye ekle")

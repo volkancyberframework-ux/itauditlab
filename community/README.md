@@ -13,13 +13,9 @@ python manage.py collectstatic --noinput
 python manage.py migrate community --noinput
 ```
 
-3. Mevcut Gunicorn hizmetini yeni sürümle başlatın. Güvenli interaktif terminalden ilk yöneticiyi bir kez oluşturun. Şifre iki kez sorulur. E-posta gönderilmez.
+3. Gunicorn hizmetini mevcut yapılandırmayla başlatın. İlk yönetici için /topluluk/sifremi-unuttum/ ekranına volkan@grcustasi.com yazın. Yalnızca bu posta kutusuna giden tek kullanımlık bağlantıyla yönetici şifresi oluşturulur.
 
-```sh
-python manage.py community_admin volkan@grcustasi.com
-```
-
-4. Aynı ortam ve veritabanını kullanan zamanlayıcıya dakikada bir aşağıdaki komutu ekleyin. Her çağrı en fazla 25 seçilmiş daveti işler. Bu görev olmadan davetler sırada kalır. Komut ayrıca süresi dolan oturum ve hız sınırı kayıtlarını temizler.
+4. Gunicorn çalışanları davetleri sıradan kontrollü olarak gönderir. Ek zamanlayıcı gerekmez. Gerektiğinde 25 davetlik elle gönderim komutu aşağıdadır.
 
 ```sh
 python manage.py community_invites
@@ -36,3 +32,5 @@ python manage.py test community core.test_enrollment_lock core.test_enrollment_n
 ```
 
 Etkin sekmede nabız yaklaşık 30 saniyede bir gönderilir. Mesajlar 4 saniyede bir, bildirimler 10 saniyede bir kontrol edilir. Arka plan sekmelerinde sorgular durur. Web Push yok. Redis gerekmez. Görseller ve PDF ekleri veritabanındadır. Yedek boyutunu ve veritabanı kapasitesini izleyin. Görseller dönüştürülür, PDF biçimi denetlenir, zararlı içerik tarayıcısı yoktur. Yayından önce gerçek SMTP, PostgreSQL eşzamanlılığı ve cihaz testlerini kontrollü ortamda doğrulayın. Geri dönüş için zamanlayıcıyı durdurup önceki kodu yayınlayın, tabloları silmeyin.
+
+Telegram botunun yetkili özel sohbetinde disable topluluk ogrenci@example.com üyeliği askıya alır ve oturumları siler. enable topluluk ogrenci@example.com ile tekrar girişe izin verilir. Eğitim hesabı etkilenmez.

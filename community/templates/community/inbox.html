@@ -1,0 +1,22 @@
+<div class="{% if u.admin %}chats{% endif %} inbox">
+{% if u.admin %}
+<section class="list {% if peer %}chosen{% endif %}">
+<h1>Mesajlar</h1>
+<form class="lookup">{% if mini %}<input type="hidden" name="mini" value="1">{% endif %}
+<input name="q" type="search" value="{{params.q}}" placeholder="Öğrenci ara" aria-label="Öğrenci ara">
+<div class="tabs">
+<button name="filter" value="" {% if not params.filter %}class="active"{% endif %}>Tümü</button>
+<button name="filter" value="new" {% if params.filter == 'new' %}class="active"{% endif %}>Okunmamış</button>
+<button name="filter" value="online" {% if params.filter == 'online' %}class="active"{% endif %}>Çevrimiçi</button></div></form>
+<div id="conversations">{% include 'community/list.html' %}</div></section>
+{% endif %}
+{% if peer %}<section class="chat">
+<div class="chathead row">{% if u.admin %}<a aria-label="Konuşmalara dön" href="?{% if mini %}mini=1{% endif %}">←</a>{% endif %}
+<img class="ava" src="/topluluk/avatar/?id={{peer.pk}}" alt=""><div><strong>{{peer.name}}</strong><small id="status"></small></div></div>
+<div id="history" aria-live="polite"></div>
+<form id="chat"><input name="reply" type="hidden"><button class="light" type="button" id="quote" hidden></button>
+<div class="row"><label class="clip" title="Görsel veya PDF ekle"><svg viewBox="0 0 24 24"><path d="m21 11-9 9a6 6 0 0 1-8-9l9-9a4 4 0 0 1 6 6L9 18a2 2 0 0 1-3-3l9-9"/></svg><input type="file" name="file" aria-label="Ek yükle" accept="image/png,image/jpeg,image/webp,.pdf"></label>
+<input name="body" placeholder="Mesaj yaz…" autocomplete="off" maxlength="4000"><button aria-label="Gönder" title="Gönder"><svg viewBox="0 0 24 24"><path d="m3 3 18 9-18 9 3-9zM6 12h15"/></svg></button></div>
+<button id="filename" type="button" class="light" hidden></button></form></section>
+{% else %}<section class="emptychat"><img src="/static/grc-akademi-v1/ai-kilit-oku.png" alt=""><h2>Bir sohbet seç</h2><p>Mesajlarını görmek için soldan bir öğrenci seç.</p></section>{% endif %}
+</div>

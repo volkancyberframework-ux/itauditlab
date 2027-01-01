@@ -1,1 +1,7 @@
-{% for x in people %}{% include 'community/person.html' %}<small>{{x.preview|truncatechars:32}} {{x.last|date:"d M H:i"}} {% if x.unread %}🔴 {{x.unread}}{% endif %}</small>{% endfor %}{% include 'community/pages.html' with pages=people %}
+{% for x in people %}
+<a class="contact {% if params.id == x.pk|stringformat:'s' %}selected{% endif %}" href="?id={{x.pk}}&q={{params.q|urlencode}}&filter={{params.filter|urlencode}}&page={{people.number}}{% if mini %}&mini=1{% endif %}">
+<span class="portrait {% if x.online %}online{% endif %}">{% if x.has_picture %}<img class="ava" loading="lazy" src="/topluluk/avatar/?id={{x.pk}}" alt="">{% else %}{{x.name|first|upper}}{% endif %}</span>
+<span class="who"><strong>{{x.name}}</strong><small>{% if x.last %}{{x.preview|default:'Dosya'}}{% else %}Yeni sohbet{% endif %}</small></span>
+<span><small>{{x.last|date:"H:i"}}</small>{% if x.unread %}<b>{{x.unread}}</b>{% endif %}</span></a>
+{% empty %}<p>Bu filtreye uygun üye yok.</p>{% endfor %}
+{% include 'community/pages.html' with pages=people %}

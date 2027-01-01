@@ -1,0 +1,8 @@
+<section class="alerts card">
+<div class="row wrap"><h1>Bildirimler</h1><form method="post">{% csrf_token %}<button class="light" {% if not unread %}disabled{% endif %}>Tümünü okundu işaretle</button></form></div>
+<div class="tabs"><a href="?" {% if not params.filter %}class="active"{% endif %}>Tümü</a><a href="?filter=new" {% if params.filter == 'new' %}class="active"{% endif %}>Okunmamış · {{unread}}</a></div>
+<form method="post" class="notifications">{% csrf_token %}
+{% for x in notices %}{% ifchanged x.created|date:"Ymd" %}<h3>{{x.created|date:"j F Y"}}</h3>{% endifchanged %}
+<button name="id" value="{{x.pk}}" class="notice {% if not x.read %}fresh{% endif %}">
+<span class="symbol"><svg viewBox="0 0 24 24">{% if 'çevrimiçi' in x.body %}<circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="10"/>{% elif 'mesajlar/' in x.url %}<path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h5"/>{% elif 'beğendi' in x.body %}<path d="M12 21 3 12C-3 4 8 0 12 7c4-7 15-3 9 5Z"/>{% else %}<path d="M5 3h14v18H5zM9 8h6M9 13h6"/>{% endif %}</svg></span><span>{{x.body}}</span><small>{{x.created|date:"H:i"}}</small></button>
+{% empty %}<p>Burada gösterilecek bildirim yok.</p>{% endfor %}</form>{% include 'community/pages.html' with pages=notices %}</section>

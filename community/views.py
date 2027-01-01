@@ -119,7 +119,9 @@ def access(r, path):
         return render(r, mode=path, note=note)
 
     if r.method != "POST":
-        return show()
+        return show(
+            "Şifreniz kaydedildi. Giriş yapabilirsiniz." if r.GET.get("ok") else ""
+        )
     if limited(r.META.get("REMOTE_ADDR", "") + path, 120) or limited(
         path + email if email else digest(p.get("token", "")), 8
     ):
@@ -150,7 +152,7 @@ def access(r, path):
             user.password = make_password(pw)
             user.version += 1
             user.queued = False
-            if not reset:
+            if not reset and not user.admin:
                 user.name = p.get("name", "").strip()[:120] or user.name
                 notify(owner(), user.name + " hesabını etkinleştirdi.", "yonetim/")
             user.save()
@@ -158,7 +160,16 @@ def access(r, path):
         return go("giris/?ok=1")
     user = members.filter(email=email, suspended=False).first()
     if path == "sifremi-unuttum":
-        if user and user.password:
+        # Initial owner setup requires possession of the designated mailbox.
+        if (
+            email == "volkan@grcustasi.com"
+            and not user
+            and not members.filter(admin=True).exists()
+        ):
+            user, _ = Member.objects.get_or_create(
+                email=email, defaults={"admin": True, "name": "Volkan Güler"}
+            )
+        if user and (user.password or user.admin):
             try:
                 deliver(user)
             except Exception:
@@ -337,7 +348,14 @@ def roster(r, chat=False):
     q = r.GET.get("q", "")[:120]
     sub = Message.objects.filter(student=OuterRef("pk")).order_by("-id")
     qs = (
-        members.filter(admin=False)
+        members.annotate(
+            has_picture=m.Case(
+                m.When(avatar__isnull=True, then=False),
+                default=True,
+                output_field=m.BooleanField(),
+            )
+        )
+        .filter(admin=False)
         .filter(Q(email__icontains=q) | Q(name__icontains=q))
         .annotate(
             last=Subquery(sub.values("created")[:1]),
@@ -614,9 +632,12 @@ def page(r, route=""):
         res.delete_cookie(COOKIE, path=ROOT)
         return res
     if route == "avatar":
-        data = obj(Member, id=pk).avatar
+        profile = obj(Member, id=pk)
+        data = profile.avatar
+        if not data and profile.admin:
+            return redirect("/static/grc-akademi-v1/volkan-guler.jpg")
         if not data:
-            return redirect("/static/img/grc-ustasi-logo-160.webp")
+            return redirect("/static/grc-akademi-v1/ai-kilit.png")
         return HttpResponse(bytes(data), content_type="image/jpeg")
     if route == "dosya":
         f = obj(Attachment, id=pk)
@@ -664,7 +685,17 @@ def page(r, route=""):
                 return redirect(item.url)
             notices.update(read=True)
             return go("bildirimler/")
-        return render(r, u=u, mode=route, notices=paged(r, notices.order_by("-id")))
+        unread = notices.filter(read=False).count()
+        if r.GET.get("filter") == "new":
+            notices = notices.filter(read=False)
+        return render(
+            r,
+            u=u,
+            mode=route,
+            params=r.GET,
+            unread=unread,
+            notices=paged(r, notices.order_by("-id")),
+        )
     if route == "profil":
         if post:
             if not u.admin:
@@ -799,7 +830,15 @@ def page(r, route=""):
         total=active.count(),
         online=online().count(),
         recent=(
-            active.filter(admin=False, seen__isnull=False).order_by("-seen")[:6]
+            active.annotate(
+                has_picture=m.Case(
+                    m.When(avatar__isnull=True, then=False),
+                    default=True,
+                    output_field=m.BooleanField(),
+                )
+            )
+            .filter(admin=False, seen__isnull=False)
+            .order_by("-seen")[:6]
             if u.admin
             else []
         ),
